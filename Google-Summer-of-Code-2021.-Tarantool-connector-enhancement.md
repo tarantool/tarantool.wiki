@@ -17,7 +17,7 @@ Tarantool’s team has released a new [C++ connector](https://github.com/taranto
 
 - Added tests for the methods above. These methods allow you to send sql-queries to the server using the connector.
 
-Example of API:
+API example:
 ```cpp
 const char *localhost = "127.0.0.1";
 int port = 3301;
@@ -104,6 +104,50 @@ Pull-request: https://github.com/tarantool/tntcxx/pull/16
 a ```config``` structure containing address, port, username and password.
 If the name and password are specified, the user is authorized.
 * Added tests to check and as an example of how to use the function.
+
+API example:
+```cpp
+const char *localhost = "127.0.0.1";
+int port = 3301;
+int WAIT_TIMEOUT = 1000;
+
+Connector<Buf_t> client;
+/*
+* Standard сonnect(). The user is authorized as a guest by default.
+* Only the host-port pair is needed for authorization.
+*/
+{
+    Connection<Buf_t, NetProvider> conn(client);
+    int rc = client.connect(conn, localhost, port);
+    if (rc != 0) {
+        assert(conn.status.is_failed);
+        std::cerr << conn.getError() << std::endl;
+        return -1;
+    }
+    client.close(conn);
+}
+/*
+* Overloading the connect() method, allowing you
+* to authenticate the user using username and password. 
+*/
+{
+    Connection<Buf_t, NetProvider> conn(client);
+    char username[] = "Anastas";
+    char password[] = "123456";
+    Config config = {localhost, port, username, password};
+    int rc = client.connect(conn, config);
+    /*
+    * If an error occurs during authentication,
+    * it can be retrieved in the following way:
+    */
+    if (rc != 0) {
+        assert(conn.status.is_failed);
+        std::cerr << conn.getError() << std::endl;
+        return -1;
+    }
+    client.close(conn);
+}
+```
 
 Pull-request: https://github.com/tarantool/tntcxx/pull/21
 
