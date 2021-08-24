@@ -3,12 +3,6 @@
 * Linux (not sure about Mac OS X).
 * git.
 * docker.
-* [packpack](https://github.com/packpack/packpack). Clone it somewhere outside tarantool repository:
-
-```sh
-mkdir ~/tools && cd ~/tools
-git clone https://github.com/packpack/packpack
-```
 
 ## How to build RPM / DEB
 
@@ -16,7 +10,7 @@ git clone https://github.com/packpack/packpack
   - OpenRC: `/etc/init.d/docker restart` or `rc-service docker start`.
   - systemd: `systemctl start docker` or `service docker start`.
 * Chance current directory to tarantool repository root.
-* Run build: `OS=<...> DIST=<...> ~/tools/packpack/packpack`.
+* Run build: `OS=<...> DIST=<...> make -f .gitlab.mk package`.
 * Look for the built package in `build/` directory.
 
 List of currently supported OS / DIST values:
