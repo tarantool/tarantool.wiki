@@ -1,4 +1,4 @@
-There is a frequently asked question about how much memory Tarantool will use with a specified data set. In this page I'll try to give a small guide about memory usage.
+There is a frequently asked question about how much memory Tarantool will use with a specified data set. In this page I'll try to give a small guide about memory usage in Memtx (default) engine.
 
 Data memory consists of two parts - a tuple arena and index data. Tuple arena stores tuples that are shared between all indexes of the same space.
 
@@ -13,7 +13,7 @@ First of all, Tarantool stores given data in msgpack arrays (http://msgpack.org/
 
 Thus the size of msgpack (bsize) of a tuple {"abc", 100000, 42} will be 1 + 4 + 5 + 1 = 11 bytes.
 
-Then every tuple has 14 byte system prefix ( that is sizeof(struct tuple) ).
+Then every tuple has a constant size system prefix ( that is effectively sizeof(struct tuple) ). Since 2.10 this size is 10 bytes for small tuples (guaranteed for msgpack sizes less than 128 bytes); for large tuples and older versions this size is 14 bytes.
 
 Then every tuple stores 4 byte offsets for every indexed field except the first field. Here are some examples of offset cost:
 * One index, parts = {1, 'uint'} - 0
@@ -25,8 +25,7 @@ Then every tuple stores 4 byte offsets for every indexed field except the first 
 
 Then the total size is rounded up to cfg.slab_alloc_minimal (usually 16, so that doesn't matter)
 
-Then the tuples less than 128 bytes are aligned up to 8 (i.e. rounded up to the closest multiple of 8).
-The tuples with greater sizes are rounded up in some complex way, usual losses are about 5%
+Then the tuples are aligned up to `slab_alloc_granularity` (8 by default) (i.e. rounded up to the closest multiple of `slab_alloc_granularity`). The tuples with significant sizes are rounded up in some complex way, usual losses are within (`slab_alloc_factor` - 1), that is 5% by default.
 
 ### Indexes:
 Indexes stores pointers to tuples in shared tuple arena and thus memory cost depends only on the number of records in the index.
@@ -43,11 +42,11 @@ We store about 500 000 000 records in Tarantool that consist of tuples like {ID,
 
 We have hash index by ID and tree index by email.
 
-mgpack will be 1 + (1 + 4) + (1 + 20) = 27 bytes on average
+msgpack will be 1 + (1 + 4) + (1 + 20) = 27 bytes on average
 
-+14 bytes header = 41
++10 bytes header = 37
 
-+4 bytes as a cost of an offset for the second index = 45
++4 bytes as a cost of an offset for the second index = 41
 
 round up - 48 bytes
 
