@@ -103,3 +103,22 @@ random.
 [lua-c-comments]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-June/017750.html
 [gh-4316]: https://github.com/tarantool/tarantool/issues/4316
 [qa-gh-123]: https://github.com/tarantool/tarantool-qa/issues/123
+
+## Recipes
+
+### Generate module.h documentation
+
+Generate the HTML API documentation:
+
+```sh
+cmake .
+make module_api
+sed -e "s%@PROJECT_.\+_DIR@/%%" Doxyfile.API.in > Doxyfile.API
+doxygen Doxyfile.API
+```
+
+Open the API documentation in a Web browser:
+
+```sh
+xdg-open doc/api/html/index.html
+```
