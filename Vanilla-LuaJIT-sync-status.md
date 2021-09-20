@@ -6,6 +6,14 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[27ee3bcd](https://github.com/LuaJIT/LuaJIT/commit/27ee3bcd)|OSX/ARM64: Disable external unwinding for now.|[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)|arm64|osx|||
+|[bb0f2410](https://github.com/LuaJIT/LuaJIT/commit/bb0f2410)|Compile table traversals: next(), pairs(), BC_ISNEXT/BC_ITERN.|[lj-275](https://github.com/LuaJIT/LuaJIT/pulls/275)|any|any|||
+|[986bb406](https://github.com/LuaJIT/LuaJIT/commit/986bb406)|Use IR_HIOP for generalized two-register returns.|[lj-275](https://github.com/LuaJIT/LuaJIT/pulls/275)|any|any|||
+|[c6f5ef64](https://github.com/LuaJIT/LuaJIT/commit/c6f5ef64)|Refactor table traversal.|[lj-275](https://github.com/LuaJIT/LuaJIT/pulls/275)|any|any|||
+|[4e0ea654](https://github.com/LuaJIT/LuaJIT/commit/4e0ea654)|ARM: Fix symbol display in trace disassembly.||arm|any|||
+|[5ee78fd8](https://github.com/LuaJIT/LuaJIT/commit/5ee78fd8)|Refactor IR_TMPREF generation.||any|any|||
+|[9211f0b0](https://github.com/LuaJIT/LuaJIT/commit/9211f0b0)|Refactor IR_VLOAD to take an offset.||any|any|||
+|[f2d333c1](https://github.com/LuaJIT/LuaJIT/commit/f2d333c1)|MIPS: Fix trace linking.||mips|any|||
 |[8ff09d9f](https://github.com/LuaJIT/LuaJIT/commit/8ff09d9f)|String buffers, part 4b: Improve de-serialization checks.||any|any|||
 |[15ed84bd](https://github.com/LuaJIT/LuaJIT/commit/15ed84bd)|String buffers, part 4a: Add metatable serialization dictionary.||any|any|||
 |[3a654999](https://github.com/LuaJIT/LuaJIT/commit/3a654999)|Consider slots used by upvalues in use-def analysis.|[lj-737](https://github.com/LuaJIT/LuaJIT/issues/737)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/737#issue-951908951)||
@@ -242,3 +250,4 @@ with output put to the top of the table.
 |[c7c3c4da](https://github.com/LuaJIT/LuaJIT/commit/c7c3c4da)|MIPS: Fix handling of spare long-range jump slots.||mips|any|||
 |[7381b620](https://github.com/LuaJIT/LuaJIT/commit/7381b620)|MIPS: Use precise search for exit jump patching.||mips|any|||
 |[630ff319](https://github.com/LuaJIT/LuaJIT/commit/630ff319)|Add missing LJ_MAX_JSLOTS check.||any|any|||
+
