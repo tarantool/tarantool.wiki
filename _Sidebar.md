@@ -50,6 +50,7 @@
 * [... generate new bootstrap snapshot](How-to-generate-new-bootstrap-snapshot)
 * [... use Address Sanitizer](Address-Sanitizer)
 * [... collect a coredump](How-to-collect-a-coredump)
+* [... generate luacov report for builtin module](How-to-generate-Lua-coverage-report-for-built-in-module%3F)
 
 **[Recipes](Recipes)**
 * [General](Recipes-General)
