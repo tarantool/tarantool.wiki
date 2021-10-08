@@ -75,7 +75,10 @@ exec 1>&2
 
 gitroot=$(git rev-parse --show-toplevel)
 modified_index=`git diff --cached --name-only --diff-filter=AM $against | grep '.lua$'`
-test ! -z "$modified_index" && cd $gitroot && luacheck --codes $modified_index || exit 1
+if test ! -z "$modified_index"
+then
+	cd $gitroot && luacheck --codes $modified_index || exit 1
+fi
 
 exit 0
 ```
