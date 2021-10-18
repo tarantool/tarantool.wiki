@@ -1,4 +1,5 @@
 ## Table of content
+- [bench-run](#bench-run)
 - [Sysbench](#sysbench)
 - [Cbench](#cbench)
 - [Linkbench](#linkbench)
@@ -6,10 +7,9 @@
 - [nosqlbench](#nosqlbench)
 - [TPC-H](#tpc-h)
 
+### bench-run
 
-
-### Sysbench
-How we use sysbench:
+How we use bench-run:
 ```
 numactl --membind=1 --cpunodebind=1 --physcpubind=6,7,8,9,10,11
  sysbench $test --db-driver=tarantool —threads=200
@@ -24,9 +24,12 @@ NUMA node0 CPU(s):     0-5
 NUMA node1 CPU(s):     6-11
 ```
 
-With number of threads: 200
+### Sysbench
 
-Time option is about until what time we have to run test (make selects/updaates and so on depending on the test). There are different type of transactions (read and write). Sysbench is counting amount of transactions for read and write separatily. As corollory transactions per second = total transactions / total test time 
+
+We use bench-run with a number of threads: 200
+
+Time option is about until what time we have to run test (make selects/updates and so on depending on the test). There are different types of transactions (read and write). Sysbench is counting the amount of transactions for reading and write separately. As corollary transactions per second = total transactions / total test time 
 
 Sysbench includes 11 SQL-base tests:
 
@@ -46,7 +49,7 @@ ARRAY_TESTS=(
 )
 ```
 
-Most of them are based on the functions from `src/lua/oltp_common.lua`. Before execution tests prepare tables, selects, etc according to the database driver (can be put by `--db-driver`). Preparation time is not included in time of perf test results. 
+Most of them are based on the functions from `src/lua/oltp_common.lua`. Before execution tests prepare tables, selects, etc according to the database driver (can be put by `--db-driver`). Preparation time is not included in the time of perf test results. 
 
 **oltp_read_only** includes
 Simple, sum, order and distinct selects 
@@ -203,11 +206,11 @@ LoadCust (); - ids connected with warehouses and const DIST_PER_WARE
 LoadOrd (); - init random orders
 ```
 
-A few threads make different selects / updates / deletes / inserts. If there are no enough response time (more than 90%) log contains NG against OK for New-Order, Payment, Order-Status, Delivery, Stock-Level.
+A few threads make different selects / updates / deletes / inserts. If there is no enough response time (more than 90%) log contains NG against OK for New-Order, Payment, Order-Status, Delivery, Stock-Level.
 
 The result is transactions per minute (tpmC).
 
-At the current time this benchmark is not working. 
+At the current time, this benchmark is not working. 
 
 
 Full information about the bench could be found [here](https://github.com/brianfrankcooper/YCSB/wiki/Running-a-Workload
