@@ -38,6 +38,7 @@
   * [Update regression tests](Update-regression-tests)
   * [Error injections](Error-injections)
 * Performance
+  * [Full performance info](https://github.com/tarantool/tarantool/wiki/Full-performance-info)
   * [performance research](performance-research)
 
 **How To ...?**
