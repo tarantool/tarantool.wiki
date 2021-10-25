@@ -6,10 +6,29 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
-|[27ee3bcd](https://github.com/LuaJIT/LuaJIT/commit/27ee3bcd)|OSX/ARM64: Disable external unwinding for now.|[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)|arm64|osx|||
-|[bb0f2410](https://github.com/LuaJIT/LuaJIT/commit/bb0f2410)|Compile table traversals: next(), pairs(), BC_ISNEXT/BC_ITERN.|[lj-275](https://github.com/LuaJIT/LuaJIT/pulls/275)|any|any|||
-|[986bb406](https://github.com/LuaJIT/LuaJIT/commit/986bb406)|Use IR_HIOP for generalized two-register returns.|[lj-275](https://github.com/LuaJIT/LuaJIT/pulls/275)|any|any|||
-|[c6f5ef64](https://github.com/LuaJIT/LuaJIT/commit/c6f5ef64)|Refactor table traversal.|[lj-275](https://github.com/LuaJIT/LuaJIT/pulls/275)|any|any|||
+|[bfcb74ed](https://github.com/LuaJIT/LuaJIT/commit/bfcb74ed)|OSX/ARM64: Fix external unwinding.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|OSX|||
+|[bfd07653](https://github.com/LuaJIT/LuaJIT/commit/bfd07653)|Fix string buffer method recording.|[lj-755](https://github.com/LuaJIT/LuaJIT/issues/755)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/755#issue-1024150855)||
+|[05f1984e](https://github.com/LuaJIT/LuaJIT/commit/05f1984e)|Fix interaction of profiler and ITERN recording.|[lj-754](https://github.com/LuaJIT/LuaJIT/issues/754)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/754#issue-1020505484)||
+|[442eff63](https://github.com/LuaJIT/LuaJIT/commit/442eff63)|Fix compilation of multi-result call to next().|[lj-753](https://github.com/LuaJIT/LuaJIT/issues/753)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/753#issue-1018492796)||
+|[e4b4d945](https://github.com/LuaJIT/LuaJIT/commit/e4b4d945)|ARM64: Fix IR_HREF code generation.|[lj-610](https://github.com/LuaJIT/LuaJIT/issues/610)|arm64|any|||
+|[4a70bd71](https://github.com/LuaJIT/LuaJIT/commit/4a70bd71)|MIPS64: Fix soft-float IR_TOSTR.||mips64|any|||
+|[d3294fa6](https://github.com/LuaJIT/LuaJIT/commit/d3294fa6)|MIPS: Fix register allocation in assembly of HREF.|[lj-610](https://github.com/LuaJIT/LuaJIT/issues/610)|mips|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/610#issue-677265479)||
+|[a2047d3f](https://github.com/LuaJIT/LuaJIT/commit/a2047d3f)|Fix compiler warning.|[lj-749](https://github.com/LuaJIT/LuaJIT/issues/749)|any|Linux|||
+|[1811c4b0](https://github.com/LuaJIT/LuaJIT/commit/1811c4b0)|Windows/x64: Document MSVC flags for C++ exception interoperability.||any|Windows|see also [this thread in ML](https://www.freelists.org/post/luajit/Windows-x64-C-exception-interoperability)||
+|[94a40bb2](https://github.com/LuaJIT/LuaJIT/commit/94a40bb2)|FFI: Ensure returned string is alive in ffi.typeinfo().|[lj-745](https://github.com/LuaJIT/LuaJIT/issues/745)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/745#issue-1005449715)||
+|[78350a25](https://github.com/LuaJIT/LuaJIT/commit/78350a25)|OSX/ARM64: Disable unwind info.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|OSX|||
+|[204cee2c](https://github.com/LuaJIT/LuaJIT/commit/204cee2c)|Fix stack allocation after on-trace stack check.||any|any|||
+|[191d87f5](https://github.com/LuaJIT/LuaJIT/commit/191d87f5)|Fix ITERN blacklisting.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
+|[1aa4af0b](https://github.com/LuaJIT/LuaJIT/commit/1aa4af0b)|Ensure ITERN forward progress on interpreter bailout.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
+|[421c4c79](https://github.com/LuaJIT/LuaJIT/commit/421c4c79)|ARM64: Reorder interpreter stack frame and fix unwinding.|[lj-722](https://github.com/LuaJIT/LuaJIT/issues/722)|arm64|Linux|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/722#issue-921636141)||
+|[28440544](https://github.com/LuaJIT/LuaJIT/commit/28440544)|Don't bail out to interpreter to JLOOP originating from ITERN.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
+|[003f6856](https://github.com/LuaJIT/LuaJIT/commit/003f6856)|FFI: Don't load PC from non-function object in FFI continuation.|[lj-743](https://github.com/LuaJIT/LuaJIT/issues/743)|arm64/mips64|Fedora|[from LuaJIT test suite](https://github.com/openresty/luajit2-test-suite/blob/master/test/ffi/ffi_err.lua)||
+|[68ffbd31](https://github.com/LuaJIT/LuaJIT/commit/68ffbd31)|FFI: Don't load PC from non-function object in FFI continuation.|[lj-743](https://github.com/LuaJIT/LuaJIT/issues/743)|arm/mips/ppc|Fedora|[from LuaJIT test suite](https://github.com/openresty/luajit2-test-suite/blob/master/test/ffi/ffi_err.lua)||
+|[a622e2eb](https://github.com/LuaJIT/LuaJIT/commit/a622e2eb)|FFI: Fix missing cts->L initialization in argv2ctype().||any|any|||
+|[27ee3bcd](https://github.com/LuaJIT/LuaJIT/commit/27ee3bcd)|OSX/ARM64: Disable external unwinding for now.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|OSX|||
+|[bb0f2410](https://github.com/LuaJIT/LuaJIT/commit/bb0f2410)|Compile table traversals: next(), pairs(), BC_ISNEXT/BC_ITERN.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
+|[986bb406](https://github.com/LuaJIT/LuaJIT/commit/986bb406)|Use IR_HIOP for generalized two-register returns.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
+|[c6f5ef64](https://github.com/LuaJIT/LuaJIT/commit/c6f5ef64)|Refactor table traversal.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
 |[4e0ea654](https://github.com/LuaJIT/LuaJIT/commit/4e0ea654)|ARM: Fix symbol display in trace disassembly.||arm|any|||
 |[5ee78fd8](https://github.com/LuaJIT/LuaJIT/commit/5ee78fd8)|Refactor IR_TMPREF generation.||any|any|||
 |[9211f0b0](https://github.com/LuaJIT/LuaJIT/commit/9211f0b0)|Refactor IR_VLOAD to take an offset.||any|any|||
@@ -21,7 +40,7 @@ with output put to the top of the table.
 |[d87da3d5](https://github.com/LuaJIT/LuaJIT/commit/d87da3d5)|Fix io.close() error message.|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|any|any|||
 |[8430f774](https://github.com/LuaJIT/LuaJIT/commit/8430f774)|Fix io.close().|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|||[from the original issue](https://github.com/farmboy0/luaj/blob/cleanup/luaj-test/src/test/resources/compatibility/iolib.lua)||
 |[81a79737](https://github.com/LuaJIT/LuaJIT/commit/81a79737)|Fix minilua vararg stack handling.|[lj-734](https://github.com/LuaJIT/LuaJIT/issues/734)|any|any|||
-|[bc98a3ad](https://github.com/LuaJIT/LuaJIT/commit/bc98a3ad)|PS4: Fix compile.|[lj-733](https://github.com/LuaJIT/LuaJIT/pulls/733)|any|PS4|||
+|[bc98a3ad](https://github.com/LuaJIT/LuaJIT/commit/bc98a3ad)|PS4: Fix compile.|[lj-733](https://github.com/LuaJIT/LuaJIT/pull/733)|any|PS4|||
 |[6ca58015](https://github.com/LuaJIT/LuaJIT/commit/6ca58015)|Avoid out-of-range number of results when compiling select(k, ...).||any|any|||
 |[29bc1f04](https://github.com/LuaJIT/LuaJIT/commit/29bc1f04)|String buffers, part 3d: Compile string buffer methods and functions.||any|any|||
 |[21826309](https://github.com/LuaJIT/LuaJIT/commit/21826309)|Minor improvements of optimizations.||LJ_64|any|||
@@ -34,7 +53,7 @@ with output put to the top of the table.
 |[71db0cf0](https://github.com/LuaJIT/LuaJIT/commit/71db0cf0)|Add IRCONV_NONE for pass-through INT to I64/U64 type change.||any|any|||
 |[44bd7437](https://github.com/LuaJIT/LuaJIT/commit/44bd7437)|Fix jit.dump() output for IR_CONV.||any|any|||
 |[e9577376](https://github.com/LuaJIT/LuaJIT/commit/e9577376)|Disable unreliable assertion for external frame unwinding.|[lj-722](https://github.com/LuaJIT/LuaJIT/issues/722)|arm64|Linux|||
-|[95140c50](https://github.com/LuaJIT/LuaJIT/commit/95140c50)|Flush and close output file after profiling run.|[lj-726](https://github.com/LuaJIT/LuaJIT/pulls/726)|any|any|||
+|[95140c50](https://github.com/LuaJIT/LuaJIT/commit/95140c50)|Flush and close output file after profiling run.|[lj-726](https://github.com/LuaJIT/LuaJIT/pull/726)|any|any|||
 |[16d38a4b](https://github.com/LuaJIT/LuaJIT/commit/16d38a4b)|Avoid conflict between 64 bit lightuserdata and ITERN key.|[lj-727](https://github.com/LuaJIT/LuaJIT/issues/727)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/727#issue-930004112)||
 |[3f9389ed](https://github.com/LuaJIT/LuaJIT/commit/3f9389ed)|Throw any errors before stack changes in trace stitching.|[lj-720](https://github.com/LuaJIT/LuaJIT/issues/720)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/720#issue-919782385)||
 |[98f95f69](https://github.com/LuaJIT/LuaJIT/commit/98f95f69)|DynASM/x86: Add missing escape in pattern.||x86/x64|any|||
