@@ -6,7 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
-|[bfcb74ed](https://github.com/LuaJIT/LuaJIT/commit/bfcb74ed)|OSX/ARM64: Fix external unwinding.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|OSX|||
+|[bfcb74ed](https://github.com/LuaJIT/LuaJIT/commit/bfcb74ed)|OSX/ARM64: Fix external unwinding.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx|||
 |[bfd07653](https://github.com/LuaJIT/LuaJIT/commit/bfd07653)|Fix string buffer method recording.|[lj-755](https://github.com/LuaJIT/LuaJIT/issues/755)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/755#issue-1024150855)||
 |[05f1984e](https://github.com/LuaJIT/LuaJIT/commit/05f1984e)|Fix interaction of profiler and ITERN recording.|[lj-754](https://github.com/LuaJIT/LuaJIT/issues/754)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/754#issue-1020505484)||
 |[442eff63](https://github.com/LuaJIT/LuaJIT/commit/442eff63)|Fix compilation of multi-result call to next().|[lj-753](https://github.com/LuaJIT/LuaJIT/issues/753)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/753#issue-1018492796)||
@@ -16,7 +16,7 @@ with output put to the top of the table.
 |[a2047d3f](https://github.com/LuaJIT/LuaJIT/commit/a2047d3f)|Fix compiler warning.|[lj-749](https://github.com/LuaJIT/LuaJIT/issues/749)|any|Linux|||
 |[1811c4b0](https://github.com/LuaJIT/LuaJIT/commit/1811c4b0)|Windows/x64: Document MSVC flags for C++ exception interoperability.||any|Windows|see also [this thread in ML](https://www.freelists.org/post/luajit/Windows-x64-C-exception-interoperability)||
 |[94a40bb2](https://github.com/LuaJIT/LuaJIT/commit/94a40bb2)|FFI: Ensure returned string is alive in ffi.typeinfo().|[lj-745](https://github.com/LuaJIT/LuaJIT/issues/745)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/745#issue-1005449715)||
-|[78350a25](https://github.com/LuaJIT/LuaJIT/commit/78350a25)|OSX/ARM64: Disable unwind info.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|OSX|||
+|[78350a25](https://github.com/LuaJIT/LuaJIT/commit/78350a25)|OSX/ARM64: Disable unwind info.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx|||
 |[204cee2c](https://github.com/LuaJIT/LuaJIT/commit/204cee2c)|Fix stack allocation after on-trace stack check.||any|any|||
 |[191d87f5](https://github.com/LuaJIT/LuaJIT/commit/191d87f5)|Fix ITERN blacklisting.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
 |[1aa4af0b](https://github.com/LuaJIT/LuaJIT/commit/1aa4af0b)|Ensure ITERN forward progress on interpreter bailout.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
@@ -25,7 +25,7 @@ with output put to the top of the table.
 |[003f6856](https://github.com/LuaJIT/LuaJIT/commit/003f6856)|FFI: Don't load PC from non-function object in FFI continuation.|[lj-743](https://github.com/LuaJIT/LuaJIT/issues/743)|arm64/mips64|Fedora|[from LuaJIT test suite](https://github.com/openresty/luajit2-test-suite/blob/master/test/ffi/ffi_err.lua)||
 |[68ffbd31](https://github.com/LuaJIT/LuaJIT/commit/68ffbd31)|FFI: Don't load PC from non-function object in FFI continuation.|[lj-743](https://github.com/LuaJIT/LuaJIT/issues/743)|arm/mips/ppc|Fedora|[from LuaJIT test suite](https://github.com/openresty/luajit2-test-suite/blob/master/test/ffi/ffi_err.lua)||
 |[a622e2eb](https://github.com/LuaJIT/LuaJIT/commit/a622e2eb)|FFI: Fix missing cts->L initialization in argv2ctype().||any|any|||
-|[27ee3bcd](https://github.com/LuaJIT/LuaJIT/commit/27ee3bcd)|OSX/ARM64: Disable external unwinding for now.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|OSX|||
+|[27ee3bcd](https://github.com/LuaJIT/LuaJIT/commit/27ee3bcd)|OSX/ARM64: Disable external unwinding for now.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx|||
 |[bb0f2410](https://github.com/LuaJIT/LuaJIT/commit/bb0f2410)|Compile table traversals: next(), pairs(), BC_ISNEXT/BC_ITERN.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
 |[986bb406](https://github.com/LuaJIT/LuaJIT/commit/986bb406)|Use IR_HIOP for generalized two-register returns.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
 |[c6f5ef64](https://github.com/LuaJIT/LuaJIT/commit/c6f5ef64)|Refactor table traversal.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
@@ -231,7 +231,7 @@ with output put to the top of the table.
 |[cc299958](https://github.com/LuaJIT/LuaJIT/commit/cc299958)|DynASM/x86: Add FMA3 instructions.|[lj-420](https://github.com/LuaJIT/LuaJIT/pull/420)|x86|any|||
 |[b025b01c](https://github.com/LuaJIT/LuaJIT/commit/b025b01c)|PPC/NetBSD: Fix endianess check.|[lj-421](https://github.com/LuaJIT/LuaJIT/pull/421)|ppc|NetBSD|||
 |[fb5e522f](https://github.com/LuaJIT/LuaJIT/commit/fb5e522f)|x86/x64: Check for jcc when using xor r,r in emit_loadi().|[lj-416](https://github.com/LuaJIT/LuaJIT/issues/416)|x64/x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/416#issuecomment-389310896)||
-|[f5d424af](https://github.com/LuaJIT/LuaJIT/commit/f5d424af)|FFI: Make FP to U64 conversions match JIT backend behavior.||mips/x64/x86|any|||
+|[f5d424af](https://github.com/LuaJIT/LuaJIT/commit/f5d424af)|FFI: Make FP to U64 conversions match JIT backend behavior.|<ul><li>[lj-415](https://github.com/LuaJIT/LuaJIT/pull/415)</li><li>[lj-761](https://github.com/LuaJIT/LuaJIT/pull/761)</li></ul>|mips/x64/x86|any|some ideas: <ul><li>[from 415](https://github.com/LuaJIT/LuaJIT/pull/415#issuecomment-385867662)</li><li>[from 761](https://github.com/LuaJIT/LuaJIT/pull/761#issue-1034410729)</li></ul>||
 |[cf7a0540](https://github.com/LuaJIT/LuaJIT/commit/cf7a0540)|Bump copyright date to 2018.||any|any|||
 |[02b52198](https://github.com/LuaJIT/LuaJIT/commit/02b52198)|FFI: Add tonumber() specialization for failed conversions.|<ul><li>[lj-408](https://github.com/LuaJIT/LuaJIT/issues/408)</li><li>[lj-412](https://github.com/LuaJIT/LuaJIT/pull/412)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/408#issue-304788112)||
 |[f3cf0d6e](https://github.com/LuaJIT/LuaJIT/commit/f3cf0d6e)|Give expected results for negative non-base-10 numbers in tonumber().|[lj-413](https://github.com/LuaJIT/LuaJIT/issues/413)|||[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/413#issue-314290447)||
