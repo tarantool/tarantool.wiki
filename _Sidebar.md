@@ -40,6 +40,7 @@
 * Performance
   * [Full performance info](https://github.com/tarantool/tarantool/wiki/Full-performance-info)
   * [performance research](performance-research)
+  * [Selecting Datetime MessagePack serialization schema](Selecting-Datetime-MessagePack-serialization-schema)
 
 **How To ...?**
 * [... add new fuzzers ](Fuzzing)
