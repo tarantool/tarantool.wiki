@@ -9,7 +9,6 @@ The bits:
 * [[Recipes]]
 * [[Resources]]
 * [[Developer information]]
-* [[Python example]]
 
 
 
