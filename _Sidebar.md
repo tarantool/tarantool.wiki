@@ -9,7 +9,6 @@
 **Architecture Specifications**
 * [[Server architecture]]
 * [[Feature specifications]]
-* [[What's in a good specification]]
 * [Functional indexes](Functional-indexes)
 * [Space _index structure](Space-_index-structure)
 * [R tree index quick start and usage](R-tree-index-quick-start-and-usage)
