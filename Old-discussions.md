@@ -10,6 +10,7 @@ Left here for historical reasons. May be vanished some day
 * [ChangeLog 1.5](ChangeLog-1.5)
 * [ChangeLog](ChangeLog)
 * [Cluster Configuration](Cluster-Configuration)
+* [Feature Specifications](Feature-specifications)
 * [Haproxy tcp check](Haproxy-tcp-check)
 * [Intel Edison](Intel-Edison)
 * [Interactive console](Interactive-console)
