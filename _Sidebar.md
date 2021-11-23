@@ -19,7 +19,6 @@
 * [SQL](SQL)
   * [SQL performance benchmarks](SQL-performance-benchmarks)
   * [DDL internals](SQL%3A-DDL)
-  * [Tests porting](SQL%3A-Tests-failure-research)
   * [ON CONFLICT clause for INSERT, UPDATE statements](SQL%3A-ON-CONFLICT-clause-for-INSERT,-UPDATE-statements)
   * [VDBE assembler](SQL%3A-VDBE-assembler)
   * [Constraints checks order](SQL%3A-constraints-checks-order)
