@@ -19,7 +19,6 @@
 * [SQL](SQL)
   * [SQL performance benchmarks](SQL-performance-benchmarks)
   * [DDL internals](SQL%3A-DDL)
-  * [Ephemeral Tables](SQL%3A-Ephemeral-Tables)
   * [Removing SQLite's btree](sql%3A-Removing-sqlite-btree-from-tarantool)
   * [Tests porting](SQL%3A-Tests-failure-research)
   * [ON CONFLICT clause for INSERT, UPDATE statements](SQL%3A-ON-CONFLICT-clause-for-INSERT,-UPDATE-statements)
