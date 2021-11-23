@@ -6,9 +6,10 @@
 
 The bits:
 
+* [[Developer information]]
 * [[Recipes]]
 * [[Resources]]
-* [[Developer information]]
+
 
 
 
