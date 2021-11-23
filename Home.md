@@ -11,6 +11,5 @@ The bits:
 * [[Developer information]]
 * [[Python example]]
 * [[Plugin API]]
-* [[Ports]]
 
 
