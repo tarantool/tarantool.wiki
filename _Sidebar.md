@@ -6,7 +6,7 @@
 * [Lua coding guidelines ↗](https://www.tarantool.io/en/doc/latest/dev_guide/lua_style_guide/)
 * [Python coding guidelines ↗](https://www.tarantool.io/en/doc/latest/dev_guide/python_style_guide/)
 
-**Architecture Specifications**
+**Architecture**
 * [[Server architecture]]
 * [R tree index quick start and usage](R-tree-index-quick-start-and-usage)
 * LuaJIT
