@@ -16,7 +16,6 @@
   * [LuaJIT guide](LuaJIT-guide)
   * [LuaJIT backporting guidelines](LuaJIT-backporting-guidelines)
 * Vinyl
-  * [Vinyl Storage Engine Architecture](Vinyl-Architecture)
   * [Vinyl Disk Layout](Vinyl-Disk-Layout)
   * [Vinyl math](Vinyl-math)
 * [SQL](SQL)
