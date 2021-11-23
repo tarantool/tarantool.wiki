@@ -8,7 +8,6 @@
 
 **Architecture Specifications**
 * [[Server architecture]]
-* [[Feature specifications]]
 * [R tree index quick start and usage](R-tree-index-quick-start-and-usage)
 * LuaJIT
   * [LuaJIT guide](LuaJIT-guide)
