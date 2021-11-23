@@ -54,10 +54,6 @@
 * [Web](Recipes-Web)
 * [Modules](Recipes-Modules)
 
-**Lua modules**
-* [Lua interface for CSV parser](Lua-interface-for-CSV-parser)
-* [Lua модуль fio](Lua-модуль-fio)
-
 **Useful links**
 * [Resources](Resources)
 * [GSoC 2021](GSoC-2021)
