@@ -10,6 +10,6 @@ The bits:
 * [[Resources]]
 * [[Developer information]]
 * [[Python example]]
-* [[Plugin API]]
+
 
 
