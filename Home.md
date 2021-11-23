@@ -2,7 +2,7 @@
 
 **If you're trying out Tarantool for the first time, please use the master branch!**
 **This currently is the best combination of features/stability.**
-**The latest builds can be found at http://tarantool.org/dist/**
+**The latest builds can be found at https://www.tarantool.io/en/download/**
 
 The bits:
 
