@@ -18,6 +18,7 @@ Left here for historical reasons. May be vanished some day
 * [Plugin API](Plugin-API)
 * [Proposal for unified handling of variable length objects in schema (part of #2127)](Proposal-for-unified-handling-of-variable-length-objects-in-schema-(part-of-#2127))
 * [Python example](Python-example)
+* [Space _index structure](Space-_index-structure)
 * [sockets 1.6](sockets-1.6)
 * [Source Modularization 1.6](Source-Modularization-1.6)
 * [Tarantar](Tarantar)
@@ -26,5 +27,5 @@ Left here for historical reasons. May be vanished some day
 * [Tuples TODO](Tuples-TODO)
 * [UPDATE request implementation (ropes)](UPDATE-request-implementation-(ropes))
 * [Vinyl](Vinyl)
-* [Space _index structure](Space-_index-structure)
+
 
