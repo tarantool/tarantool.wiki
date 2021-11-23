@@ -26,4 +26,5 @@ Left here for historical reasons. May be vanished some day
 * [Tuples TODO](Tuples-TODO)
 * [UPDATE request implementation (ropes)](UPDATE-request-implementation-(ropes))
 * [Vinyl](Vinyl)
+* [Space _index structure](Space-_index-structure)
 
