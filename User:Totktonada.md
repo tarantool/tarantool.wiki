@@ -1,0 +1,124 @@
+I'm Alexander Turenko. Tarantool developer.
+
+## Nice ideas
+
+- Built-in help (issue TBD).
+- Swiss army knife to overview CI results ([issue][qa-gh-123]).
+
+## Disquiets and fears
+
+Listed things, which should not stall forever in my opinion. The order is
+random.
+
+- Popen [track][popen-issues] is stalled.
+- No good tool and/or service for deployment of modules to S3 based repositories.
+  - Example: [attempt][php-deploy] to use `update_repo.sh` involves too much code.
+  - It blocks [full deprecation][gh-4947] of packagecloud.
+- net.box connection from older to newer tarantool [may fail][gh-4632].
+- JDBC [track][jdbc-issues] is stalled.
+- Not upgraded mode is [not tested][gh-4801].
+- [No recipe][gh-4800] to upgrade a partially upgraded instance.
+- No tests for net.box and _vcollation [bug][gh-4691] (it's my debt).
+  - There is [agreement][gh-4691-patches-1] [how][gh-4691-patches-2] to implement them.
+- No [testing for PRs][gh-5258] from external repositories (but it is in our focus, that's good).
+- No tarantool-release packages (but I have [PoC][tarantool-release]).
+- libev is [old][gh-4909].
+- libcoro is old (Igor Munkin said that there were ARM related changes).
+- libyaml is relatively [old][gh-5008].
+- Whether out extended SQL result set metainfo fit good with JDBC?
+- Performance testing: no powerful owner.
+  - Back box testing: no deep understanding of workloads.
+  - Perf. testing in docker, [what a hell][perf-testing-docker].
+  - bench.tarantool.org is far from being usable as everyday tool
+- Tuples marshalling without reencoding [track][gh-5316] is stalled.
+- No good [LuaJIT testing][gh-4064].
+- Still some [jobs on Travis-CI][gh-4410], who own the transition plan?
+- No good Lua memory [introspection tool][gh-4414].
+- [Not all][gh-4485] tests are run in out-of-source build.
+- No testing on [gcc-4.8.5][gh-4941], which is default on CentOS 7.
+- Lua output [track][lua-output-issues] looks stalled.
+- Stalled PRs and issues in many repositories (modules, connectors).
+- No per-push testing of [modules and connectors][gh-5265].
+- No [testing of tarantoolctl rocks][gh-5164].
+- We should eventually upstream most of our patches to luarocks.
+- test-run does not support [Python 3][test-run-gh-20].
+- test-run way to assign a port involves [races][test-run-gh-141].
+- We should consider support of luatest test files in test-run.
+- test-run is [not convenient][gh-5302] for writing a multi instance test.
+- Backport LuaJIT upstream changes (at least setup some tracking process).
+  - Subtask: general + x86_64.
+  - Subtask: ARM (which one?).
+- There are no list of prerequisites to announce first LTS release series with
+  SQL.
+- Our docker images are in some [unclear state][docker-gh-136] (the link is to discussion, not about per-push / per-release deployments).
+- Stalled PRs / issues in packpack.
+- Still no [full merger documentation][doc-gh-777].
+- Binary protocol documentation is far from being convenient for a connector developer.
+- No good documentation [how to implement a module][doc-gh-1473].
+- No good documentation how to implement a connector (pitfalls and so).
+- No recipes [how to work][doc-gh-1279] with RPM / Deb packages (different scenarious).
+- Unclear guarantees about [upgrade process][doc-gh-836] (it is not based on testing, right?).
+- smtp module unable to link with bundled tarantool libcurl.
+- [Old][doc-gh-1450] tarantool versions on try.tarantool.org.
+- fstack in avro-schema can be reverted in favor of the new hack provided by Nick Zavaritsky (perf. gain is possible).
+- [No agreement][lua-c-comments] re Lua/C function comments style (read from words 'The function has the Lua API').
+- No general description of SQL type system (AFAIK).
+- No SQL type arithmetic AFAIK (an expression type is not result of a type arithmetic, but deduced from a value).
+- There were thoughts around treating numeric literals as decimals, but there are no work on this. I guess presence of a more wide numeric type may affect type arithmetic at whole: say, how overflows are handled.
+- No support of [compound statements][gh-4316] in SQL.
+
+[popen-issues]: https://github.com/tarantool/tarantool/labels/popen
+[php-deploy]: https://github.com/tarantool/tarantool-php/pull/162
+[gh-4947]: https://github.com/tarantool/tarantool/issues/4947
+[gh-4632]: https://github.com/tarantool/tarantool/issues/4632
+[jdbc-issues]: https://github.com/tarantool/tarantool-java/labels/jdbc
+[gh-4801]: https://github.com/tarantool/tarantool/issues/4801
+[gh-4800]: https://github.com/tarantool/tarantool/issues/4800
+[gh-4691]: https://github.com/tarantool/tarantool/issues/4691
+[gh-4691-patches-1]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-April/016178.html
+[gh-4691-patches-2]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-April/016177.html
+[gh-5258]: https://github.com/tarantool/tarantool/issues/5258
+[tarantool-release]: https://github.com/Totktonada/tarantool-release
+[gh-4909]: https://github.com/tarantool/tarantool/issues/4909
+[perf-testing-docker]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-February/014239.html
+[gh-5316]: https://github.com/tarantool/tarantool/issues/5316
+[gh-4064]: https://github.com/tarantool/tarantool/issues/4064
+[gh-4410]: https://github.com/tarantool/tarantool/issues/4410
+[gh-4414]: https://github.com/tarantool/tarantool/issues/4414
+[gh-4485]: https://github.com/tarantool/tarantool/issues/4485
+[gh-4941]: https://github.com/tarantool/tarantool/issues/4941
+[lua-output-issues]: https://github.com/tarantool/tarantool/labels/lua%20output
+[gh-5008]: https://github.com/tarantool/tarantool/issues/5008
+[gh-5265]: https://github.com/tarantool/tarantool/issues/5265
+[gh-5164]: https://github.com/tarantool/tarantool/issues/5164
+[test-run-gh-20]: https://github.com/tarantool/test-run/issues/20
+[test-run-gh-141]: https://github.com/tarantool/test-run/issues/141
+[gh-5302]: https://github.com/tarantool/tarantool/issues/5302
+[docker-gh-136]: https://github.com/tarantool/docker/issues/136
+[doc-gh-777]: https://github.com/tarantool/doc/issues/777
+[doc-gh-1473]: https://github.com/tarantool/doc/issues/1473
+[doc-gh-1279]: https://github.com/tarantool/doc/issues/1279
+[doc-gh-836]: https://github.com/tarantool/doc/issues/836
+[doc-gh-1450]: https://github.com/tarantool/doc/issues/1450
+[lua-c-comments]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-June/017750.html
+[gh-4316]: https://github.com/tarantool/tarantool/issues/4316
+[qa-gh-123]: https://github.com/tarantool/tarantool-qa/issues/123
+
+## Recipes
+
+### Generate module.h documentation
+
+Generate the HTML API documentation:
+
+```sh
+cmake .
+make module_api
+sed -e "s%@PROJECT_.\+_DIR@/%%" Doxyfile.API.in > Doxyfile.API
+doxygen Doxyfile.API
+```
+
+Open the API documentation in a Web browser:
+
+```sh
+xdg-open doc/api/html/index.html
+```

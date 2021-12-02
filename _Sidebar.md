@@ -35,6 +35,7 @@
 
 **How To ...?**
 * [... add new fuzzers ](Fuzzing)
+* [... build RPM or Deb package using packpack](Build-RPM-or-Deb-package-using-packpack)
 * [... calculate memory size](Memory-size-calculation)
 * [... debug core dump of stripped tarantool](How-to-debug-core-dump-of-stripped-tarantool)
 * [... debug core from different OS](How-to-debug-core-from-different-OS)
@@ -59,3 +60,5 @@
   * [Final reports](GSoC-2021#final-reports)
 
 **[Old discussions](Old-discussions)**
+
+**[Personal pages](Personal-pages)**
