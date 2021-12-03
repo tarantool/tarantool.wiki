@@ -1,7 +1,7 @@
 TL;DR
 =====
 
-> `FMT_RAW_FULL` is fastest, bue is least efficient with 18 bytes per record
+> `FMT_RAW_FULL` is fastest, but is least efficient with average 18 bytes per record.
 > `FMT_TNT_EPOCH_DATE` is most compact with average 5.9 bytes per record,
 > but is slowest.
 > Looks like `FMT_RAW_NONZERO` might be good combination of speed (close to 
