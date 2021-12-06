@@ -1,5 +1,5 @@
 ## Table of content
-- [visualisation + database](#visualisation---database)
+- [visualisation + database](#visualisation--database)
 - [bench-run](#bench-run)
 - [Sysbench](#sysbench)
 - [Cbench](#cbench)
