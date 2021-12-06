@@ -1,4 +1,5 @@
 ## Table of content
+- [visualisation + database](#visualisation---database)
 - [bench-run](#bench-run)
 - [Sysbench](#sysbench)
 - [Cbench](#cbench)
@@ -6,6 +7,25 @@
 - [TPC-C](#tpc-c)
 - [nosqlbench](#nosqlbench)
 - [TPC-H](#tpc-h)
+
+### visualisation + database
+
+The current state of performance
+
+Now, grafana used data from influxdb data source.
+
+Influxdb machine is based in VKCS and could be presented in WebUI: http://185.86.146.166:8086/
+Grafana machine is based in VKCS too: https://37.139.41.116/grafana/
+These machines are connected by the same network: grafana_performance_network
+
+To login influxdb machine go to
+ssh -i grafana-performance-nd6XDTOq.pem ubuntu@185.86.146.166
+
+Same for grafana boxes. 
+
+Pem key and credentials you can find in 1password
+
+
 
 ### bench-run
 
