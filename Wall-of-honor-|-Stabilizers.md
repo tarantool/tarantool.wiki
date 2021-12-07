@@ -2,7 +2,7 @@
 
 | Developer           | Fixed tests |
 | ------------------- | ----------- |
-| Vladimir Davydov    | 5           |
+| Vladimir Davydov    | 7           |
 | Evgeny Mekhanik     | 1           |
 | Vladislav Shpilevoy | 1           |
 
@@ -17,8 +17,12 @@
 | Vladimir Davydov    | wal_off/snapshot_stress                      | [2.10.0-beta1-223-ge0e6fe106][2.10.0-beta1-223-ge0e6fe106] |
 | Evgeny Mekhanik     | box/net.box_tx_timeout                       | [2.10.0-beta1-247-g76f3ea767][2.10.0-beta1-247-g76f3ea767] |
 | Vladislav Shpilevoy | replication-luatest/gh_5568_read_only_reason | [2.10.0-beta1-252-g5105c2d79][2.10.0-beta1-252-g5105c2d79] |
+| Vladimir Davydov    | box/net.box_reconnect_after_gh-3164          | [2.10.0-beta1-308-gd9b8c0db7][2.10.0-beta1-308-gd9b8c0db7] |
+| Vladimir Davydov    | box/func_reload                              | [2.10.0-beta1-309-g1b34d3d58][2.10.0-beta1-309-g1b34d3d58] |
 
 Tracked since 2021-11-01. Updated from time to time.
+
+<!-- Looked till 2.10.0-beta1-317-gc9787d572 -->
 
 [2.10.0-beta1-146-g4336265e5]: https://github.com/tarantool/tarantool/commit/4336265e5635e221233b3eb9936bb079fb16c9cb
 [2.10.0-beta1-147-g3bc176623]: https://github.com/tarantool/tarantool/commit/3bc176623f19a662cdb022ae99c15cc8afd2bc53
@@ -27,3 +31,5 @@ Tracked since 2021-11-01. Updated from time to time.
 [2.10.0-beta1-223-ge0e6fe106]: https://github.com/tarantool/tarantool/commit/e0e6fe106d11855631a2673dbc72a670378669aa
 [2.10.0-beta1-247-g76f3ea767]: https://github.com/tarantool/tarantool/commit/76f3ea7674edfac0b8322131c0eeb2af4294b3c8
 [2.10.0-beta1-252-g5105c2d79]: https://github.com/tarantool/tarantool/commit/5105c2d794b43d6733b3cbcbbbe418fe02d56d79
+[2.10.0-beta1-308-gd9b8c0db7]: https://github.com/tarantool/tarantool/commit/d9b8c0db79e7df4a024ca3273f663fd7d68a2d51
+[2.10.0-beta1-309-g1b34d3d58]: https://github.com/tarantool/tarantool/commit/1b34d3d58b9f357ebd9d5ce0023c6593259e1796
