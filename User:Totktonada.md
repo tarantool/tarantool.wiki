@@ -5,10 +5,13 @@ I'm Alexander Turenko. Tarantool developer.
 - Built-in help (issue TBD).
 - Swiss army knife to overview CI results ([issue][qa-gh-123]).
 
-## Disquiets and fears
+## Tracking
 
 Listed things, which should not stall forever in my opinion. The order is
 random.
+
+There are items that are going forward, but its status is not reflected there.
+I'll update in a spare time.
 
 - Popen [track][popen-issues] is stalled.
 - No good tool and/or service for deployment of modules to S3 based repositories.
@@ -66,6 +69,7 @@ random.
 - No SQL type arithmetic AFAIK (an expression type is not result of a type arithmetic, but deduced from a value).
 - There were thoughts around treating numeric literals as decimals, but there are no work on this. I guess presence of a more wide numeric type may affect type arithmetic at whole: say, how overflows are handled.
 - No support of [compound statements][gh-4316] in SQL.
+- No built-in [URL encoding][gh-3682] support.
 
 [popen-issues]: https://github.com/tarantool/tarantool/labels/popen
 [php-deploy]: https://github.com/tarantool/tarantool-php/pull/162
@@ -103,6 +107,7 @@ random.
 [lua-c-comments]: https://lists.tarantool.org/pipermail/tarantool-patches/2020-June/017750.html
 [gh-4316]: https://github.com/tarantool/tarantool/issues/4316
 [qa-gh-123]: https://github.com/tarantool/tarantool-qa/issues/123
+[gh-3682]: https://github.com/tarantool/tarantool/issues/3682
 
 ## Recipes
 
