@@ -16,43 +16,50 @@
 List of currently supported OS / DIST values:
 
 ```sh
-grep 'OS=\|DIST=' .travis.yml
-grep 'OS:\|DIST:' .gitlab-ci.yml
+$ for f in .github/workflows/*.yml; do                                      \
+    OS="$(grep -o 'OS: [^$]*' "${f}" | cut -d: -f2 | sed "s/[' ]//g")";     \
+    DIST="$(grep -o 'DIST: [^$]*' "${f}" | cut -d: -f2 | sed "s/[' ]//g")"; \
+    if [ -n "${OS}" ] && [ -n "${DIST}" ]; then                             \
+        echo "OS=${OS} DIST=${DIST}";                                       \
+    fi;                                                                     \
+  done | uniq
 ```
 
-At now (2020-01-21) it is:
+At now (2021-12-08) it is:
 
 ```sh
-OS=el DIST=6
 OS=el DIST=7
 OS=el DIST=8
-OS=fedora DIST=28
-OS=fedora DIST=29
+OS=debian DIST=buster
+OS=debian DIST=bullseye
+OS=debian DIST=stretch
 OS=fedora DIST=30
 OS=fedora DIST=31
-OS=ubuntu DIST=trusty
+OS=fedora DIST=32
+OS=fedora DIST=33
+OS=fedora DIST=34
+OS=opensuse-leap DIST=15.1
+OS=opensuse-leap DIST=15.2
 OS=ubuntu DIST=xenial
 OS=ubuntu DIST=bionic
-OS=ubuntu DIST=cosmic
-OS=ubuntu DIST=disco
-OS=ubuntu DIST=eoan
-OS=debian DIST=jessie
-OS=debian DIST=stretch
-OS=debian DIST=buster
+OS=ubuntu DIST=focal
+OS=ubuntu DIST=groovy
+OS=ubuntu DIST=hirsute
 ```
 
 ## Customization
 
 ### Debug build
 
-Default build type is RelWithDebInfo. The following patch changes it to Debug for CentOS and Fedora:
+Default build type is RelWithDebInfo. The following patch changes it to Debug
+for CentOS and Fedora:
 
 ```patch
 diff --git a/cmake/compiler.cmake b/cmake/compiler.cmake
-index 887485c80..334cec0db 100644
+index b51832624..7bf9e3f40 100644
 --- a/cmake/compiler.cmake
 +++ b/cmake/compiler.cmake
-@@ -222,6 +222,7 @@ if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
+@@ -253,6 +253,7 @@ if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
  # Remove VALGRIND code and assertions in *any* type of release build.
      add_definitions("-DNDEBUG" "-DNVALGRIND")
  endif()
@@ -61,34 +68,36 @@ index 887485c80..334cec0db 100644
  option(ENABLE_WERROR "Make all compiler warnings into errors" OFF)
  
 diff --git a/rpm/tarantool.spec b/rpm/tarantool.spec
-index 8bee71ed0..597947208 100644
+index f83ce38cc..9726d7169 100644
 --- a/rpm/tarantool.spec
 +++ b/rpm/tarantool.spec
-@@ -121,7 +121,7 @@ C and Lua/C modules.
- 
- %build
- # RHBZ #1301720: SYSCONFDIR an LOCALSTATEDIR must be specified explicitly
--%cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-+%cmake . -DCMAKE_BUILD_TYPE=Debug \
+@@ -175,7 +175,7 @@ C and Lua/C modules.
+ %cmake \
+ %endif
+        -B . \
+-         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
++         -DCMAKE_BUILD_TYPE=Debug \
           -DCMAKE_INSTALL_LOCALSTATEDIR:PATH=%{_localstatedir} \
           -DCMAKE_INSTALL_SYSCONFDIR:PATH=%{_sysconfdir} \
-          -DENABLE_BUNDLED_LIBYAML:BOOL=OFF \
+ %if %{with backtrace}
 ```
 
 ### Disable tests
 
 ```patch
 diff --git a/rpm/tarantool.spec b/rpm/tarantool.spec
-index ff95ed646..c50713b49 100644
+index f83ce38cc..10f6c8113 100644
 --- a/rpm/tarantool.spec
 +++ b/rpm/tarantool.spec
-@@ -166,7 +166,7 @@ echo "self.skip = True" > ./test/app/socket.skipcond
- # https://github.com/tarantool/tarantool/issues/1322
- echo "self.skip = True" > ./test/app/digest.skipcond
- # run a safe subset of the test suite
--cd test && ./test-run.py --force -j 1 unit/ app/ app-tap/ box/ box-tap/ engine/ vinyl/
-+#cd test && ./test-run.py --force -j 1 unit/ app/ app-tap/ box/ box-tap/ engine/ vinyl/
- %endif
+@@ -200,8 +200,8 @@ make %{?_smp_mflags}
+ # %%doc and %%license macroses are used instead
+ rm -rf %{buildroot}%{_datarootdir}/doc/tarantool/
+ 
+-%check
+-make test-force
++#%check
++#make test-force
  
  %pre
+ /usr/sbin/groupadd -r tarantool > /dev/null 2>&1 || :
 ```
