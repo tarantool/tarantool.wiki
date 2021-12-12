@@ -55,7 +55,6 @@ random.
   - Perf. testing in docker, [what a hell][perf-testing-docker].
   - bench.tarantool.org is far from being usable as everyday tool
 - [Not all][gh-4485] tests are run in out-of-source build.
-- No testing on [gcc-4.8.5][gh-4941], which is default on CentOS 7.
 - No per-push testing of [modules and connectors][gh-5265].
   - It is almost done now for particular subset of modules and connectors.
     Nice!
@@ -100,7 +99,6 @@ random.
 [gh-5316]: https://github.com/tarantool/tarantool/issues/5316
 [gh-4414]: https://github.com/tarantool/tarantool/issues/4414
 [gh-4485]: https://github.com/tarantool/tarantool/issues/4485
-[gh-4941]: https://github.com/tarantool/tarantool/issues/4941
 [lua-output-issues]: https://github.com/tarantool/tarantool/labels/lua%20output
 [gh-5008]: https://github.com/tarantool/tarantool/issues/5008
 [gh-5265]: https://github.com/tarantool/tarantool/issues/5265
