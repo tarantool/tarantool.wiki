@@ -10,58 +10,82 @@ I'm Alexander Turenko. Tarantool developer.
 Listed things, which should not stall forever in my opinion. The order is
 random.
 
+### Appserver and ecosystem
+
 - Popen [track][popen-issues] is stalled.
 - net.box connection from older to newer tarantool [may fail][gh-4632].
 - JDBC [track][jdbc-issues] is stalled.
-- Not upgraded mode is [not tested][gh-4801].
-- [No recipe][gh-4800] to upgrade a partially upgraded instance.
-- No tests for net.box and _vcollation [bug][gh-4691] (it's my debt).
-  - There is [agreement][gh-4691-patches-1] [how][gh-4691-patches-2] to implement them.
-- No tarantool-release packages (but I have [PoC][tarantool-release]).
-- libcoro is old (Igor Munkin said that there were ARM related changes).
-- libyaml is relatively [old][gh-5008].
-- Whether out extended SQL result set metainfo fit good with JDBC?
-- Performance testing: no powerful owner.
-  - Back box testing: no deep understanding of workloads.
-  - Perf. testing in docker, [what a hell][perf-testing-docker].
-  - bench.tarantool.org is far from being usable as everyday tool
 - Tuples marshalling without reencoding [track][gh-5316] is stalled.
   - Vladimir Davydov is working on msgpack object implementation, which should
     resolve the problem.
 - No good Lua memory [introspection tool][gh-4414].
+- Lua output [track][lua-output-issues] looks stalled.
+- fstack in avro-schema can be reverted in favor of the new hack provided by
+  Nick Zavaritsky (perf. gain is possible).
+- Stalled PRs / issues in packpack.
+- [No agreement][lua-c-comments] re Lua/C function comments style (read from
+  words 'The function has the Lua API').
+- No built-in [URL encoding][gh-3682] support.
+
+### SQL
+
+- Whether out extended SQL result set metainfo fit good with JDBC?
+- No general description of SQL type system (AFAIK).
+- No SQL type arithmetic AFAIK (an expression type is not result of a type
+  arithmetic, but deduced from a value).
+- There were thoughts around treating numeric literals as decimals, but there
+  are no work on this. I guess presence of a more wide numeric type may affect
+  type arithmetic at whole: say, how overflows are handled.
+- No support of [compound statements][gh-4316] in SQL.
+
+### Infrastructure
+
+- No tarantool-release packages (but I have [PoC][tarantool-release]).
+- Our docker images are in some [unclear state][docker-gh-136] (the link is to
+  discussion, not about per-push / per-release deployments).
+
+### Testing
+
+- Not upgraded mode is [not tested][gh-4801].
+- No tests for net.box and _vcollation [bug][gh-4691] (it's my debt).
+  - There is [agreement][gh-4691-patches-1] [how][gh-4691-patches-2] to
+    implement them.
+- Performance testing: no powerful owner.
+  - Back box testing: no deep understanding of workloads.
+  - Perf. testing in docker, [what a hell][perf-testing-docker].
+  - bench.tarantool.org is far from being usable as everyday tool
 - [Not all][gh-4485] tests are run in out-of-source build.
 - No testing on [gcc-4.8.5][gh-4941], which is default on CentOS 7.
-- Lua output [track][lua-output-issues] looks stalled.
-- Stalled PRs and issues in many repositories (modules, connectors).
-  - Things going to be better (we setup triage process for issues), but still
-    far from looking nice. At least for pull requests.
 - No per-push testing of [modules and connectors][gh-5265].
   - It is almost done now for particular subset of modules and connectors.
     Nice!
 - No [testing of tarantoolctl rocks][gh-5164].
-- We should eventually upstream most of our patches to luarocks.
 - test-run way to assign a port involves [races][test-run-gh-141].
 - We should [consider][test-run-gh-304] support of luatest test files in
   test-run.
   - It was implemented, but significant work is necessary on the luatest side
     (tracked in luatest issues).
 - test-run is [not convenient][gh-5302] for writing a multi instance test.
-- Our docker images are in some [unclear state][docker-gh-136] (the link is to
-  discussion, not about per-push / per-release deployments).
-- Stalled PRs / issues in packpack.
+
+### Documentation
+
 - Still no [full merger documentation][doc-gh-777].
-- Binary protocol documentation is far from being convenient for a connector developer.
+- Binary protocol documentation is far from being convenient for a connector
+  developer.
 - No good documentation [how to implement a module][doc-gh-1473].
 - No good documentation how to implement a connector (pitfalls and so).
 - No recipes [how to work][doc-gh-1279] with RPM / Deb packages (different scenarious).
 - Unclear guarantees about [upgrade process][doc-gh-836] (it is not based on testing, right?).
-- fstack in avro-schema can be reverted in favor of the new hack provided by Nick Zavaritsky (perf. gain is possible).
-- [No agreement][lua-c-comments] re Lua/C function comments style (read from words 'The function has the Lua API').
-- No general description of SQL type system (AFAIK).
-- No SQL type arithmetic AFAIK (an expression type is not result of a type arithmetic, but deduced from a value).
-- There were thoughts around treating numeric literals as decimals, but there are no work on this. I guess presence of a more wide numeric type may affect type arithmetic at whole: say, how overflows are handled.
-- No support of [compound statements][gh-4316] in SQL.
-- No built-in [URL encoding][gh-3682] support.
+
+### Code health
+
+- [No recipe][gh-4800] to upgrade a partially upgraded instance.
+- libcoro is old (Igor Munkin said that there were ARM related changes).
+- libyaml is relatively [old][gh-5008].
+- Stalled PRs and issues in many repositories (modules, connectors).
+  - Things going to be better (we setup triage process for issues), but still
+    far from looking nice. At least for pull requests.
+- We should eventually upstream most of our patches to luarocks.
 
 [popen-issues]: https://github.com/tarantool/tarantool/labels/popen
 [gh-4632]: https://github.com/tarantool/tarantool/issues/4632
