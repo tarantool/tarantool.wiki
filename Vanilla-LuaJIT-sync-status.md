@@ -6,6 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[43f11794](https://github.com/LuaJIT/LuaJIT/commit/43f11794)|Update Android build docs.|[lj-770](https://github.com/LuaJIT/LuaJIT/issues/770)|any|Android|||
 |[bfcb74ed](https://github.com/LuaJIT/LuaJIT/commit/bfcb74ed)|OSX/ARM64: Fix external unwinding.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx|||
 |[bfd07653](https://github.com/LuaJIT/LuaJIT/commit/bfd07653)|Fix string buffer method recording.|[lj-755](https://github.com/LuaJIT/LuaJIT/issues/755)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/755#issue-1024150855)||
 |[05f1984e](https://github.com/LuaJIT/LuaJIT/commit/05f1984e)|Fix interaction of profiler and ITERN recording.|[lj-754](https://github.com/LuaJIT/LuaJIT/issues/754)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/754#issue-1020505484)||
@@ -269,3 +270,4 @@ with output put to the top of the table.
 |[c7c3c4da](https://github.com/LuaJIT/LuaJIT/commit/c7c3c4da)|MIPS: Fix handling of spare long-range jump slots.||mips|any|||
 |[7381b620](https://github.com/LuaJIT/LuaJIT/commit/7381b620)|MIPS: Use precise search for exit jump patching.||mips|any|||
 |[630ff319](https://github.com/LuaJIT/LuaJIT/commit/630ff319)|Add missing LJ_MAX_JSLOTS check.||any|any|||
+
