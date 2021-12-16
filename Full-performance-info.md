@@ -14,7 +14,6 @@ The current state of performance
 
 Now, grafana used data from influxdb data source.
 
-Influxdb machine is based in VKCS and could be presented in WebUI: http://185.86.146.166:8086/
 Grafana machine is based in VKCS too: https://37.139.41.116/grafana/
 These machines are connected by the same network: grafana_performance_network
 
