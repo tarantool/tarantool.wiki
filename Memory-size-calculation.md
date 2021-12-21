@@ -29,7 +29,7 @@ Then the tuples are aligned up to `slab_alloc_granularity` (8 by default) (i.e. 
 
 ### Indexes:
 Indexes stores pointers to tuples in shared tuple arena and thus memory cost depends only on the number of records in the index.
-* Tree index costs about 18 bytes per record (10 bytes in Tarantool <= 2.1)
+* Tree index costs about 20 bytes per record (10 bytes if `hint = false` in index options, or in Tarantool <= 2.1)
 * Hash index costs about 16 bytes per record
 
 Note that the both indexes reserve 48kB during first insert, but asymptotically that is negligible.
@@ -52,12 +52,12 @@ round up - 48 bytes
 
 +16 bytes for hash index
 
-+18 bytes for tree index
++20 bytes for tree index
 
-Total 82 bytes
+Total 84 bytes
 
 We have about 10 krps and even if the snapshot process lasted for 5 minutes, we would have to store additionally 5 * 60 * 10000 = 3 000 000 records.
 
-Total cost is: 82 * (500 000 000 + 3 000 000) = 42GB
+Total cost is: 84 * (500 000 000 + 3 000 000) = 42GB
 
 It's better to reserve about 10% and allow tarantool to use 46GB
