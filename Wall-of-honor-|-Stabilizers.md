@@ -13,17 +13,17 @@
 
 ## Full
 
-| Developer           | Harvest                                      | Commit                                                     |
-| ------------------- | -------------------------------------------- | ---------------------------------------------------------- |
-| Vladimir Davydov    | xlog/panic_on_broken_lsn                     | [2.10.0-beta1-146-g4336265e5][2.10.0-beta1-146-g4336265e5] |
-| Vladimir Davydov    | box-tap/gh-5602-environment-vars-cfg         | [2.10.0-beta1-147-g3bc176623][2.10.0-beta1-147-g3bc176623] |
-| Vladimir Davydov    | box/gh-5998-one-tx-for-ddl-errinj            | [2.10.0-beta1-148-g1e56b1577][2.10.0-beta1-148-g1e56b1577] |
-| Vladimir Davydov    | app/fiber_channel                            | [2.10.0-beta1-149-g7c3f0b065][2.10.0-beta1-149-g7c3f0b065] |
-| Vladimir Davydov    | wal_off/snapshot_stress                      | [2.10.0-beta1-223-ge0e6fe106][2.10.0-beta1-223-ge0e6fe106] |
-| Evgeny Mekhanik     | box/net.box_tx_timeout                       | [2.10.0-beta1-247-g76f3ea767][2.10.0-beta1-247-g76f3ea767] |
-| Vladislav Shpilevoy | replication-luatest/gh_5568_read_only_reason | [2.10.0-beta1-252-g5105c2d79][2.10.0-beta1-252-g5105c2d79] |
-| Vladimir Davydov    | box/net.box_reconnect_after_gh-3164          | [2.10.0-beta1-308-gd9b8c0db7][2.10.0-beta1-308-gd9b8c0db7] |
-| Vladimir Davydov    | box/func_reload                              | [2.10.0-beta1-309-g1b34d3d58][2.10.0-beta1-309-g1b34d3d58] |
+| Developer           | Harvest                                                         | Commit                                                     |
+| ------------------- | --------------------------------------------------------------- | ---------------------------------------------------------- |
+| Vladimir Davydov    | xlog/panic_on_broken_lsn                                        | [2.10.0-beta1-146-g4336265e5][2.10.0-beta1-146-g4336265e5] |
+| Vladimir Davydov    | box-tap/gh-5602-environment-vars-cfg                            | [2.10.0-beta1-147-g3bc176623][2.10.0-beta1-147-g3bc176623] |
+| Vladimir Davydov    | box/gh-5998-one-tx-for-ddl-errinj                               | [2.10.0-beta1-148-g1e56b1577][2.10.0-beta1-148-g1e56b1577] |
+| Vladimir Davydov    | app/fiber_channel                                               | [2.10.0-beta1-149-g7c3f0b065][2.10.0-beta1-149-g7c3f0b065] |
+| Vladimir Davydov    | wal_off/snapshot_stress                                         | [2.10.0-beta1-223-ge0e6fe106][2.10.0-beta1-223-ge0e6fe106] |
+| Evgeny Mekhanik     | box/net.box_tx_timeout                                          | [2.10.0-beta1-247-g76f3ea767][2.10.0-beta1-247-g76f3ea767] |
+| Vladislav Shpilevoy | replication-luatest/gh_5568_read_only_reason                    | [2.10.0-beta1-252-g5105c2d79][2.10.0-beta1-252-g5105c2d79] |
+| Vladimir Davydov    | box/net.box_reconnect_after_gh-3164                             | [2.10.0-beta1-308-gd9b8c0db7][2.10.0-beta1-308-gd9b8c0db7] |
+| Vladimir Davydov    | box/func_reload                                                 | [2.10.0-beta1-309-g1b34d3d58][2.10.0-beta1-309-g1b34d3d58] |
 | Serge Petrenko      | replication/gh-3160-misc-heartbeats-on-master-changes           | [2.10.0-beta1-318-g8c187df5b][2.10.0-beta1-318-g8c187df5b] |
 | Vladislav Shpilevoy | replication-luatest/gh_5568_read_only_reason                    | [2.10.0-beta1-321-ge7f1e2fe7][2.10.0-beta1-321-ge7f1e2fe7] |
 | Georgiy Lebedev     | box-tap/gh-6198-max-cnt-of-tuple-fields-insert-overflow-err-msg | [2.10.0-beta1-322-g01ecb9b5c][2.10.0-beta1-322-g01ecb9b5c] |
