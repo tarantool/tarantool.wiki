@@ -6,7 +6,7 @@
 * [MailList](https://groups.google.com/forum/#!overview)
 * [Quora](http://www.quora.com/Tarantool)
 * [Hacker News](https://hn.algolia.com/?query=tarantool&sort=byPopularity&prefix&page=0&dateRange=all&type=story)
-* [StackOverflow](https://twitter.com/search?q=%23tarantool)
+* [StackOverflow](https://stackoverflow.com/questions/tagged/tarantool)
 * [Twitter](https://twitter.com/search?q=%23tarantool)
 * [Facebook Page](https://www.facebook.com/TarantoolDatabase)
 * [Facebook Discussion Group](https://www.facebook.com/groups/tarantool)
