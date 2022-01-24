@@ -18,6 +18,7 @@
 * [Maillist (ru)](https://groups.google.com/forum/#!forum/tarantool-ru) 
 * [Facebook Discussion Group(ru)](https://www.facebook.com/groups/tarantoolru/)
 * [VK Discussion Group (ru)](https://vk.com/tarantooldatabase)
+* [Habr (ru)](https://habr.com/ru/hub/tarantool/)
 
 ## Publications
 
