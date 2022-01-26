@@ -15,4 +15,3 @@ chmod +x tarabrt.sh
 ./tarabrt.sh -h
 ```
 
-Enjoy!
