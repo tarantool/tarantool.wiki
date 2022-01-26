@@ -6,6 +6,10 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[9512d5c1](https://github.com/LuaJIT/LuaJIT/commit/9512d5c1)|Fix pow() optimization inconsistencies.|[lj-684](https://github.com/LuaJIT/LuaJIT/issues/684)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/684#issue-849543635)||
+|[c50232eb](https://github.com/LuaJIT/LuaJIT/commit/c50232eb)|Always exit after machine code page protection change fails.|[lj-802](https://github.com/LuaJIT/LuaJIT/issues/802)|any|any|||
+|[5935564c](https://github.com/LuaJIT/LuaJIT/commit/5935564c)|Fix FOLD rule for BUFHDR append with intervening buffer use.|[lj-799](https://github.com/LuaJIT/LuaJIT/issues/799)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/799#issue-1105224498)||
+|[c929efc0](https://github.com/LuaJIT/LuaJIT/commit/c929efc0)|Fix compiled error handling for buffer methods.|[lj-798](https://github.com/LuaJIT/LuaJIT/issues/798)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/798#issue-1105201007)||
 |[4077f0c3](https://github.com/LuaJIT/LuaJIT/commit/4077f0c3)|Prevent unroll across BC_ITERN.|[lj-796](https://github.com/LuaJIT/LuaJIT/issues/796)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/796#issue-1105106896)||
 |[1dddc55c](https://github.com/LuaJIT/LuaJIT/commit/1dddc55c)|Prevent replay of buffer operation for PHI operands.|[lj-797](https://github.com/LuaJIT/LuaJIT/pull/797)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/issues/797#issue-1105114990)||
 |[b5b20191](https://github.com/LuaJIT/LuaJIT/commit/b5b20191)|Save trace recorder state around VM event call.|[gh-6782](https://github.com/tarantool/tarantool/issues/6782)|any|any|[from the original issue](https://github.com/tarantool/tarantool/issues/6782#issue-1103266999)||
