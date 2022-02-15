@@ -61,7 +61,8 @@ Tarantool has an SQL engine inherited from SQLite. We are interested in a good t
 
 ## Integration with SQLancer
 
-SQLancer is a tool for finding logic bugs in SQL engines, written in Java. It uses Pivoted Query Synthesis (PQS), Non-optimizing Reference Engine Construction (NoREC), Ternary Logic Partitioning (TLP) for building correct from syntax point of view queries and execute in database. Efficiency of SQLances has proven with popular databases like PostgreSQL, MySQL, sqlite etc. where SQLancer found [a number of bugs](https://www.manuelrigger.at/dbms-bugs/).
+SQLancer is a tool for finding logic bugs in SQL engines, written in Java. It uses Pivoted Query Synthesis (PQS), Non-optimizing Reference Engine Construction (NoREC), Ternary Logic Partitioning (TLP) for building correct from syntax point of view queries and execute in database. Efficiency of SQLances has proven with widely-used DBMSs like PostgreSQL, MySQL, sqlite etc. where SQLancer found over 450
+unique, previously unknown [bugs](https://www.manuelrigger.at/dbms-bugs/).
 
 **References**
 
