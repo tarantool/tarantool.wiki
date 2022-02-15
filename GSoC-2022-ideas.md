@@ -15,6 +15,7 @@ believe they might be of a good start in an interesting direction.
   - [Fuzzing Lua (LuaJIT) in Tarantool](#fuzzing-lua-luajit-in-tarantool)
 - [SQL](#sql)
   - [Fuzzing SQL](#fuzzing-sql-engine)
+  - [Integration with SQLancer](#sqlancer)
 
 # LuaJIT
 
@@ -46,13 +47,31 @@ or using external library with LD_PRELOAD
 
 # SQL
 
-## Fuzzing SQL engine
+## AST-based fuzzing of SQL engine
 
 Tarantool has an SQL engine inherited from SQLite. We are interested in a good testing of SQL engine.
 
 **Difficulty:** Medium
 
 **Required skills:** C++, C
+
+**Optional skills:** SQL, Lua
+
+**Mentor:** Sergey Bronnikov
+
+## Integration with SQLancer
+
+SQLancer is a tool for finding logic bugs in SQL engines, written in Java. It uses Pivoted Query Synthesis (PQS), Non-optimizing Reference Engine Construction (NoREC), Ternary Logic Partitioning (TLP) for building correct from syntax point of view queries and execute in database. Efficiency of SQLances has proven with popular databases like PostgreSQL, MySQL, sqlite etc. where SQLancer found [a number of bugs](https://www.manuelrigger.at/dbms-bugs/).
+
+**References**
+
+- [SQLancer source code repository](https://github.com/sqlancer/sqlancer#testing-approaches)
+- [Papers](https://github.com/sqlancer/sqlancer/blob/master/docs/PAPERS.md)
+- [Implementing Support for a New DBMS](https://github.com/sqlancer/sqlancer/blob/master/CONTRIBUTING.md)
+
+**Difficulty:** Medium
+
+**Required skills:** Java
 
 **Optional skills:** SQL
 
