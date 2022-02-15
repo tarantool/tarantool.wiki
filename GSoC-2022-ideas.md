@@ -15,7 +15,7 @@ believe they might be of a good start in an interesting direction.
   - [Fuzzing Lua (LuaJIT) in Tarantool](#fuzzing-lua-luajit-in-tarantool)
 - [SQL](#sql)
   - [Fuzzing SQL](#fuzzing-sql-engine)
-  - [Integration with SQLancer](#sqlancer)
+  - [Integration with SQLancer](#integration-with-sqlancer)
 
 # LuaJIT
 
