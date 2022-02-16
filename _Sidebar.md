@@ -55,9 +55,10 @@
 
 **Useful links**
 * [Resources](Resources)
-* [GSoC 2021](GSoC-2021)
+* [GSoC](GSoC)
   * [[GSoC 2021 ideas]]
-  * [Final reports](GSoC-2021#final-reports)
+  * [2021 Final reports](GSoC-2021#final-reports)
+  * [[GSoC 2022 ideas]]
 
 **[Old discussions](Old-discussions)**
 
