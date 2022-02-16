@@ -57,7 +57,7 @@
 * [Resources](Resources)
 * [GSoC](GSoC)
   * [[GSoC 2021 ideas]]
-  * [2021 Final reports](GSoC-2021#final-reports)
+  * [2021 Final reports](GSoC#final-reports)
   * [[GSoC 2022 ideas]]
 
 **[Old discussions](Old-discussions)**
