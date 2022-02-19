@@ -14,6 +14,8 @@ believe they might be of a good start in an interesting direction.
 - [Database engines](#database-engines)
   - [Add column storage engine](#add-column-storage-engine)
   - [Add B+ Tree storage engine](#add-b-tree-storage-engine)
+  - [Make _vinyl_ memory level dumping independent from _memtx_](#make-vinyl-memory-level-dumping-independent-from-memtx)
+  - [Add massive end-to-end testing for concurrent operations in _vinyl_](#add-massive-end-to-end-testing-for-concurrent-operations-in-vinyl)
 - [LuaJIT](#luajit)
   - [Fuzzing Lua (LuaJIT) in Tarantool](#fuzzing-lua-luajit-in-tarantool)
 - [SQL](#sql)
@@ -103,6 +105,36 @@ To speed up data access in Vinyl we also maintain cache of tuples (to be more pr
 **Required skills:** C
 
 **Mentor:** Nikita Pettik
+
+## Make _vinyl_ memory level dumping independent from _memtx_
+Currently, the only way of forcing [LSM-tree](https://en.wikipedia.org/wiki/Log-structured_merge-tree) based _vinyl_ engine's memory level dump is by calling `box.snapshot()`. However, this call can be slow, because it also dumps _memtx_ engine's memory and it has some side effects, such as creating a checkpoint and invoking xlog garbage collection. It would be nice if there were a separate handle for that, e.g. `box.ctl.vinyl.dump()`.
+
+**Related issues**:
+
+- [Allow to trigger dump of vinyl memory without checkpoint](https://github.com/tarantool/tarantool/issues/3640)
+
+**Difficulty:** Medium
+
+**Required skills:** C
+
+**Mentors:** Nikita Pettik, Georgiy Lebedev
+
+## Add massive end-to-end testing for concurrent operations in _vinyl_
+In [#4821](https://github.com/tarantool/tarantool/issues/4821) we found that Tarantool may crash or get stuck if a failed memory dump happens concurrently with a DDL operation. However, this is not the only case where dump failure occurring in parallel with another operation may lead to bugs. Thus, we need provide test scenarios covering combination of dump/compact fails and concurrent index/space drop/alter/creation operations. 
+
+This projects involves researching various test scenarios and test means (e.g., generation of DDL operations, possibly even fuzzing), and also investigating and fixing the bugs discovered during research.
+
+**Related issues**:
+
+- [vinyl: provide long run stress-like testing](https://github.com/tarantool/tarantool/issues/5076)
+- [vinyl: assertion fault in vy_scheduler_peek_dump()](https://github.com/tarantool/tarantool/issues/4821)
+- [Improve test checking secondary index consistency](https://github.com/tarantool/tarantool/issues/4251)
+
+**Difficulty:** Medium
+
+**Required skills:** C
+
+**Mentors:** Nikita Pettik, Georgiy Lebedev
 
 # LuaJIT
 
