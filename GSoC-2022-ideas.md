@@ -14,7 +14,9 @@ believe they might be of a good start in an interesting direction.
 - [Database engines](#database-engines)
   - [Add column storage engine](#add-column-storage-engine)
   - [Add B+ Tree storage engine](#add-b-tree-storage-engine)
-  - [Make _vinyl_ memory level dumping independent from _memtx_](#make-vinyl-memory-level-dumping-independent-from-memtx)
+  - [Calculate bloom filter and page size automatically:](#calculate-bloom-filter-and-page-size-automatically)
+  - [Implement persistent tuple cache:](#implement-persistent-tuple-cache)
+  - [Make vinyl memory level dumping independent from memtx](#make-vinyl-memory-level-dumping-independent-from-memtx)
   - [Add massive end-to-end testing for concurrent operations in _vinyl_](#add-massive-end-to-end-testing-for-concurrent-operations-in-vinyl)
 - [LuaJIT](#luajit)
   - [Fuzzing Lua (LuaJIT) in Tarantool](#fuzzing-lua-luajit-in-tarantool)
@@ -72,7 +74,7 @@ experiment with B+ tree based storage.
 
 **Mentor:** Timur Safin, Cyrill Gorkunov
 
-### Calculate bloom filter and page size automatically:
+## Calculate bloom filter and page size automatically:
 
 Vinyl is a disk storage based on LSM tree data structure. To speed up data access (which may take a while for a disk storage) we use probabilistic data structure - bloom filter. It allows us to eliminate excess data lookups - we can skip some files on disk if bloom filter application returns negative result.
 We should adjust bloom filters and page size automatically to fit a pre-defined page index size.
@@ -92,7 +94,7 @@ We have the following automatic adjustment strategies, which we should all emplo
 
 **Mentor:** Nikita Pettik
 
-### Implement persistent tuple cache:
+## Implement persistent tuple cache:
 
 To speed up data access in Vinyl we also maintain cache of tuples (to be more precise - chains of tuples) in RAM. However, it is not persistent, i.e. in instance reload its content is erased. It would be nice to dump tuple cache during checkpoint, and recover it during vinyl recovery.
 
@@ -106,7 +108,8 @@ To speed up data access in Vinyl we also maintain cache of tuples (to be more pr
 
 **Mentor:** Nikita Pettik
 
-## Make _vinyl_ memory level dumping independent from _memtx_
+## Make vinyl memory level dumping independent from memtx
+
 Currently, the only way of forcing [LSM-tree](https://en.wikipedia.org/wiki/Log-structured_merge-tree) based _vinyl_ engine's memory level dump is by calling `box.snapshot()`. However, this call can be slow, because it also dumps _memtx_ engine's memory and it has some side effects, such as creating a checkpoint and invoking xlog garbage collection. It would be nice if there were a separate handle for that, e.g. `box.ctl.vinyl.dump()`.
 
 **Related issues**:
