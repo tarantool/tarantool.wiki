@@ -139,6 +139,20 @@ This projects involves researching various test scenarios and test means (e.g., 
 
 **Mentors:** Nikita Pettik, Georgiy Lebedev
 
+## Adding the HyperLogLog algorithm to Tarantool
+
+As part of this task it is necessary to implement the function described in the issue. You need to implement the HyperLogLog algorithm or its improved version as a separate module. We also need to figure out how to incorporate this into the current architecture - one idea is to make a new kind of index that supports this kind of operation.
+
+**Related issues**:
+
+- [Introduce index:dcount() function that uses HyperLogLog algorithm](https://github.com/tarantool/tarantool/issues/6080)
+
+**Difficulty:** Medium
+
+**Required skills:** C
+
+**Mentors:** Nikita Pettik, Anastasiy Belyaev
+
 # LuaJIT
 
 ## Fuzzing Lua (LuaJIT) in Tarantool
