@@ -141,7 +141,7 @@ This projects involves researching various test scenarios and test means (e.g., 
 
 ## Adding the HyperLogLog algorithm to Tarantool
 
-As part of this task it is necessary to implement the function described in the issue. You need to implement the HyperLogLog algorithm or its improved version as a separate module. We also need to figure out how to incorporate this into the current architecture - one idea is to make a new kind of index that supports this kind of operation.
+As part of this task it is necessary to implement the function described in the issue. You need to implement the [HyperLogLog algorithm](https://towardsdatascience.com/hyperloglog-a-simple-but-powerful-algorithm-for-data-scientists-aed50fe47869) or [its improved version](https://research.google/pubs/pub40671/) as a separate module. We also need to figure out how to incorporate this into the current architecture - one idea is to make a new kind of index that supports this kind of operation.
 
 **Related issues**:
 
