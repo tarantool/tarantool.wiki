@@ -18,7 +18,7 @@ believe they might be of a good start in an interesting direction.
   - [Implement persistent tuple cache](#implement-persistent-tuple-cache)
   - [Make vinyl memory level dumping independent from memtx](#make-vinyl-memory-level-dumping-independent-from-memtx)
   - [Add massive end-to-end testing for concurrent operations in _vinyl_](#add-massive-end-to-end-testing-for-concurrent-operations-in-vinyl)
-  - [Adding the HyperLogLog algorithm to Tarantool](#implement-hyper-log-log)
+  - [Adding the HyperLogLog algorithm to Tarantool](#adding-the-hyperloglog-algorithm-to-tarantool)
 - [LuaJIT](#luajit)
   - [Fuzzing Lua (LuaJIT) in Tarantool](#fuzzing-lua-luajit-in-tarantool)
 - [SQL](#sql)
