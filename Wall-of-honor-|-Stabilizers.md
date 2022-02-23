@@ -62,7 +62,9 @@ Brief description of a fix. Hopefully it'll allow to spot repeating patterns
 and learn from the mistakes.
 
 * Commit: [2.10.0-beta2-36-gcd9fd77eb][2.10.0-beta2-36-gcd9fd77eb].
+
   Test: vinyl/gc.
+
   Fixed in: test.
 
   **Fixes a regression?** Yes. Since 2.1.1-195-g8e429f4b7 ('wal: remove old
@@ -72,7 +74,9 @@ and learn from the mistakes.
   files deletion.
 
 * Commit: [2.10.0-beta2-38-g7f8c549b5][2.10.0-beta2-38-g7f8c549b5].
+
   Test: vinyl/deferred_delete.
+
   Fixed in: test.
 
   **Fixes a regression?** Unknown.
@@ -81,7 +85,9 @@ and learn from the mistakes.
   completion of the primary index compaction.
 
 * Commit: [2.10.0-beta2-39-gcc6c328dd][2.10.0-beta2-39-gcc6c328dd].
+
   Test: vinyl/gh.
+
   Fixed in: test.
 
   **Fixes a regression?** Unknown.
@@ -90,7 +96,9 @@ and learn from the mistakes.
   `pcall()`.
 
 * Commit: [2.10.0-beta2-40-g5cd399b77][2.10.0-beta2-40-g5cd399b77].
+
   Test: vinyl/gh-4810-dump-during-index-build.
+
   Fixed in: test.
 
   **Fixes a regression?** Unknown.
@@ -100,7 +108,9 @@ and learn from the mistakes.
   index in the test.
 
 * Commit: [2.10.0-beta2-42-g41fdd2a88][2.10.0-beta2-42-g41fdd2a88].
+
   Test: box-tap/gh-6198-max-cnt-of-tuple-fields-insert-overflow-err-msg.
+
   Fixed in: test + errinj.
 
   **Fixes a regression?** No. The test was problematic since its introduction
@@ -111,7 +121,9 @@ and learn from the mistakes.
   Otherwise the test consumes a lot of memory (~6 GiB) and works unstable.
 
 * Commit: [2.10.0-beta2-43-g197088c3a][2.10.0-beta2-43-g197088c3a].
+
   Test: test/engine/errinj_ddl.
+
   Fixed in: test.
 
   **Fixes a regression?** Yes. Since 2.8.0-217-gd11fb3061 ('box: change
@@ -123,7 +135,9 @@ and learn from the mistakes.
   the message.
 
 * Commit: [2.10.0-beta2-54-gd552a1ed2][2.10.0-beta2-54-gd552a1ed2].
+
   Test: replication/gh-5806-xlog-cleanup.
+
   Fixed in: test.
 
   **Fixes a regression?** Unknown. Likely no.
@@ -135,7 +149,9 @@ and learn from the mistakes.
   Added `test_run:wait_upstream(<...>)` calls.
 
 * Commit: [2.10.0-beta2-55-g2b975e499][2.10.0-beta2-55-g2b975e499].
+
   Test: replication/errinj.
+
   Fixed in: test.
 
   **Fixes a regression?** No. However the problem is reproduced more frequently
@@ -145,7 +161,9 @@ and learn from the mistakes.
   (it is `test_run:wait_cond()` default).
 
 * Commit: [2.10.0-beta2-95-g3f86cd045][2.10.0-beta2-95-g3f86cd045].
+
   Test: box-luatest/gh_6794_recover_nonmatching_xlogs.
+
   Fixed in: test.
 
   **Fixes a regression?** No. The problem was introduced in the initial version
@@ -165,7 +183,9 @@ and learn from the mistakes.
   instance, which is expected to fail.
 
 * Commit: [2.10.0-beta2-104-g3a1c7b782][2.10.0-beta2-104-g3a1c7b782].
+
   Test: replication/election-candidate-promote.
+
   Fixed in: tarantool.
 
   **Fixes a regression?** No.
@@ -182,7 +202,9 @@ and learn from the mistakes.
   IOW, pending is a particular of active.
 
 * Commit: [2.10.0-beta2-119-g330100bf2][2.10.0-beta2-119-g330100bf2].
+
   Test: sql-tap/where7, box/varbinary_type.
+
   Fixed in: tarantool.
 
   **Fixes a regression?** No. At least, in practical terms. The problem was
