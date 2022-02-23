@@ -199,7 +199,8 @@ and learn from the mistakes.
   * pending -- has outstanding events, but the callback is not yet been
     invoked.
 
-  IOW, pending is a particular of active.
+  In those terms pending is a particular case of active, but from libev point
+  of view those are mutually exclusive.
 
 * Commit: [2.10.0-beta2-119-g330100bf2][2.10.0-beta2-119-g330100bf2].
 
