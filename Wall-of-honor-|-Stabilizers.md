@@ -3,10 +3,10 @@
 | Developer           | Fixed tests |
 | ------------------- | ----------- |
 | Vladimir Davydov    | 13          |
-| Evgeny Mekhanik     | 1           |
 | Vladislav Shpilevoy | 3           |
 | Serge Petrenko      | 3           |
 | Georgiy Lebedev     | 2           |
+| Evgeny Mekhanik     | 1           |
 | Sergey Ostanevich   | 1           |
 | Timur Safin         | 1           |
 | Alexander Tikhonov  | 1           |
