@@ -6,6 +6,8 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[9ebebc9b](https://github.com/LuaJIT/LuaJIT/commit/9ebebc9b)|Fix command-line argv handling.||any|any|||
+|[c2237247](https://github.com/LuaJIT/LuaJIT/commit/c2237247)|Don't export internal symbol.||any|any|||
 |[9512d5c1](https://github.com/LuaJIT/LuaJIT/commit/9512d5c1)|Fix pow() optimization inconsistencies.|[lj-684](https://github.com/LuaJIT/LuaJIT/issues/684)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/684#issue-849543635)||
 |[c50232eb](https://github.com/LuaJIT/LuaJIT/commit/c50232eb)|Always exit after machine code page protection change fails.|[lj-802](https://github.com/LuaJIT/LuaJIT/issues/802)|any|any|||
 |[5935564c](https://github.com/LuaJIT/LuaJIT/commit/5935564c)|Fix FOLD rule for BUFHDR append with intervening buffer use.|[lj-799](https://github.com/LuaJIT/LuaJIT/issues/799)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/799#issue-1105224498)||
