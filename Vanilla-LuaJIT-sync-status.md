@@ -199,7 +199,7 @@ with output put to the top of the table.
 |[9749952b](https://github.com/LuaJIT/LuaJIT/commit/9749952b)|DynASM/x86: Fix BMI instructions.||x86|any|||
 |[54484e25](https://github.com/LuaJIT/LuaJIT/commit/54484e25)|Minor fixes.||any|any|||
 |[94d0b530](https://github.com/LuaJIT/LuaJIT/commit/94d0b530)|MIPS: Add MIPS64 R6 port.||mips/mips64|any|||
-|[dfa692b7](https://github.com/LuaJIT/LuaJIT/commit/dfa692b7)|Fix string.char() recording with no arguments.||any|any|||
+|[dfa692b7](https://github.com/LuaJIT/LuaJIT/commit/dfa692b7)|Fix string.char() recording with no arguments.||any|any||[f3e49068](https://github.com/tarantool/luajit/commit/f3e49068)|
 |[e49863ed](https://github.com/LuaJIT/LuaJIT/commit/e49863ed)|Followup fix for embedded bytecode loader.||any|any|||
 |[82033996](https://github.com/LuaJIT/LuaJIT/commit/82033996)|Fix embedded bytecode loader.||any|any|||
 |[0bee44c9](https://github.com/LuaJIT/LuaJIT/commit/0bee44c9)|Properly fix pointer diff in string.find().|<ul><li>[gh-4476](https://github.com/tarantool/tarantool/issues/4476)</li><li>[lj-540](https://github.com/LuaJIT/LuaJIT/issues/540)</li></ul>|any|any|<ul><li>[from the Tarantool issue](https://github.com/tarantool/tarantool/issues/4476#issue-489232344)</li><li>[from the LuaJIT issue](https://github.com/LuaJIT/LuaJIT/issues/540#issuecomment-567939376)</li></ul>|[98b1cfcc](https://github.com/tarantool/luajit/commit/98b1cfcc) (via slightly different fix)|
@@ -240,7 +240,7 @@ with output put to the top of the table.
 |[20e4c529](https://github.com/LuaJIT/LuaJIT/commit/20e4c529)|DynASM/PPC: Fix shadowed variable.|[lj-461](https://github.com/LuaJIT/LuaJIT/issues/461)|ppc|any|||
 |[380e4409](https://github.com/LuaJIT/LuaJIT/commit/380e4409)|Fix overflow of snapshot map offset.||any|any||[059ad9e9](https://github.com/tarantool/luajit/commit/059ad9e9)|
 |[3404183e](https://github.com/LuaJIT/LuaJIT/commit/3404183e)|Better detection of MinGW build.||any|Windows|||
-|[0a9ff94c](https://github.com/LuaJIT/LuaJIT/commit/0a9ff94c)|Actually implement maxirconst trace limit.|[lj-430](https://github.com/LuaJIT/LuaJIT/issues/430)|any|any|||
+|[0a9ff94c](https://github.com/LuaJIT/LuaJIT/commit/0a9ff94c)|Actually implement maxirconst trace limit.|[lj-430](https://github.com/LuaJIT/LuaJIT/issues/430)|any|any||[f08aaf6d](https://github.com/tarantool/luajit/commit/f08aaf6d)|
 |[9c1b6378](https://github.com/LuaJIT/LuaJIT/commit/9c1b6378)|MIPS/MIPS64: Fix TSETR barrier (again).|[lj-441](https://github.com/LuaJIT/LuaJIT/issues/441)|mips/mips64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/files/2345867/sources.zip)||
 |[646148e7](https://github.com/LuaJIT/LuaJIT/commit/646148e7)|Fix memory probing allocator to check for valid end address, too.|[lj-445](https://github.com/LuaJIT/LuaJIT/issues/445)|any|any|||
 |[26f10238](https://github.com/LuaJIT/LuaJIT/commit/26f10238)|DynASM/x86: Fix vroundps/vroundpd encoding.|[lj-437](https://github.com/LuaJIT/LuaJIT/pull/437)|x64/x86|any|||
