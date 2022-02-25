@@ -49,6 +49,8 @@ OLAP queries in a wide-column cluster.
 
 **Difficulty:** Hard
 
+**Expected size:** 350 hours
+
 **Required skills:** C/C++
 
 **Mentor:** Kirill Yukhin
@@ -71,6 +73,8 @@ experiment with B+ tree based storage.
 
 **Difficulty:** Hard
 
+**Expected size:** 350 hours
+
 **Required skills:** C/C++
 
 **Mentor:** Timur Safin, Cyrill Gorkunov
@@ -91,6 +95,8 @@ We have the following automatic adjustment strategies, which we should all emplo
 
 **Difficulty:** Medium
 
+**Expected size:** 175 hours
+
 **Required skills:** C
 
 **Mentor:** Nikita Pettik, Anastasiy Belyaev
@@ -105,6 +111,8 @@ To speed up data access in Vinyl we also maintain cache of tuples (to be more pr
 
 **Difficulty:** Hard
 
+**Expected size:** 350 hours
+
 **Required skills:** C
 
 **Mentor:** Nikita Pettik, Anastasiy Belyaev
@@ -118,6 +126,8 @@ Currently, the only way of forcing [LSM-tree](https://en.wikipedia.org/wiki/Log-
 - [Allow to trigger dump of vinyl memory without checkpoint](https://github.com/tarantool/tarantool/issues/3640)
 
 **Difficulty:** Medium
+
+**Expected size:** 175 hours
 
 **Required skills:** C
 
@@ -136,6 +146,8 @@ This projects involves researching various test scenarios and test means (e.g., 
 
 **Difficulty:** Medium
 
+**Expected size:** 175 hours
+
 **Required skills:** C
 
 **Mentors:** Nikita Pettik, Georgiy Lebedev
@@ -149,6 +161,8 @@ As part of this task it is necessary to implement the function described in the 
 - [Introduce index:dcount() function that uses HyperLogLog algorithm](https://github.com/tarantool/tarantool/issues/6080)
 
 **Difficulty:** Medium
+
+**Expected size:** 175 hours
 
 **Required skills:** C
 
@@ -176,6 +190,8 @@ or using external library with LD_PRELOAD
 
 **Difficulty:** Moderate
 
+**Expected size:** 175 hours
+
 **Required skills:** C/C++, Lua
 
 **Desired skills:** LuaJIT internals, metamorphic testing, fuzzing testing, LibFuzzer
@@ -189,6 +205,8 @@ or using external library with LD_PRELOAD
 Tarantool has an SQL engine inherited from SQLite. We are interested in a good testing of SQL engine.
 
 **Difficulty:** Medium
+
+**Expected size:** 175 hours
 
 **Required skills:** C/C++
 
@@ -208,6 +226,8 @@ unique, previously unknown [bugs](https://www.manuelrigger.at/dbms-bugs/).
 - [Implementing Support for a New DBMS](https://github.com/sqlancer/sqlancer/blob/master/CONTRIBUTING.md)
 
 **Difficulty:** Medium
+
+**Expected size:** 175 hours
 
 **Required skills:** Java
 
@@ -232,6 +252,8 @@ and fine-tune for general case.
 
 
 **Difficulty:** Hard
+
+**Expected size:** 350 hours
 
 **Required skills:** C/C++, JIT
 
@@ -270,6 +292,8 @@ many other languages already presented there.
 
 **Difficulty:** Medium
 
+**Expected size:** 175 hours
+
 **Required skills:** TypeScript/JavaScript, Docker
 
 **Optional skills:** C/C++, LuaJIT
@@ -297,6 +321,8 @@ One should add tracing probes, evaluate overhead, and provide tutorial
 guidelines for using DTrace/SystemTap for Tarantool performance investigations.
 
 **Difficulty:** Medium
+
+**Expected size:** 175 hours
 
 **Required skills:** C/C++, Linux kernel
 
@@ -330,6 +356,8 @@ the selected approach to some of currently available replication tests.
 
 **Difficulty:** Hard
 
+**Expected size:** 350 hours
+
 **Required skills:** C/C++, Linux
 
 **Mentor:** Timur Safin
@@ -350,6 +378,8 @@ scripts. Or run specific tests natively from inside of IDE.
   to Tarantool lua debuggee, set breakpoints, watch variables, step into and out.
 
 **Difficulty:** Medium
+
+**Expected size:** 175 hours
 
 **Required skills:** Java, Lua
 
