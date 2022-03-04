@@ -134,3 +134,20 @@ Open the API documentation in a Web browser:
 ```sh
 xdg-open doc/api/html/index.html
 ```
+
+### Safe make -j
+
+Just `make -j` is not safe to use in a build script, because may trigger OOM on
+a server in CI. Use the following instead.
+
+Linux:
+
+```shell
+$ make -j $(nproc)
+```
+
+Mac OS:
+
+```shell
+$ make -j $(sysctl -n hw.logicalcpu)
+```
