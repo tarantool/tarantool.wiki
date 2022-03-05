@@ -118,6 +118,42 @@ random.
 
 ## Recipes
 
+### Working with tarantool's repository
+
+Clean up / update submodules:
+
+```shell
+$ git clean -xffd; git submodule foreach --recursive 'git clean -xffd'
+$ git submodule update --init --recursive
+```
+
+Debug / release:
+
+```shell
+$ cmake . -DCMAKE_BUILD_TYPE=Debug -DENABLE_BACKTRACE=ON -DENABLE_DIST=ON -DENABLE_FEEDBACK_DAEMON=OFF -DENABLE_BUNDLED_LIBCURL=OFF && make -j
+$ cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DENABLE_BACKTRACE=ON -DENABLE_DIST=ON -DENABLE_FEEDBACK_DAEMON=OFF -DENABLE_BUNDLED_LIBCURL=OFF && make -j
+```
+
+ASAN:
+
+```shell
+$ CC=clang-13 CXX=clang++-13 cmake . -DCMAKE_BUILD_TYPE=Debug -DENABLE_BACKTRACE=ON -DENABLE_DIST=ON -DENABLE_FEEDBACK_DAEMON=OFF -DENABLE_BUNDLED_LIBCURL=OFF -DENABLE_ASAN=ON && make -j
+```
+
+Run all tests / run one test many times:
+
+```shell
+$ ./test/test-run.py --force --long
+$ ./test/test-run.py $(yes foo/bar | head -n 100)
+```
+
+Run a test without test-run:
+
+```shell
+$ LUA_PATH='test/app-tap/lua/?.lua;;' ./src/tarantool ./test/app-tap/foo.test.lua
+$ LUA_PATH='test/sql-tap/lua/?.lua;test/sql/lua/?.lua;;' ./src/tarantool ./test/sql-tap/foo.test.lua
+```
+
 ### Generate module.h documentation
 
 Generate the HTML API documentation:
