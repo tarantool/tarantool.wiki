@@ -204,3 +204,50 @@ doubt.)
 Mac OS:
 
 Install Network Link Conditioner and turn it on (suggested by Serge Petrenko).
+
+### Estimate noise in performance measurements
+
+In `~/.bashrc`:
+
+```shell
+function s() {
+    awk '
+        BEGIN {
+            min = "NaN"
+            max = "NaN"
+            cnt = 0
+            var = "NaN"
+            sum = "NaN"
+            avg = "NaN"
+        }
+        {
+            min = (NR==1 || $1<min ? $1 : min)
+            max = (NR==1 || $1>max ? $1 : max)
+            cnt += 1
+            sum += $1
+        }
+        END {
+            avg = sum / cnt
+            var = max - min
+            var_rel = 100 * var / avg
+            print "cnt:", cnt
+            print "min:", min
+            print "max:", max
+            printf "avg: %f\n", avg
+            print "var:", var, "("var_rel"%)"
+            print ""
+        }
+    ';
+}
+```
+
+Usage example:
+
+```shell
+$ (echo 1; echo 0.8; echo 1.5; echo 1.777) | s
+cnt: 4
+min: 0.8
+max: 1.777
+avg: 1.269250
+var: 0.977 (76.9746%)
+```
