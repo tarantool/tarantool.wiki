@@ -273,3 +273,22 @@ tarantool> humanize(box.runtime.info())
   used: 4.00MiB
 ...
 ```
+
+### Find where a commit lands
+
+```shell
+$ (needle='box: add iterator type checking'; for branch in 1.7 1.9 1.10 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 master; do printf "${branch}\t"; commit_description=$(git log --oneline "origin/${branch}" | grep -F "${needle}"); [ -n "${commit_description}" ] && echo "$(git describe --long --always $(echo "${commit_description}" | cut -d" " -f1)) $(echo "${commit_description}" | cut -d" " -f2-)" || echo "(not found)"; done)
+
+1.7	(not found)
+1.9	(not found)
+1.10	1.10.12-46-gd45e5e797 box: add iterator type checking
+2.1	(not found)
+2.2	(not found)
+2.3	(not found)
+2.4	(not found)
+2.5	(not found)
+2.6	(not found)
+2.7	(not found)
+2.8	2.8.3-55-g63f76a198 box: add iterator type checking
+master	2.10.0-beta2-132-g3a98e0794 box: add iterator type checking
+```
