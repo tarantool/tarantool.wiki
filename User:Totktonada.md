@@ -251,3 +251,25 @@ max: 1.777
 avg: 1.269250
 var: 0.977 (76.9746%)
 ```
+
+### Pretty print memory info
+
+```lua
+tarantool> humanize = function(t) local res = {} for k, v in pairs(t) do if v >= 1024^3 then v = ('%.2fGiB'):format(v / 1024^3) elseif v >= 1024^2 then v = ('%.2fMiB'):format(v / 1024^2) elseif v >= 1024 then v = ('%.2fKiB'):format(v / 1024) else v = ('%.2fB'):format(v) end res[k] = v end return res end
+---
+...
+
+tarantool> box.runtime.info()
+---
+- lua: 1176459
+  maxalloc: 4398046510080
+  used: 4194304
+...
+
+tarantool> humanize(box.runtime.info())
+---
+- lua: 1.12MiB
+  maxalloc: 4096.00GiB
+  used: 4.00MiB
+...
+```
