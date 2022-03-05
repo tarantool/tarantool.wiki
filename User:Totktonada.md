@@ -151,3 +151,20 @@ Mac OS:
 ```shell
 $ make -j $(sysctl -n hw.logicalcpu)
 ```
+
+### Imitate a network delay
+
+Linux:
+
+```shell
+$ tc qdisc add dev lo root handle 1:0 netem delay 5000msec
+$ <..give workload..>
+$ tc qdisc del dev lo root
+```
+
+(`lo` is the network interface name, check `ifocnfig` or `ip address` if
+doubt.)
+
+Mac OS:
+
+Install Network Link Conditioner and turn it on (suggested by Serge Petrenko).
