@@ -22,7 +22,7 @@ believe they might be of a good start in an interesting direction.
 - [LuaJIT](#luajit)
   - [Fuzzing Lua (LuaJIT) in Tarantool](#fuzzing-lua-luajit-in-tarantool)
 - [SQL](#sql)
-  - [Grammar-based fuzzing of SQL engine](#ast-based-fuzzing-of-sql-engine)
+  - [Grammar-based fuzzing of SQL engine](#grammar-based-fuzzing-of-sql-engine)
   - [Integration with SQLancer](#integration-with-sqlancer)
   - [LLVM JIT for Tarantool SQL engine (stage 2)](#llvm-jit-for-tarantool-sql-engine-stage-2)
 - [Ecosystem](#ecosystem)
