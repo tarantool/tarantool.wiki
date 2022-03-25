@@ -22,7 +22,7 @@ believe they might be of a good start in an interesting direction.
 - [LuaJIT](#luajit)
   - [Fuzzing Lua (LuaJIT) in Tarantool](#fuzzing-lua-luajit-in-tarantool)
 - [SQL](#sql)
-  - [AST-based fuzzing of SQL engine](#ast-based-fuzzing-of-sql-engine)
+  - [Grammar-based fuzzing of SQL engine](#ast-based-fuzzing-of-sql-engine)
   - [Integration with SQLancer](#integration-with-sqlancer)
   - [LLVM JIT for Tarantool SQL engine (stage 2)](#llvm-jit-for-tarantool-sql-engine-stage-2)
 - [Ecosystem](#ecosystem)
@@ -200,9 +200,24 @@ or using external library with LD_PRELOAD
 
 # SQL
 
-## AST-based fuzzing of SQL engine
+## Grammar-based fuzzing of SQL engine
 
-Tarantool has an SQL engine inherited from SQLite. We are interested in a good testing of SQL engine.
+Tarantool has an SQL engine inherited from SQLite. We are interested in a good testing of SQL engine using fuzzing testing.
+The main idea here is to generate SQL queries valid for Tarantool SQL grammar (see [SQL reference](https://www.tarantool.io/en/doc/latest/reference/reference_sql/)), execute query on Tarantool and make sure is everything good after that.
+
+There are some ideas:
+
+- Implement a LibFuzzer-based fuzzer, like Chromium team did for SQLite, see https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/sqlite/fuzz
+- Create a port of [Sqllogictest](https://www.sqlite.org/sqllogictest/doc/trunk/about.wiki) for Tarantool
+
+**References**
+
+- [Fuzzing Book: Fuzzing with Grammars](https://www.fuzzingbook.org/html/Grammars.html)
+- [LibFuzzer Tutorial](https://github.com/google/fuzzing/blob/master/tutorial/libFuzzerTutorial.md)
+- [libFuzzer – a library for coverage-guided fuzz testing](https://llvm.org/docs/LibFuzzer.html)
+- [An introduction to LLVM libFuzzer](https://www.moritz.systems/blog/an-introduction-to-llvm-libfuzzer/)
+- [Structure-aware fuzzing for Clang and LLVM with libprotobuf-mutator](https://llvm.org/devmtg/2017-10/slides/Serebryany-Structure-aware%20fuzzing%20for%20Clang%20and%20LLVM%20with%20libprotobuf-mutator.pdf)
+- [libprotobuf-mutator](https://github.com/google/libprotobuf-mutator)
 
 **Difficulty:** Medium
 
