@@ -7,7 +7,7 @@ with output put to the top of the table.
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
 |[e2c312e0](https://github.com/LuaJIT/LuaJIT/commit/e2c312e0)|DynASM/ARM64: Fix NOP instruction for aligment|[lj-822](https://github.com/LuaJIT/LuaJIT/issues/822)|arm64|any|||
-|[43ebb949](https://github.com/LuaJIT/LuaJIT/commit/43ebb949)|Fix soft-float IR_POW splitting.|[or-152](https://github.com/openresty/luajit2/issues/152)|any|any|||
+|[43ebb949](https://github.com/LuaJIT/LuaJIT/commit/43ebb949)|Fix soft-float IR_POW splitting.|[or-152](https://github.com/openresty/luajit2/issues/152)|any|any|[from the original issue](https://github.com/openresty/luajit2/issues/152#issue-1173508744)||
 |[93a65d3c](https://github.com/LuaJIT/LuaJIT/commit/93a65d3c)|Fix BC_UCLO insertion for returns.|[lj-819](https://github.com/LuaJIT/LuaJIT/issues/819)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/819#issue-1167565009)||
 |[8b8304f1](https://github.com/LuaJIT/LuaJIT/commit/8b8304f1)|Fix compiler warning.||any|any|||
 |[96d6d503](https://github.com/LuaJIT/LuaJIT/commit/96d6d503)|Revert to trival pow() optimizations to prevent inaccuracies.|[lj-817](https://github.com/LuaJIT/LuaJIT/issues/817)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/817#issue-1162059661)||
