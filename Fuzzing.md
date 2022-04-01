@@ -24,11 +24,11 @@ How-To Use:
             -DCMAKE_BUILD_TYPE=Debug \
             -DCMAKE_C_COMPILER="/usr/bin/clang" \
             -DCMAKE_CXX_COMPILER="/usr/bin/clang++" ..
-    $ make -j
+    $ make fuzzers -j
     $ ./test/fuzz/csv_fuzzer -workers=4 ../test/static/corpus/csv
 ```
 
-- To make fuzzing testing continuous we run it per push to a master branch in our Continuous Integration tool. There is a [separate workflow in Github Actions](https://github.com/tarantool/tarantool/blob/master/.github/workflows/fuzzing.yml) to trigger running fuzzing on OSS-Fuzz infrastructure. To understanding results see appropriate section in [OSS-Fuzz documentation](https://google.github.io/oss-fuzz/getting-started/continuous-integration/#understanding-results).
+- To make fuzzing testing continuous, we run it per push to a master branch in our Continuous Integration tool. There is a [separate workflow in Github Actions](https://github.com/tarantool/tarantool/blob/master/.github/workflows/fuzzing.yml) to trigger running fuzzing on OSS-Fuzz infrastructure. To understanding results, see appropriate section in [OSS-Fuzz documentation](https://google.github.io/oss-fuzz/getting-started/continuous-integration/#understanding-results).
 
 - One can run fuzzers like OSS-Fuzz do. See OSS-Fuzz documention - https://google.github.io/oss-fuzz/advanced-topics/reproducing/. Note OSS-Fuzz pass library $LIB_FUZZING_ENGINE to linker and use external CFLAGS and CXXFLAGS. Full description how to integrate with OSS Fuzz is in [ideal integration](https://google.github.io/oss-fuzz/getting-started/new-project-guide/) and [new project guide](https://google.github.io/oss-fuzz/getting-started/new-project-guide/).
 
