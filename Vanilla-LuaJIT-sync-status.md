@@ -6,6 +6,9 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[5e3c45c4](https://github.com/LuaJIT/LuaJIT/commit/5e3c45c4)|x64: Fix RETHI/RETLO swap after call.|[lj-819](https://github.com/LuaJIT/LuaJIT/issues/819)|x64|any|||
+|[20aea939](https://github.com/LuaJIT/LuaJIT/commit/20aea939)|Fix assertion for LJ_KEYINDEX.|[lj-826](https://github.com/LuaJIT/LuaJIT/pull/826)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/826#issue-1188099614)||
+|[1cdff194](https://github.com/LuaJIT/LuaJIT/commit/1cdf194)|Add missing check for LJ_KEYINDEX in ITERN recording.|[lj-827](https://github.com/LuaJIT/LuaJIT/issues/827)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/827#issuecomment-1086638569)||
 |[e2c312e0](https://github.com/LuaJIT/LuaJIT/commit/e2c312e0)|DynASM/ARM64: Fix NOP instruction for aligment|[lj-822](https://github.com/LuaJIT/LuaJIT/issues/822)|arm64|any|||
 |[43ebb949](https://github.com/LuaJIT/LuaJIT/commit/43ebb949)|Fix soft-float IR_POW splitting.|[or-152](https://github.com/openresty/luajit2/issues/152)|any|any|[from the original issue](https://github.com/openresty/luajit2/issues/152#issue-1173508744)||
 |[93a65d3c](https://github.com/LuaJIT/LuaJIT/commit/93a65d3c)|Fix BC_UCLO insertion for returns.|[lj-819](https://github.com/LuaJIT/LuaJIT/issues/819)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/819#issue-1167565009)||
