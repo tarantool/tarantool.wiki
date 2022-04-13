@@ -1,3 +1,18 @@
+# Disclaimer
+
+We're sad to tell that Google forbids participation in GSoC 2022 for mentors
+and students from Russia and Belarus. Tarantool can't participate this year.
+
+We're working on our own program for students from Russia. Sadly, current
+situation doesn't allow us to make payments for students from other countries.
+Please, accept our excuses.
+
+We'll announce details of our program and a process of application a bit later.
+
+We hope that opensource should be trurly open and be out of politic. We
+appreciate interest and participation in the project from anyone from Earth and
+beyond.
+
 # Google Summer of Code 2022 ideas
 
 Please find below the preliminary list of ideas we would like to explore
