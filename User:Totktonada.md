@@ -20,6 +20,20 @@ I'm Alexander Turenko. Tarantool developer.
   - [Estimate noise in performance measurements](#estimate-noise-in-performance-measurements)
   - [Pretty print memory info](#pretty-print-memory-info)
   - [Find where a commit lands](#find-where-a-commit-lands)
+- [Social aspects of software engineering](#social-aspects-of-software-engineering)
+  - [Programming is about communication through code](#programming-is-about-communication-through-code)
+  - [Health of an opensource project](#health-of-an-opensource-project)
+  - [You're the owner now](#youre-the-owner-now)
+  - [Explain like I'm not you](#explain-like-im-not-you)
+  - [Understand and rewrite, not vice versa](#understand-and-rewrite-not-vice-versa)
+  - [Understand and follow, not just follow](#understand-and-follow-not-just-follow)
+  - [Etiquette rules](#etiquette-rules)
+    - [React on a feedback](#react-on-a-feedback)
+    - [Don't respond to all comments with just code diffs](#dont-respond-to-all-comments-with-just-code-diffs)
+  - [How I'm looking into code](#how-im-looking-into-code)
+    - [Is it easy to understand the new code?](#is-it-easy-to-understand-the-new-code)
+    - [Take care to existing effort](#take-care-to-existing-effort)
+  - [Force-pushes are evil? No!](#force-pushes-are-evil-no)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -331,3 +345,179 @@ $ (needle='box: add iterator type checking'; for branch in 1.7 1.9 1.10 2.1 2.2 
 2.8	2.8.3-55-g63f76a198 box: add iterator type checking
 master	2.10.0-beta2-132-g3a98e0794 box: add iterator type checking
 ```
+
+## Social aspects of software engineering
+
+Here I collect thoughts, rules, principles around communication in context of
+software engineering.
+
+### Programming is about communication through code
+
+Programming is about finding and using common patterns for me. Pushing code
+toward simplicity, where possible. Communication with future developers through
+code, sharing methods and ideas.
+
+That is why someone can say that I spin around insignificant details. I'm
+trying to find how to better communicate with a reader of my code. How to
+define common rules in the way that makes resulting code easier.
+
+Is it profitable? Of course, it decreases maintenance cost. But what is more
+important: if we're good in communication through code, the project have
+chances to be truthly alive.
+
+### Health of an opensource project
+
+A brief checklist.
+
+- `README.md`.
+
+  Really. A lot of projects don't have readme.
+
+  The readme file should have information how to install the project, how to
+  use it in the simplest variant, where to find more information.
+- No stalled issues / PRs.
+
+  It should be obvious that the project is supported and if one will meet a
+  problem, there will be one who will help with resolving.
+- Testing.
+
+  It exists, new tests are comes together with features / bugfixes.
+- CI/CD.
+
+  It exists, it green, it actual (say, uses actual framework version).
+- Release notes.
+
+  It exists, it describes incompatible changes, upgrade paths, highlight nice
+  features, link further info (issue / comment).
+
+  Release notes is information for a user and it is not the same as 'git log'.
+  Goals are different.
+- Commit messages.
+
+  Good commit messages is the measure of a project maturity.
+
+### You're the owner now
+
+When you touch some code, you become its owner. Any questions like 'how it
+supposed to work / how it works' are applicable.
+
+If a developer would legally respond 'it is not my deal' on questions regarding
+changed code, we would accumulate tech debts even faster than now.
+
+Of course, there is a line, where it starts to contradict with a common sense,
+but in general a knowledge about the changed code is required to actually
+change it.
+
+I find this approach nice. It pushes me to know more and be more confident
+about my patches.
+
+### Explain like I'm not you
+
+Unobvious changes should have an explanation in a commit message for future
+readers. Aside of being attractive formal criteria it has a practical sense.
+Supported code is read more than once in average, so costs to ease a reader's
+life are worth writting an explanation once.
+
+Personally I'm looking on past commits across different projects every day
+(usually). Just because I base my code on some existing code and so I should
+understand this existing code quite good.
+
+### Understand and rewrite, not vice versa
+
+"This is shit, I'll rewrite the code and it'll become better." No, it will not.
+
+First, you should cleanly understand a reason to change the code. Otherwise, it
+is just random whether you'll pick up good solution or bad. And just because of
+combinatorics: unlikely the best one. So, again, understanding of all possible
+ways to solve a problem (or at least much of them) increases probability to
+choose the best one.
+
+Next, you may break some guarantee, which was assumed by an author, but is not
+obvious for you. It is not good to have such undocumented things, but we often
+work with such code. C'est la vie.
+
+### Understand and follow, not just follow
+
+IOW, don't fall into a cargo cult.
+
+It is important to find how a repeating problem is solved within a project to
+follow the existing way and make the overall codebase easier to understand. But
+it is also important to understand why a particular approach was choosen and
+whether it is applicable to a particular situation.
+
+### Etiquette rules
+
+There are interation patterns, which feel annoying.
+
+* Don't react on a feedback.
+* Respond to all comments with code diffs.
+
+#### React on a feedback
+
+The review is iterative process. A reviewer may want to pass over discussions
+from a past iteration to refresh a context or verify how particular discussion
+was resolved.
+
+When a discussion is ended with a reviewer question, it looks as unresolved
+(even if it is not so). So it feels like you want someone else to track
+questions to your code.
+
+#### Don't respond to all comments with just code diffs
+
+A review comment is often a result of analysis of a problem, considering
+different ways to implement a solution, finding ways to ensure particular
+properties, writting explanations — activities of the same kind as when you
+programming, but without fun of programming.
+
+When you respond to a question or proposal with just diff, without any word, it
+feels like 'eat it'.
+
+### How I'm looking into code
+
+In the order of importance.
+
+* How good it fits to a user scenario?
+* Is it easy to understand the new code?
+* Consistency of different kinds.
+* Correctness.
+* Take care to existing effort.
+
+#### Is it easy to understand the new code?
+
+Let's imagine I'll not review. How easy will be a future work with this code
+(bugfixing, extending)?
+
+So, if I'm able to spot the idea of the code, I can decide to skip its
+validation and deliver it faster (it depends).
+
+#### Take care to existing effort
+
+I can share my vision how things should be done, but I should not insist on it
+if another good way to solve the problem is already implemented. ('Good' by
+user visible properties and readability.)
+
+### Force-pushes are evil? No!
+
+It is (almost) inevitable part of any complex development flow. There are
+long-term branches (`master`, release branches and so on) — they're never
+force-pushed. Short-term branches (features, bugfixes) are based on the
+long-term ones and they're force-pushed during development: after a review
+iteration, after looking at CI results. Developers often say 'hey, force-pushes
+are evil', but things are different for long-term and short-term branches.
+
+Since our team has a review process, a developer force-push its branch to fix
+review comments. Applying changes upward (and squashing at pushing to `master`)
+would work for a simple changes. But it does not work for patchsets of several
+commits or ones, when you provide detailed description of changes within commit
+messages. Just for example: in one of our repositories, a specifically
+formatted commit message automatically open an issue against our documentation
+team, when the commit lands into `master`. We unable to fix the message with a
+fixup commit.
+
+In fact, we pay attention to a repository history and it leads to the process,
+when a final result of a developer work (after all reviews and fixes) is a
+ready-to-go patchset upward `master` branch: it will be pushed without
+squashing or rewritting commit messages.
+
+So... I cannot agree that force-pushes should be discouraged in context of
+development (short-term) branches.
