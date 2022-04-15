@@ -3,8 +3,8 @@ Original RFC
 
 We tried to follow RFC https://hackmd.io/@Mons/S1Vfc_axK#Datetime-in-Tarantool
 [in Russian] as much as possible, but there were introduced some subtle 
-differences comparing to the spec, which hopefully simplified things mattter.
-
+differences comparing to the spec, which, hopefully, have simplified things matter
+a bit.
 
 Introduced a new builtin Tarantool module `datetime.lua` for timestamp
 and interval types support.
@@ -38,18 +38,15 @@ New built-in module `datetime`
   `date:format('%A %d, %B %Y')` will return 'Thursday 01, January 1970'.
   > See more details about `strftime` extensions introduced.
 
-* if there is no format provided then we use default
-  `tnt_datetime_to_string()` function, which converts datetime
-  to their default ISO-8601 output format, i.e.
+* if there is no format provided then we use default `tnt_datetime_to_string()` 
+  function, which converts datetime to their default ISO-8601 output format, i.e.
   `tostring(date)` will return string like "1970-01-01T00:00:00Z"
 
-* There are a number of simplified interfaces
-  - totable() for exporting table with attributes names as provided
+* There are a number of simplified interfaces:
+  - `totable()` for exporting table with attributes names as provided
     by `os.date('*t')`
-  - set() method provides unified interface to set values using
-    the set of attributes as defined above in totable()
-
-Example,
+  - `set()` method provides unified interface to set values using
+    the set of attributes as defined above in `totable()`
 
 ```lua
 
@@ -114,10 +111,11 @@ dt:set {
 
 We used FreeBSD/Olson `strftime` code for initial format support in 
 `date:format()`, but we had to extend its code to properly support output of
-nanoseconds from datetime value. We have introduced `%f` for that purpose 
-(similar to Python or CockroachDB extensions).
+nanoseconds from datetime value. 
 
-We have also added missing `%f` and width modifiers support.
+We have introduced `%f` for that purpose (similar to Python or Cockroach
+extensions), or their width modifier support, to control output
+precision for fractional part.
 
 ```lua
 tarantool> T:format('%d')
@@ -147,11 +145,11 @@ Lua intervals
 
 > Committed via https://github.com/tarantool/tarantool/pull/6516
 
-Interval arithmetics called either via `date:add{}` / `date:sub{}`,
-methods or via overloaded '+' and '-' operators (`__add`/`_sub` metamethods).
+Interval arithmetic called either via `date:add{}` / `date:sub{}`,
+methods or via overloaded '+' and '-' operators (`__add`/`_sub` meta-methods).
 
 > There is no special processing for timezone specific
-> daylight saving time changes, which impacts result of arithmetics.
+> daylight saving time changes, which impacts result of arithmetic.
 > This will be completed after Olsen database support added.
 
 If one needs to control a way arithmetic proceeded for days
@@ -181,8 +179,8 @@ operation:
      from original date 31 make result 2nd March 2004
 
 Intervals objects, created via `datetime.interval.new()` call
-and objects of the same attributes are equivalent for interval
-arithmetics and exchangeable. i.e.
+and table objects with same set of attributes are equivalent for
+interval arithmetic and easily exchangeable. i.e.
 
    dt + date.interval.new{year = 1, month = 2}
 
@@ -223,18 +221,20 @@ contain:
 - [optional] all the other fields (nsec, tzoffset, tzindex) if any of them
    were having not 0 value. They are packed naturally in little-endian order;
 
-> At the moment there is no serialization for intervals, only for
-> datetime/timestamp. Interval serialization iwll be added for SQL as fix for
-> ....
+Intervals MessagePack encoding
+==============================
 
+> At the moment there is no serialization for intervals, only for
+> datetime/timestamp. Interval serialization will be added for SQL via
+> https://github.com/tarantool/tarantool/pull/6995
 
 Datetime parsing support
 ========================
 
 > Committed via https://github.com/tarantool/tarantool/pull/6731
 
-Datetime module provides parse function to create
-datetime object given input string.
+Datetime module provides parse function to create datetime object
+given input string.
 
 `datetime.parse` function expect 1 required argument - which is
 input string, and set of optional parameters passed as table
@@ -268,9 +268,7 @@ tarantool> T = date.parse('2017-12-27T18:45:32.999999-05:00',
 tarantool> T
 - 2017-12-27T18:45:32.999999-0500
 ```
-
 Implemented according to the RFC https://hackmd.io/@Mons/S1Vfc_axK#%D0%AD%D1%82%D0%B0%D0%BF-3-%D0%9F%D0%B0%
-
 
 Datetime parsing with `strptime`-like format
 ============================================
@@ -299,24 +297,23 @@ tarantool> T
 
 tarantool> T = date.parse('1970-01-01T03:00:00.125000000+0300',
                           {format = '%FT%T.%f%z'})
-
 tarantool> T
 - 1970-01-01T03:00:00.125+0300
 ```
 
-Huge years extenstions
+Huge years extensions
 ======================
-> c-dt changes commitetd via https://github.com/tarantool/c-dt/pull/1
+> c-dt changes committed via https://github.com/tarantool/c-dt/pull/1
 > Tarantool core changes committed as part of https://github.com/tarantool/tarantool/pull/6731
 
-For the puposes of parsing datetime intervals wirth huge years values (i.e. 
-before 0001 and after 9999 which are only requested by iso-8601) we had to 
+For the purposes of parsing datetime intervals with huge years values (i.e. 
+before 0001 and after 9999, which are only required by iso-8601) we had to 
 change 2 implementations of parsers:
 
  * Default parser from c-dt
    - new c-dt version created which handles extended years range
      while parse relaxed iso8601 format strings (see more details below);
-   - tehre is family of *checked* versions of functions like 
+   - there is family of *checked* versions of functions like 
      `dt_from_ymd_checked` have been added to the `c-dt`. We use them now
      by Lua conversion code to properly handle validation of a 32-bit boundary
      values;
@@ -326,13 +323,11 @@ change 2 implementations of parsers:
  * Format-based (`strptime`-like) parser
    - Our `strptime` implementation has been extended to handle values of years
      longer than 4 digits, or even negative values. Also for consistency with
-     default parser it has been extended Zulu ('Z') military zone suffix,
-     which may be generated by default stringization routine;
+     default parser it has been extended to understand Zulu ('Z') military zone
+     suffix, which may be generated by default stringization routine;
 
- Part of #6731
-
-Relaxed date/time formats we support
-====================================
+Relaxed iso-8601 date/time formats
+=================================
 
 We support relaxed ISO-8601/RFC339 date formats. Consider RFC-3339 as a
 profile of a strict ISO-8601, not major extension. We use c-dt, which is
@@ -404,7 +399,6 @@ Intervals in C
 > had to move intervals implementation to C from Lua. So we have proceeded set
 > of refactoring and changed implementation in https://github.com/tarantool/tarantool/pull/6923
 
-
 We used to use this data structure for interval support in Lua:
 
 ```c++
@@ -423,8 +417,8 @@ struct interval {
 ```
 
 You see there were years, months separate, but seconds representing the rest of
-subfields. But it has been changed to maintain all subcomponents separately, so
-we always keep weeks, days, hours or minutes as unchanged fields:
+subfields. But it has been changed to maintain all fields separately, so
+we always keep weeks, days, hours or minutes unchanged:
 
 ```c++
 struct interval {
@@ -448,6 +442,13 @@ struct interval {
     dt_adjust_t adjust;
 };
 ```
+
+> You might ask: why there are `int32_t` used by some fields, but `double`s by others?
+> We switch to `double` once we need to support range of values wider than +-2billions.
+> We would be happily use `int64_t` here instead of `double`, but `int64_t` is boxed 
+> in LuaJIT ffi, thus would be increasing GC pressure. So after some benchmarking
+> https://gist.github.com/tsafin/618fbf847d258f6e7f5a75fdf9ea945b it was decided that 
+> `double` would be fast enough, especially if there AVX enabled in compiler.
 
 Updated interval spec
 =====================
@@ -557,7 +558,7 @@ It''s always tricky to operate with days if we move date between months of
 different lengths. The default mode is - the day number in month of original
 date should become the same day but not exceed the length of resultant month.
 
-* 28 February of non-leap year if added +1 year should become 28 february of 
+* 28 February of non-leap year if added +1 year should become 28 February of 
   a leap year;
 * Addition of year to the 29 February of a leap year would result with 28 
   February of a non-leap year;
@@ -566,22 +567,22 @@ The general rule is as following: addition of months to the date should produce
 (if possible) the same day number, if this number is not exceeding number of
 days in resultant month. Otherwise it produces the last day in month.
 
-* 31 january + 1 month = 28 or 29 february;
-* 30 january + 1 month = 28 or 29 february;
-* 29 february + 1 month = 29 march;
-* 31 march + 1 month = 30 april.
+* 31 January + 1 month = 28 or 29 February;
+* 30 January + 1 month = 28 or 29 February;
+* 29 February + 1 month = 29 march;
+* 31 March + 1 month = 30 April.
 
 Optionally you may prefer to use "accountant" logics of operations when month
 operations (addition or subtraction) should leave last day in month as last day.
 i.e.
 
-* 31 january + 1 month = 28 or 29 february (depending on leap year);
-* 29 february + 1 month = 31 march;
-* 31 march + 1 month = 30 april;
-* 30 april + 1 month = 31 may.
+* 31 January + 1 month = 28 or 29 February (depending on leap year);
+* 29 February + 1 month = 31 March;
+* 31 March + 1 month = 30 April;
+* 30 April + 1 month = 31 May.
 
-- 28 february 2001 + 1 month = 28 march 2001;
-- february 2004 + 1 month = 28 марта 2004;
+- 28 February 2001 + 1 month = 28 March 2001;
+- February 2004 + 1 month = 28 March 2004;
 
 This adjustment option named `adjust` may be passed as additional argument to
 `:add`/`:sub` methods or additional argument to interval constructor call.
@@ -589,8 +590,8 @@ This adjustment option named `adjust` may be passed as additional argument to
 There are 3 supported `adjust` values:
 
 * `none` last day mode is not maintained, if there is overflow then value is
-  truncated to the maximum possible value in month (corresponding to the c-dt
-  `DT_LIMIT`). This is default mode if not provided;
+  truncated to the maximum possible value in month (corresponding to the `c-dt`
+  `DT_LIMIT`). This is default mode if not defined otherwise;
 
 ```
     -- 29.02.* -> 29.03.*
@@ -603,7 +604,7 @@ There are 3 supported `adjust` values:
 
 ```
 -- 28.02.2001 -> 31.03.2001 -- last day in Feb 2001
--- 28.02.2004 -> 28.03.2004 -- not a last day in Feb => no abjustments
+-- 28.02.2004 -> 28.03.2004 -- not a last day in Feb => no adjustments
 -- 29.02.2004 -> 31.03.2001 -- last day in Feb 2004
 dt:add( {month = 1,  adjust = "last" } )
 ```
