@@ -182,10 +182,10 @@ Linux:
 $ make -j $(nproc)
 ```
 
-Mac OS:
+Mac OS and FreeBSD
 
 ```shell
-$ make -j $(sysctl -n hw.logicalcpu)
+$ make -j $(sysctl -n hw.ncpu)
 ```
 
 ### Imitate a network delay
