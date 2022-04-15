@@ -1,5 +1,28 @@
 I'm Alexander Turenko. Tarantool developer.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Nice ideas](#nice-ideas)
+- [Tracking](#tracking)
+  - [Appserver and ecosystem](#appserver-and-ecosystem)
+  - [SQL](#sql)
+  - [Infrastructure](#infrastructure)
+  - [Testing](#testing)
+  - [Documentation](#documentation)
+  - [Code health](#code-health)
+- [Recipes](#recipes)
+  - [Working with tarantool's repository](#working-with-tarantools-repository)
+  - [Build old tarantool version](#build-old-tarantool-version)
+  - [Generate module.h documentation](#generate-moduleh-documentation)
+  - [Safe make -j](#safe-make--j)
+  - [Imitate a network delay](#imitate-a-network-delay)
+  - [Estimate noise in performance measurements](#estimate-noise-in-performance-measurements)
+  - [Pretty print memory info](#pretty-print-memory-info)
+  - [Find where a commit lands](#find-where-a-commit-lands)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Nice ideas
 
 - Built-in help (issue TBD).
