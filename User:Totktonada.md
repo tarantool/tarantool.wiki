@@ -154,6 +154,22 @@ $ LUA_PATH='test/app-tap/lua/?.lua;;' ./src/tarantool ./test/app-tap/foo.test.lu
 $ LUA_PATH='test/sql-tap/lua/?.lua;test/sql/lua/?.lua;;' ./src/tarantool ./test/sql-tap/foo.test.lua
 ```
 
+### Build old tarantool version
+
+...on modern OS.
+
+* `2.5.1`
+
+  ```shell
+  $ git show 2.6.0-130-g0ffba1972 test/unit/guava.c | patch -p1
+  $ git show 2.10.0-beta1-377-g9c01b325a test/unit/guard.cc | sed s/xmalloc/malloc/ | patch -p1
+  ```
+* `2.5.2`, `2.5.3`, `2.6.*`, `2.7.*`, `2.8.1`, `2.8.2`
+
+  ```shell
+  $ git show 2.10.0-beta1-377-g9c01b325a test/unit/guard.cc | sed s/xmalloc/malloc/ | patch -p1
+  ```
+
 ### Generate module.h documentation
 
 Generate the HTML API documentation:
