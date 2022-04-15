@@ -198,7 +198,7 @@ $ <..give workload..>
 $ tc qdisc del dev lo root
 ```
 
-(`lo` is the network interface name, check `ifocnfig` or `ip address` if
+(`lo` is the network interface name, check `ifconfig` or `ip address` if
 doubt.)
 
 Mac OS:
