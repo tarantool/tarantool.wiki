@@ -1,5 +1,28 @@
-Original RFC
-------------
+- [Datetime RFC specification](#datetime-rfc-specification)
+  - [Third party submodules](#third-party-submodules)
+- [New built-in module `datetime`](#new-built-in-module-datetime)
+  - [`%f` flag support in `date:format()`](#f-flag-support-in-dateformat)
+  - [Lua intervals](#lua-intervals)
+- [Messagepack encoding schema](#messagepack-encoding-schema)
+  - [Datetime values encoding](#datetime-values-encoding)
+  - [Intervals values encoding](#intervals-values-encoding)
+- [Parsing of datetime literals](#parsing-of-datetime-literals)
+  - [Datetime parsing with `strptime`-like format](#datetime-parsing-with-strptime-like-format)
+- [Huge years extensions](#huge-years-extensions)
+- [Relaxed ISO-8601 date/time formats](#relaxed-iso-8601-datetime-formats)
+  - [Years](#years)
+  - [Time](#time)
+  - [Timezone](#timezone)
+- [Intervals support in C](#intervals-support-in-c)
+- [Updated interval spec](#updated-interval-spec)
+  - [Interval arithmetic](#interval-arithmetic)
+  - [Arithmetic operations](#arithmetic-operations)
+  - [Date adjustions and leap years](#date-adjustions-and-leap-years)
+  - [Stringization](#stringization)
+  - [Timezone support](#timezone-support)
+
+Datetime RFC specification
+==========================
 
 We tried to follow RFC https://hackmd.io/@Mons/S1Vfc_axK#Datetime-in-Tarantool
 [in Russian] as much as possible, but there were introduced some subtle 
@@ -9,19 +32,20 @@ a bit.
 Introduced a new builtin Tarantool module `datetime.lua` for timestamp
 and interval types support.
 
-2rd party `c-dt` by Chris Hansen
-================================
+Third party submodules
+----------------------
 
-* We introduced our own fork of `tarantool/c-dt` instead of original 
-  `chansen/c-dt` to have an easier cmake build integration and to properly
-  hide exported symbols according our current policy (i.e. all exported 
-  symbols were renamed to `tnt_*` externally).
-* `c-dt` used for date/time operations and for super fast parsing of 
-  extended iso-8601 literals. See below for more details about iso-8601 
-  extension we eploy here;
+We use 3rd party submodule `c-dt` by Chris Hansen for date/time operations and
+for super fast parsing of extended iso-8601 literals. See below for more 
+details about iso-8601 extension we employ here.
+
+For simplicity sake we have introduced our own fork of `tarantool/c-dt` 
+instead of original `chansen/c-dt` to have better cmake build integration
+and to properly hide exported symbols according to our current policy 
+(i.e. all exported symbols were renamed to `tnt_*` externally).
 
 New built-in module `datetime`
-------------------------------
+==============================
 
 > Committed via https://github.com/tarantool/tarantool/pull/6453
 
@@ -107,7 +131,7 @@ dt:set {
 ```
 
 `%f` flag support in `date:format()`
-====================================
+------------------------------------
 
 We used FreeBSD/Olson `strftime` code for initial format support in 
 `date:format()`, but we had to extend its code to properly support output of
@@ -141,7 +165,7 @@ tarantool> T:format('%FT%T.%f%z')
 ```
 
 Lua intervals
-=============
+-------------
 
 > Committed via https://github.com/tarantool/tarantool/pull/6516
 
@@ -188,8 +212,11 @@ is the same as
    dt + {year = 1, month = 2}
 
 
-Datetime MessagePack encoding
-=============================
+Messagepack encoding schema
+===========================
+
+Datetime values encoding
+------------------------
 
 > There was hot discussion of which Messagepack encoding support should be
 > selected for datetime data structures. Original MessagePack-ish schema
@@ -221,15 +248,16 @@ contain:
 - [optional] all the other fields (nsec, tzoffset, tzindex) if any of them
    were having not 0 value. They are packed naturally in little-endian order;
 
-Intervals MessagePack encoding
-==============================
+Intervals values encoding
+-------------------------
 
 > At the moment there is no serialization for intervals, only for
 > datetime/timestamp. Interval serialization will be added for SQL via
 > https://github.com/tarantool/tarantool/pull/6995
 
-Datetime parsing support
-========================
+
+Parsing of datetime literals
+============================
 
 > Committed via https://github.com/tarantool/tarantool/pull/6731
 
@@ -271,7 +299,7 @@ tarantool> T
 Implemented according to the RFC https://hackmd.io/@Mons/S1Vfc_axK#%D0%AD%D1%82%D0%B0%D0%BF-3-%D0%9F%D0%B0%
 
 Datetime parsing with `strptime`-like format
-============================================
+--------------------------------------------
 
 To parse date/time strings using format string we use
 `strptime()` implementation from FreeBSD, which is
@@ -303,6 +331,7 @@ tarantool> T
 
 Huge years extensions
 ======================
+
 > c-dt changes committed via https://github.com/tarantool/c-dt/pull/1
 > Tarantool core changes committed as part of https://github.com/tarantool/tarantool/pull/6731
 
@@ -326,10 +355,10 @@ change 2 implementations of parsers:
      default parser it has been extended to understand Zulu ('Z') military zone
      suffix, which may be generated by default stringization routine;
 
-Relaxed iso-8601 date/time formats
-=================================
+Relaxed ISO-8601 date/time formats
+==================================
 
-We support relaxed ISO-8601/RFC339 date formats. Consider RFC-3339 as a
+We support _relaxed_ ISO-8601/RFC339 date formats. Consider RFC-3339 as a
 profile of a strict ISO-8601, not major extension. We use c-dt, which is
 ISO-8601 conformant in such way that we accept superset of ISO-8601
 strings, with a few reasonable extensions.
@@ -337,7 +366,7 @@ strings, with a few reasonable extensions.
 Few examples for further clarification:
 
 Years
-=====
+-----
 
 | Basic | Extended | ... | ISO-8601? |
 |-------|----------|-----|-----------|
@@ -355,7 +384,7 @@ values, which are outside of standard [0001 .. 9999] range
 | `5879611-07-11` | `-5879610-06-22` |
 
 Time
-====
+----
 
 | Basic | Extended |
 |-------|----------|
@@ -369,7 +398,7 @@ The time designator `T` may be omitted. This is exactly how RFC3339 is
 different to strict ISO-8601.
 
 Timezone
-========
+--------
 
 We do not (yet) support names for standard time-zones (like `MSK`, or
 `EST`, or `America/New_York` or whatever) we only support numeric offsets
@@ -393,8 +422,9 @@ date, time, and timezone) putting them together as:
 > {relaxed-date} ( `[Tt ]` {relaxed-time} ( `' '` {lenient-time-zone})? )?
 
 
-Intervals in C
---------------
+Intervals support in C
+======================
+
 > For future Olson/tzdata implementation and for reuse in SQL subsystem we 
 > had to move intervals implementation to C from Lua. So we have proceeded set
 > of refactoring and changed implementation in https://github.com/tarantool/tarantool/pull/6923
@@ -452,6 +482,7 @@ struct interval {
 
 Updated interval spec
 =====================
+
 Interval arithmetic
 -------------------
 
@@ -516,7 +547,7 @@ local dt2 = datetime.new(dt:totable()):add{day = 1}
 ```
 
 Arithmetic operations
-=====================
+---------------------
 
 Date and interval objects may participate in arithmetic operations:
 * Sum of 2 intervals is interval object, which fields would be sum of each
@@ -552,7 +583,7 @@ Matrix of *subtraction* operands eligibility and their result type:
 
 
 Date adjustions and leap years
-==============================
+------------------------------
 
 It''s always tricky to operate with days if we move date between months of
 different lengths. The default mode is - the day number in month of original
@@ -613,7 +644,7 @@ dt:add( {month = 1,  adjust = "last" } )
   rules.
 
 Stringization
-=============
+-------------
 
 Intervals show each their subcomponents as negative or positive value. Seconds
 and nanoseconds normalized to the human-interpretable form.
@@ -625,7 +656,7 @@ and nanoseconds normalized to the human-interpretable form.
 
 
 Timezone support
-================
+----------------
 
 > To be implemented via https://github.com/tarantool/tarantool/pull/7007
 
