@@ -10,3 +10,4 @@
 * [[Automatic-RPM-DEB-Packages-module-building]]
 * [[LuaJIT backporting guidelines]]
 * [[LuaJIT guide]]
+* [[Good first issues]]
