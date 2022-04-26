@@ -1,7 +1,9 @@
 - [Datetime RFC specification](#datetime-rfc-specification)
   - [Third party submodules](#third-party-submodules)
 - [New built-in module `datetime`](#new-built-in-module-datetime)
+  - [Equivalence of a constructor and `:set{}`](#equivalence-of-a-constructor-and-set)
   - [`%f` flag support in `date:format()`](#f-flag-support-in-dateformat)
+  - [`tz` attribute](#tz-attribute)
   - [Lua intervals](#lua-intervals)
 - [Messagepack encoding schema](#messagepack-encoding-schema)
   - [Datetime values encoding](#datetime-values-encoding)
@@ -130,6 +132,27 @@ dt:set {
 }
 ```
 
+Equivalence of a constructor and `:set{}`
+-----------------------------------------
+By design, Lua constructor call `date.new()` and call to modifying method
+`date:set()` should always produce the same result for the same attribute sets.
+
+It was discovered that this was not the case for `timestamp` and `tzoffset` 
+(which were order dependent), so problem has been fixed by
+[datetime: make date.new{} and date:set{} equivalent #6821](https://github.com/tarantool/tarantool/pull/6821)
+
+```
+tarantool> date.new{tzoffset = '+0800', timestamp = 1630359071}
+---
+- 2021-08-30T21:31:11+0800
+...
+
+tarantool> date.new():set{tzoffset = '+0800', timestamp = 1630359071}
+---
+- 2021-08-30T21:31:11+0800
+...
+```
+
 `%f` flag support in `date:format()`
 ------------------------------------
 
@@ -164,6 +187,20 @@ tarantool> T:format('%FT%T.%f%z')
 ...
 ```
 
+`tz` attribute
+--------------
+
+We used to not support `tz` (timezone name) attribute in Lua datetime
+constructor or `:set{}` method. Partial timezone names support has been added
+to datetime literals parser since [#7007](https://github.com/tarantool/tarantool/pull/7007), so support of names in 'tz' attribute has been added since
+[datetime: handle timezone names in tz #7079](https://github.com/tarantool/tarantool/pull/7079)
+
+```
+tarantool> T = date.new{year = 1970, mon = 1, day = 1, 'tz' = 'MSK')
+tarantool> T
+- 1970-01-01T00:00:00 MSK
+```
+
 Lua intervals
 -------------
 
@@ -183,21 +220,27 @@ operation:
 
 - 'last' - mode when day snaps to the end of month, if happens:
 
+```
   -- 29.02.2004 -> 31.03.2004
   dt:add{month = 1, adjust = "last" }
+```
 
 - 'none' only truncation toward the end of month performed
   (**default mode**):
 
+```
   -- 29.02.* -> 29.03.*
   dt:add{month = 1, adjust = "none" }
+```
 
 - 'excess' - overflow mode, without any snap or truncation to
   the end of month, straight addition of days in month, stopping
   over month boundaries if there is less number of days.
 
+```
   dt = new{year = 2004, month = 1, day = 31}
   dt:add{month = 1, adjust = 'excess'} -> 02.03.2004
+```
 
   -- i.e. there were 29 days in February 2004, 2 excessive days
      from original date 31 make result 2nd March 2004
@@ -206,10 +249,14 @@ Intervals objects, created via `datetime.interval.new()` call
 and table objects with same set of attributes are equivalent for
 interval arithmetic and easily exchangeable. i.e.
 
+```
    dt + date.interval.new{year = 1, month = 2}
-
+```
 is the same as
+
+```
    dt + {year = 1, month = 2}
+```
 
 
 Messagepack encoding schema
@@ -400,9 +447,9 @@ different to strict ISO-8601.
 Timezone
 --------
 
-We do not (yet) support names for standard time-zones (like `MSK`, or
-`EST`, or `America/New_York` or whatever) we only support numeric offsets
-at the moment.
+> We used to not support names for standard time-zones (like `MSK`, or
+> `EST`, or `America/New_York` or whatever), but rather we only supported
+> numeric offsets.
 
 In a form
 
@@ -420,6 +467,25 @@ And relaxed ISO-8601 format is compositions of all relaxed subformats (i.e.
 date, time, and timezone) putting them together as:
 
 > {relaxed-date} ( `[Tt ]` {relaxed-time} ( `' '` {lenient-time-zone})? )?
+
+Since [#7007](https://github.com/tarantool/tarantool/pull/7007/) we partially
+support timezone names in addition to the timezone offsets. i.e.
+- military zone names (i.e. 'Z' for Zulu);
+- non-ambiguous timezone abbreviations (e.g. 'MSK', 'CET');
+
+But:
+- ambiguous timezone abbreviations (e.g. 'AT' which may be either 'Alaska Time'
+  or 'Atlantic Time') will produce error "could not parse '%s' - ambiguous timezone"
+- Human-readable timezone names in a form 'Europe/Moscow' will also be
+  recognized but not yet fully supported, and generate error 
+  "could not parse '%s' - nyi timezone". Full timezone name support to come with
+  Olson/tzdata patchset in a future;
+
+```lua
+  local date = require('datetime')
+  local d2 = date.parse('2000-01-01T02:00:00 MSK')
+  local d3 = date.parse('2000-01-01T02:00:00 MSK', {format = '%FT%T %Z'})
+```
 
 
 Intervals support in C
