@@ -6,6 +6,9 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[5743edf3](https://github.com/LuaJIT/LuaJIT/commit/5743edf3)|Cleanup of system and architecture support docs.|any|any||||
+|[34a62c7f](https://github.com/LuaJIT/LuaJIT/commit/34a62c7f)|Add PS5 port.|any|ps5||||
+|[1a401622](https://github.com/LuaJIT/LuaJIT/commit/1a401622)|Fix assertions.|[lj-833](https://github.com/LuaJIT/LuaJIT/issues/833)|any|any|||
 |[5e3c45c4](https://github.com/LuaJIT/LuaJIT/commit/5e3c45c4)|x64: Fix RETHI/RETLO swap after call.|[lj-819](https://github.com/LuaJIT/LuaJIT/issues/819)|x64|any|||
 |[20aea939](https://github.com/LuaJIT/LuaJIT/commit/20aea939)|Fix assertion for LJ_KEYINDEX.|[lj-826](https://github.com/LuaJIT/LuaJIT/pull/826)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/826#issue-1188099614)||
 |[1cdff194](https://github.com/LuaJIT/LuaJIT/commit/1cdf194)|Add missing check for LJ_KEYINDEX in ITERN recording.|[lj-827](https://github.com/LuaJIT/LuaJIT/issues/827)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/827#issuecomment-1086638569)||
