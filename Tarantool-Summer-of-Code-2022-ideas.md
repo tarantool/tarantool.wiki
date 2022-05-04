@@ -1,5 +1,3 @@
-# Tarantool Summer of Code 2022 ideas
-
 Please find below the preliminary list of ideas we would like to explore
 during this season of Tarantool Summer of Code. Each idea has corresponding
 difficulty level, required/optional skill sets, and mentor names.
