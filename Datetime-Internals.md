@@ -21,7 +21,9 @@
   - [Arithmetic operations](#arithmetic-operations)
   - [Date adjustions and leap years](#date-adjustions-and-leap-years)
   - [Stringization](#stringization)
-  - [Timezone support](#timezone-support)
+- [Timezone support](#timezone-support)
+  - ["Olson" DB support](#olson-db-support)
+  - [Limitations](#limitations)
 
 Datetime RFC specification
 ==========================
@@ -722,9 +724,11 @@ and nanoseconds normalized to the human-interpretable form.
 
 
 Timezone support
-----------------
+================
 
-> To be implemented via https://github.com/tarantool/tarantool/pull/7007
+> Implemented by https://github.com/tarantool/tarantool/pull/7007 ,
+> https://github.com/tarantool/tarantool/pull/7079 ,
+> https://github.com/tarantool/tarantool/pull/7130
 
 There are 2 parts of timezone names support we should take care during 
 datetime literals parsing:
@@ -735,3 +739,53 @@ datetime literals parsing:
   offset should be calculated using current Olson rule taken date base
   we see earlier in literal. i.e. it would take into consideration summer time,
   leap year and leap seconds information.
+
+"Olson" DB support
+------------------
+Tarantool uses IANA tzdata aka Olson DB facilities for timezone
+resolution at the moment of parsing of datetime literals or while
+parsing `tz` attribute in constructor, or `:set{}` method call.
+
+In addition to the `tzoffset` we provided before, we now define
+`tzindex`, the unique index assigned by Tarantool to each known IANA
+timezone.
+
+```lua
+date = require 'datetime'
+local T = date.parse '2022-01-01T00:00 Europe/Moscow'
+print(T.tzindex)
+print(T.tzoffset)
+print(T.isdst)
+```
+
+All timezone names and abbreviations, known to the current Tarantool
+version are available via `datetime.TZ` bidirectional array.
+
+```lua
+print(date.TZ['Europe/Moscow']) -- 947
+print(date.TZ[947]) -- Europe/Moscow
+```
+
+Limitations
+-----------
+
+There were moments in past history, when local mean time in some
+partcular zone used timezone offset not representable in whole
+minutes, but rather in seconds, i.e. in Moscow before 1918 there
+used to be offset +2 hours 31 minutes and 19 seconds. Please see
+Olson dump for this period
+
+```
+$ ./src/lib/tzcode/install/usr/bin/zdump -c1880,1918 -i Europe/Moscow
+
+TZ="Europe/Moscow"
+-       -       +023017 MMT
+1916-07-03      00:01:02        +023119 MMT
+1917-07-02      00      +033119 MST     1
+1917-12-27      23      +023119 MMT
+```
+
+Modern tzdata rules do not use such tiny fraction, and all timezones differ
+to UTC in units measured in minutes, not seconds. Tarantool datetime uses
+minutes internally as units for `tzoffset` so there is some loss of precision
+if you try to operate with such ancient timestamps.
