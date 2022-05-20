@@ -752,10 +752,51 @@ timezone.
 
 ```lua
 date = require 'datetime'
-local T = date.parse '2022-01-01T00:00 Europe/Moscow'
-print(T.tzindex)
-print(T.tzoffset)
-print(T.isdst)
+tarantool> T = date.parse '2022-01-01T00:00 Europe/Moscow'
+---
+...
+
+tarantool> T.tzindex
+---
+- 947
+...
+
+tarantool> T.tzoffset
+---
+- 180
+...
+
+tarantool> T.tz
+---
+- Europe/Moscow
+...
+```
+
+Now `date.isdst` field (alone and as part of `:totable()` array) is correctly
+calculated based on the corresponding to the selected localtime timezone
+attributes retrieved from Olson database for the given `tzindex` timezone.
+
+```
+tarantool> require('datetime').parse('2004-06-01T00:00 Europe/Moscow').isdst
+---
+- true
+...
+
+tarantool> require('datetime').parse('2004-12-01T00:00 Europe/Moscow'):totable()
+---
+- sec: 0
+  min: 0
+  yday: 336
+  day: 1
+  nsec: 0
+  isdst: false
+  wday: 4
+  tzoffset: 180
+  month: 12
+  year: 2004
+  hour: 0
+...
+
 ```
 
 All timezone names and abbreviations, known to the current Tarantool
