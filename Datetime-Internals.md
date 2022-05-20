@@ -772,10 +772,9 @@ tarantool> T.tz
 ...
 ```
 
-Now `date.isdst` field (alone and as part of `:totable()` array) is correctly
-calculated based on the corresponding to the selected localtime timezone
-attributes retrieved from Olson database for the given `tzindex` timezone.
-
+Now `date.isdst` field (alone and as part of `:totable()` table) is        
+correctly calculated using `tzindex` and attributes of the selected        
+timezone in the Olson DB timezone.
 ```
 tarantool> require('datetime').parse('2004-06-01T00:00 Europe/Moscow').isdst
 ---
