@@ -6,11 +6,16 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
-|[5743edf3](https://github.com/LuaJIT/LuaJIT/commit/5743edf3)|Cleanup of system and architecture support docs.|any|any||||
-|[34a62c7f](https://github.com/LuaJIT/LuaJIT/commit/34a62c7f)|Add PS5 port.|any|ps5||||
+|[bb7a3072](https://github.com/LuaJIT/LuaJIT/commit/bb7a3072)|Prevent C compiler undefined-behavior optimization.|[lj-845](https://github.com/LuaJIT/LuaJIT/issues/845)|any|any|||
+|[4ef96cff](https://github.com/LuaJIT/LuaJIT/commit/4ef96cff)|Fix alias analysis for table length forwarding.|[lj-843](https://github.com/LuaJIT/LuaJIT/pull/843)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/843#issue-1242196992)||
+|[80bb1428](https://github.com/LuaJIT/LuaJIT/commit/80bb1428)|Fix loop initialization in table.foreach().|[lj-844](https://github.com/LuaJIT/LuaJIT/issues/844)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/844#issue-1242312852)Note: this is an optimisation.||
+|[91bc6b8a](https://github.com/LuaJIT/LuaJIT/commit/91bc6b8a)|LJ_GC64: Fix HREFK optimization.|[lj-840](https://github.com/LuaJIT/LuaJIT/issues/840)|GC64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/840#issue-1223894055)||
+|[3ee3c9cf](https://github.com/LuaJIT/LuaJIT/commit/3ee3c9cf)|Fix recording of __concat metamethod.|[lj-839](https://github.com/LuaJIT/LuaJIT/issues/839)|GC64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/839#issue-1222266107)||
+|[5743edf3](https://github.com/LuaJIT/LuaJIT/commit/5743edf3)|Cleanup of system and architecture support docs.||any|any|||
+|[34a62c7f](https://github.com/LuaJIT/LuaJIT/commit/34a62c7f)|Add PS5 port.||any|ps5|||
 |[1a401622](https://github.com/LuaJIT/LuaJIT/commit/1a401622)|Fix assertions.|[lj-833](https://github.com/LuaJIT/LuaJIT/issues/833)|any|any|||
 |[5e3c45c4](https://github.com/LuaJIT/LuaJIT/commit/5e3c45c4)|x64: Fix RETHI/RETLO swap after call.|[lj-819](https://github.com/LuaJIT/LuaJIT/issues/819)|x64|any|||
-|[20aea939](https://github.com/LuaJIT/LuaJIT/commit/20aea939)|Fix assertion for LJ_KEYINDEX.|[lj-826](https://github.com/LuaJIT/LuaJIT/pull/826)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/826#issue-1188099614)||
+|[20aea939](https://github.com/LuaJIT/LuaJIT/commit/20aea939)|Fix assertion for LJ_KEYINDEX.|[lj-826](https://github.com/LuaJIT/LuaJIT/pull/826)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/826#issue-1188099614)||
 |[1cdff194](https://github.com/LuaJIT/LuaJIT/commit/1cdf194)|Add missing check for LJ_KEYINDEX in ITERN recording.|[lj-827](https://github.com/LuaJIT/LuaJIT/issues/827)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/827#issuecomment-1086638569)||
 |[e2c312e0](https://github.com/LuaJIT/LuaJIT/commit/e2c312e0)|DynASM/ARM64: Fix NOP instruction for aligment|[lj-822](https://github.com/LuaJIT/LuaJIT/issues/822)|arm64|any|||
 |[43ebb949](https://github.com/LuaJIT/LuaJIT/commit/43ebb949)|Fix soft-float IR_POW splitting.|[or-152](https://github.com/openresty/luajit2/issues/152)|any|any|[from the original issue](https://github.com/openresty/luajit2/issues/152#issue-1173508744)||
