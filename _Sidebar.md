@@ -56,6 +56,9 @@
 * [Web](Recipes-Web)
 * [Modules](Recipes-Modules)
 
+**[Upgrade instructions](Upgrade-instructions)**
+* [Fix wrong decimal indexing after upgrade to 2.10.1](Fix-wrong-order-of-decimals-and-doubles-in-indices)
+
 **Useful links**
 * [Resources](Resources)
 * [GSoC](GSoC)
