@@ -5,6 +5,27 @@ set? How to publish a release candidate or a release?
 
 The answers are here.
 
+## Table of Contents
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Status of branches](#status-of-branches)
+- [Future (series 1.10)](#future-series-110)
+  - [Release 1.10.14](#release-11014)
+- [Future (series 2)](#future-series-2)
+  - [Release 2.10.1-rc1](#release-2101-rc1)
+  - [Release 2.10.1-rc2](#release-2101-rc2)
+  - [Release 2.10.1](#release-2101)
+  - [Abandon 2.10 feature set](#abandon-210-feature-set)
+    - [Reasoning](#reasoning)
+  - [Release 2.11.0-rc1](#release-2110-rc1)
+  - [Release 2.11.0-rc2](#release-2110-rc2)
+  - [Release 2.11.0](#release-2110)
+  - [Start 2.12 feature set](#start-212-feature-set)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Status of branches
 
 Tarantool evolves in several parallel tracks. A developer looks on it as on
