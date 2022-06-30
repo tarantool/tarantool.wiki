@@ -191,7 +191,7 @@ with output put to the top of the table.
 |[34e53736](https://github.com/LuaJIT/LuaJIT/commit/34e53736)|Cleanup some arch defines and fix builds.||any|POSIX/Solaris|||
 |[d333b1a6](https://github.com/LuaJIT/LuaJIT/commit/d333b1a6)|ARM: Implement FLOAD from GG_State.|[lj-226](https://github.com/LuaJIT/LuaJIT/issues/226)|arm/LJ_GC64|any|||
 |[8ae5170c](https://github.com/LuaJIT/LuaJIT/commit/8ae5170c)|Improve assertions.||any|any|||
-|[f5b0fff5](https://github.com/LuaJIT/LuaJIT/commit/f5b0fff5)|Fix debug.debug() for non-string errors.|[lj-586](https://github.com/LuaJIT/LuaJIT/issues/586)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/586#issue-633253677)||
+|[f5b0fff5](https://github.com/LuaJIT/LuaJIT/commit/f5b0fff5)|Fix debug.debug() for non-string errors.|[lj-586](https://github.com/LuaJIT/LuaJIT/issues/586)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/586#issue-633253677)|[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
 |[1a4ff131](https://github.com/LuaJIT/LuaJIT/commit/1a4ff131)|Optimize table length computation with hinting.||any|any|||
 |[b2307c8a](https://github.com/LuaJIT/LuaJIT/commit/b2307c8a)|Remove pow() splitting and cleanup backends.|[lj-9](https://github.com/LuaJIT/LuaJIT/issues/9)|any|any|||
 |[5655be45](https://github.com/LuaJIT/LuaJIT/commit/5655be45)|Cleanup math function compilation and fix inconsistencies.||any|any|||
