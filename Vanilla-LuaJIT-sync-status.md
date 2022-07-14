@@ -1,11 +1,27 @@
 The table can be updated later using
-```
-git log --oneline --full-history <top hash in the table>..HEAD | grep -v "Merge branch"
+```sh
+git log --oneline --full-history "top hash in the table"..HEAD | grep -v "Merge branch"
 ```
 with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[899093a9](https://github.com/LuaJIT/LuaJIT/commit/899093a9)|FFI: Fix sizeof expression in C parser for reference types.|[lj-861](https://github.com/LuaJIT/LuaJIT/issues/861)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/861#issue-1299821819)||
+|[36b2962d](https://github.com/LuaJIT/LuaJIT/commit/36b2962d)|FFI: Fix ffi.alignof() for reference types.|[lj-861](https://github.com/LuaJIT/LuaJIT/issues/861)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/861#issue-1299821819)||
+|[27a6fee8](https://github.com/LuaJIT/LuaJIT/commit/27a6fee8)|FFI: Allow ffi.metatype() for typedefs with attributes.|[lj-861](https://github.com/LuaJIT/LuaJIT/issues/861)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/861#issue-1299821819)||
+|[b98b3723](https://github.com/LuaJIT/LuaJIT/commit/b98b3723)|OSX/iOS/ARM64: Fix bytecode embedding in Mach-O object file.|<ul><li>[lj-649](https://github.com/LuaJIT/LuaJIT/issues/649)</li><li>[lj-863](https://github.com/LuaJIT/LuaJIT/pull/863)</li></ul>|arm64|OSX/iOS|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/649#issuecomment-751394769)||
+|[6bda30d8](https://github.com/LuaJIT/LuaJIT/commit/6bda30d8)|LJ_GC64: Fix IR_VARG offset for fixed number of results.|<ul><li>[gh-7172](https://github.com/tarantool/tarantool/issues/7172)</li><li>[lj-864](https://github.com/LuaJIT/LuaJIT/issues/864)</li></ul>|LJ_GC64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/864#issue-1301106215)||
+|[674afcd4](https://github.com/LuaJIT/LuaJIT/commit/674afcd4)|x86/x64: Fix math.ceil(-0.9) result sign.|[lj-859](https://github.com/LuaJIT/LuaJIT/issues/859)|x86/x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/859#issue-1295084765)||
+|[2e98c3d0](https://github.com/LuaJIT/LuaJIT/commit/2e98c3d0)|Grammar and spell check.|[lj-854](https://github.com/LuaJIT/LuaJIT/pull/854)|any|any|||
+|[0065cff7](https://github.com/LuaJIT/LuaJIT/commit/0065cff7)|Make embedded bytecode readable and forward-compatible.||any|any|||
+|[6053b048](https://github.com/LuaJIT/LuaJIT/commit/6053b048)|DynASM: Fix warnings.||any|any|||
+|[7dc3850e](https://github.com/LuaJIT/LuaJIT/commit/7dc3850e)|Fix warnings in minilua.c.||any|any|||
+|[fd86c924](https://github.com/LuaJIT/LuaJIT/commit/fd86c924)|Update console build instructions.|[lj-850](https://github.com/LuaJIT/LuaJIT/pull/850)|any|Nintendo Switch|||
+|[7beb3375](https://github.com/LuaJIT/LuaJIT/commit/7beb3375)|Add Nintendo Switch port.|<ul><li>[lj-347](https://github.com/LuaJIT/LuaJIT/issues/347)</li><li>[lj-846](https://github.com/LuaJIT/LuaJIT/issues/846)</li><li>[lj-850](https://github.com/LuaJIT/LuaJIT/pull/850)</li></ul>|any|Nintendo Switch|||
+|[96157d36](https://github.com/LuaJIT/LuaJIT/commit/96157d36)|Avoid zero-sized arrays in jit_State.|[lj-850](https://github.com/LuaJIT/LuaJIT/pull/850)|any|any|||
+|[b32e9485](https://github.com/LuaJIT/LuaJIT/commit/b32e9485)|Don't use jit_State during build with JIT disabled.|[lj-850](https://github.com/LuaJIT/LuaJIT/pull/850)|any|any|||
+|[68bb1140](https://github.com/LuaJIT/LuaJIT/commit/68bb1140)|DynASM/ARM64: Fix LSL/BFI* encoding with variable registers.|[lj-848](https://github.com/LuaJIT/LuaJIT/pull/848)|arm64|any|||
+|[d4b6bb80](https://github.com/LuaJIT/LuaJIT/commit/d4b6bb80)|Fix ITERN loop detection when hook checks are enabled.||any|any|||
 |[bb7a3072](https://github.com/LuaJIT/LuaJIT/commit/bb7a3072)|Prevent C compiler undefined-behavior optimization.|[lj-845](https://github.com/LuaJIT/LuaJIT/issues/845)|any|any|||
 |[4ef96cff](https://github.com/LuaJIT/LuaJIT/commit/4ef96cff)|Fix alias analysis for table length forwarding.|[lj-843](https://github.com/LuaJIT/LuaJIT/pull/843)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/843#issue-1242196992)||
 |[80bb1428](https://github.com/LuaJIT/LuaJIT/commit/80bb1428)|Fix loop initialization in table.foreach().|[lj-844](https://github.com/LuaJIT/LuaJIT/issues/844)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/844#issue-1242312852)Note: this is an optimisation.||
