@@ -1,3 +1,5 @@
+This is an upgrade guide for fixing one specific problem which could happen with **decimal** values in **vinyl** spaces. It's only relevant when you're upgrading from Tarantool version <= 2.10.0 to anything >= 2.10.1.
+
 Before the issue [#6377](https://github.com/tarantool/tarantool/issues/6377) was fixed it was possible to get wrong ordering of decimal and double values in a "scalar" or "number" index. If such an index was built for a space using vinyl storage engine, it is persisted and is not rebuilt even after the upgrade.
 If this is the case, the user has to rebuild the affected indexes manually.
 
