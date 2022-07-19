@@ -14,8 +14,6 @@ The answers are here.
 - [Future (series 1.10)](#future-series-110)
   - [Release 1.10.14](#release-11014)
 - [Future (series 2)](#future-series-2)
-  - [Release 2.10.1-rc1](#release-2101-rc1)
-  - [Release 2.10.1-rc2](#release-2101-rc2)
   - [Release 2.10.1](#release-2101)
   - [Abandon 2.10 feature set](#abandon-210-feature-set)
     - [Reasoning](#reasoning)
@@ -71,24 +69,6 @@ document makes a guess about future (pre-)releases.
 
 The general description of those steps can be found in the [new release
 policy][new-release-policy] document (see the 'Development flow' section).
-
-### Release 2.10.1-rc1
-
-* Checkout the latest `2.10` commit.
-* [Generate][generate-changelog] `changelogs/2.10.1-rc1.md`.
-* Push annotated tag `2.10.1-rc1`.
-* Release `2.10.1-rc1` on [GitHub][github-releases].
-* Notify the Infrastructure Team.
-* Update the 'Latest pre-release' column in the table in this document.
-
-### Release 2.10.1-rc2
-
-* Checkout the latest `2.10` commit.
-* [Generate][generate-changelog] `changelogs/2.10.1-rc2.md`.
-* Push annotated tag `2.10.1-rc2`.
-* Release `2.10.1-rc2` on [GitHub][github-releases].
-* Notify the Infrastructure Team.
-* Update the 'Latest pre-release' column in the table in this document.
 
 ### Release 2.10.1
 
