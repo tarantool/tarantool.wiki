@@ -15,12 +15,22 @@
   - [Years](#years)
   - [Time](#time)
   - [Timezone](#timezone)
+- [Datetime in SQL](#datetime-in-sql)
+  - [Limitations vs ISO SQL](#limitations-vs-iso-sql)
+  - [SQL: Datetime operations](#sql-datetime-operations)
+  - [SQL built-in function `NOW()`](#sql-built-in-function-now)
+  - [SQL built-in function `DATE_PART()`](#sql-built-in-function-date_part)
 - [Intervals support in C](#intervals-support-in-c)
 - [Updated interval spec](#updated-interval-spec)
+  - [`:totable()` method](#totable-method)
   - [Interval arithmetic](#interval-arithmetic)
   - [Arithmetic operations](#arithmetic-operations)
   - [Date adjustions and leap years](#date-adjustions-and-leap-years)
   - [Stringization](#stringization)
+- [Intervals in SQL](#intervals-in-sql)
+  - [SQL: Current Limitatons](#sql-current-limitatons)
+  - [SQL: Interval Operations](#sql-interval-operations)
+  - [List of known names of interval atributes](#list-of-known-names-of-interval-atributes)
 - [Timezone support](#timezone-support)
   - ["Olson" DB support](#olson-db-support)
   - [Limitations](#limitations)
@@ -300,9 +310,86 @@ contain:
 Intervals values encoding
 -------------------------
 
-> At the moment there is no serialization for intervals, only for
-> datetime/timestamp. Interval serialization will be added for SQL via
-> https://github.com/tarantool/tarantool/pull/6995
+> Serialization for intervals has been added as part of datetime
+> SQL support via https://github.com/tarantool/tarantool/pull/6995
+
+MessagePack encoding schema for intervals is a little bit more complex
+than one used by datetime values (strictly speaking - they has nothing
+in common whatsoever).
+
+The idea is - to save interval as variant of a map with predefined
+number of known attributes names, where some attribute might be not
+defined so it will be ommitted from generated payload.
+
+```
++------+-----------------------+-----------+---------------+
+|MP_EXT|Size of packed interval|MP_INTERVAL|packed interval|
++------+-----------------------+-----------+---------------+
+```
+
+Packed interval - packed number of non-zero fields and packed non-null
+fields. Each packed field consists of two packed integer values - the
+field ID and its value. The number of non-null fields can be zero, in
+which case `packed interval` will be just packed integer `0`.
+
+List of IDs:
+0 - `year`
+1 - `month`
+2 - `week`
+3 - `day`
+4 - `hour`
+5 - `minute`
+6 - `second`
+7 - `nanosecond`
+8 - `adjust`
+
+Example of packed interval value:
+
+```
+tarantool> I = datetime.interval.new{year = 1, month = 200, day = -77}
+---
+...
+
+tarantool> I
+---
+- +1 years, 200 months, -77 days
+...
+
+tarantool> M = msgpak.encode(I)
+---
+...
+
+tarantool> M
+---
+- !!binary xwsGBAABAczIA9CzCAE=
+...
+
+tarantool> tohex = function(s) return (s:gsub('.', function(c) return string.format('%02X ', string.byte(c)) end)) end
+---
+...
+
+tarantool> tohex(M)
+---
+- 'C7 0B 06 04 00 01 01 CC C8 03 D0 B3 08 01 '
+...
+```
+
+Where:
+* `C7` - `MP_EXT`;
+* `0B` - size of a packed interval value, 11 bytes;
+* `06` - `MP_INTERVAL`;
+* `04` - number of defined fields;
+* `00` - ID of a field `year`;
+* `01` - packed value `1`;
+* `01` - ID of a field `month`;
+* `CCC8` - packed value `200`;
+* `03` - ID of a field `day`;
+* `D0B3` - packed value `-77`.
+* `08` - ID of a field `adjust`
+* `01` - packed value `1` (`DT_LIMIT`)
+
+From there we can see, that the packed interval is actually
+`1 year, 200 months and -77 days`.
 
 
 Parsing of datetime literals
@@ -489,6 +576,153 @@ But:
   local d3 = date.parse('2000-01-01T02:00:00 MSK', {format = '%FT%T %Z'})
 ```
 
+Datetime in SQL
+===============
+> SQL support of `datetime` type has been introduced by
+> https://github.com/tarantool/tarantool/pull/6908
+> https://github.com/tarantool/tarantool/pull/7137
+
+Limitations vs ISO SQL
+----------------------
+
+* Tarantool SQL does not support standard data types like `DATE`, `TIME` 
+  (with or without timezone), and `TIMESTAMP` (with or without timezone);
+* There is no yet support of standard, predefined variables and functions
+  like `localtimestamp`, `current_timestamp`;
+* Parser does not know how to properly parse and handle `EXTRACT()` function,
+  (but there is analogue for that `DATE_PART()`).
+* There is no typed `DATETIME` literals support in parser for literals in a form:
+  - `TIMESTAMP '1999-10-29 01:30:00 America/Los_Angeles PDT'`
+  - `TIMESTAMP WITH TIME ZONE '2004-10-19 10:23:54+02'`
+  - `time '04:05'`
+  - `time with time zone '04:05:06.789-8'`
+  - `DATE '1999-01-08'`
+
+SQL: Datetime operations
+------------------------
+
+One could create datetime table field using `DATETIME` type, which is
+semantially equivalent to standard `TIMESTAMP WITH TIME ZONE` type.
+
+```
+tarantool> create table T2(d datetime primary key);
+---
+- row_count: 1
+...
+
+tarantool> insert into t2 values ('2022-01-01');
+---
+- null
+- 'Type mismatch: can not convert string(''2022-01-01'') to datetime'
+...
+
+tarantool> insert into t2 values (cast('2022-01-01' as datetime));
+---
+- row_count: 1
+...
+
+tarantool> select * from t2;
+---
+- metadata:
+  - name: D
+    type: datetime
+  rows:
+  - ['2022-01-01T00:00:00Z']
+...
+```
+
+There is no implicit cast available from string expression to
+datetime expression (dislike convention used by majority of SQL vendors),
+so you need to use explicit cast in such cases (from string value to
+datetime value).
+
+You could subtract datetime and datetime, datetime and interval, or add
+datetime and interval (in any order). Please see examples of such arithmetics below in the [SQL Interval part](#sql-interval-operations).
+
+SQL built-in function `NOW()`
+-----------------------------
+
+The `NOW()` function returns the current date and time as a `DATETIME`
+value. If this function is called more than once in a query, it returns
+the same result until the query completes, unless a yield has occurred.
+On yield the value returned by `NOW()` changes.
+(For that purpose it uses ev-loop timer, which provies such behaviour
+natuarally)
+
+```
+tarantool> select now(), now(), now()
+---
+- metadata:
+  - name: COLUMN_1
+    type: datetime
+  - name: COLUMN_2
+    type: datetime
+  - name: COLUMN_3
+    type: datetime
+  rows:
+  - ['2022-07-20T19:02:02.010812282+0300', '2022-07-20T19:02:02.010812282+0300', '2022-07-20T19:02:02.010812282+0300']
+...
+```
+
+SQL built-in function `DATE_PART()`
+-----------------------------------
+
+The `DATE_PART()` function returns the requested information from a
+`DATETIME` value. It takes two arguments, the first one tells us what
+information is being requested, the second is a `DATETIME` value. Here is
+a list of supported values of the first argument and what information is
+returned:
+
+* `millennium` - milennium
+* `century` - century
+* `decade` - decade
+* `year` - year
+* `quarter` - quarter of year
+* `month` - month of year
+* `week` - week of year
+* `day` - day of month
+* `dow` - day of week
+* `doy` - day of year
+* `hour` - hour of day
+* `minute` - minute of hour
+* `second` - second of min
+* `millisecond` - millisecond of second
+* `microsecond` - microsecond of second
+* `nanosecond` - nanosecond of second
+* `epoch` - epoch
+* `timezone_offset` - timezone offset
+
+```
+tarantool> select date_part('millennium', cast({'year': 2000, 'month': 4, 'day': 5, 'hour': 6, 'min': 33, 'sec': 22, 'ns
+ec': 523999111} as datetime));
+---
+- metadata:
+  - name: COLUMN_1
+    type: integer
+  rows:
+  - [2]
+...
+
+tarantool> select date_part('day', cast({'year': 2000, 'month': 4, 'day': 5, 'hour': 6, 'min': 33, 'sec': 22, 'nsec': 52
+3999111} as datetime));
+---
+- metadata:
+  - name: COLUMN_1
+    type: integer
+  rows:
+  - [5]
+...
+
+tarantool> select date_part('nanosecond', cast({'year': 2000, 'month': 4, 'day': 5, 'hour': 6, 'min': 33, 'sec': 22, 'ns
+ec': 523999111} as datetime));
+---
+- metadata:
+  - name: COLUMN_1
+    type: integer
+  rows:
+  - [523999111]
+...
+```
 
 Intervals support in C
 ======================
@@ -550,6 +784,33 @@ struct interval {
 
 Updated interval spec
 =====================
+
+`:totable()` method
+-------------------
+
+For consistency sake (and to make it more compatible with LuaTest idioms)
+we have added to the interval object method ':totable()` which returns
+all interval subcomponents as table attributes:
+
+```
+tarantool> I = date.interval.new{year = 1, month = 200, day = -77}
+---
+...
+
+tarantool> I:totable()
+---
+- adjust: none
+  sec: 0
+  nsec: 0
+  day: -77
+  week: 0
+  hour: 0
+  month: 200
+  year: 1
+  min: 0
+...
+
+```
 
 Interval arithmetic
 -------------------
@@ -722,6 +983,152 @@ and nanoseconds normalized to the human-interpretable form.
 * '-20 months, -10 weeks, -8 hours, -10 minutes, -30 seconds';
 * '-5000000 years, -20 months, -10 weeks, -8 hours, -10 minutes, -30 seconds';
 
+> NB! There is no yet parser implemented, which would allow to parse
+> strings, representing interval values as above back to interval object.
+
+Intervals in SQL
+================
+
+> Tarantool supports `INTERVAL` type expressions in SQL since
+> https://github.com/tarantool/tarantool/pull/6995
+
+Tarantool supports intervals very differently than that you would expect
+after ISO SQL intervals. 
+
+SQL: Current Limitatons
+-----------------------
+
+* There is no yet `INTERVAL` literals support in SQL parser, thus there is no
+  simple way to create typed interval expression of a form:
+  - `SELECT INTERVAL '10 years -11 month -12 days +13:14'`
+  - `SELECT INTERVAL '4-2' YEAR TO MONTH`
+* There is no `OVERLAPS` predicate support;
+* Despite the fact that your could create column of `INTERVAL` type, but
+  you could not create index on that column and there is no comparison
+  support for interval expressions (neither for maps).
+
+SQL: Interval Operations
+------------------------
+
+Similarly to `DATETIME` type, you could define column in a type of 
+`INTERVAL`.
+```
+create table T(d datetime primary key, i interval);
+
+tarantool> insert into T values (cast('2022-02-02T01:01' as datetime), cast({'year': 1, 'month': 1} as interval));
+---
+- row_count: 1
+...
+
+tarantool> select * from t;
+---
+- metadata:
+  - name: D
+    type: datetime
+  - name: I
+    type: interval
+  rows:
+  - ['2022-02-02T01:01:00Z', '+1 years, 1 months']
+...```
+```
+
+But dislike `datetime`, `interval` could not be part of an index.
+
+```
+tarantool> create table T2(i interval primary key);
+---
+- null
+- 'Can''t create or modify index ''pk_unnamed_T2_1'' in space ''T2'': field type ''interval'' is not supported'
+...
+```
+
+There is no implicit cast available for conversions to interval from string,
+or any other type. But there is explicit cast allowed from maps.
+(See example below.)
+
+Intervals might be used in arithmetic operations like `+` or `-` only with
+datetime expression or another interval on the other hand:
+
+```
+tarantool> select * from t
+---
+- metadata:
+  - name: D
+    type: datetime
+  - name: I
+    type: interval
+  rows:
+  - ['2022-02-02T01:01:00Z', '+1 years, 1 months']
+...
+
+tarantool> select d, d + i, d + cast({'year': 1, 'month': 2} as interval) from t
+---
+- metadata:
+  - name: D
+    type: datetime
+  - name: COLUMN_1
+    type: datetime
+  - name: COLUMN_2
+    type: datetime
+  rows:
+  - ['2022-02-02T01:01:00Z', '2023-03-02T01:01:00Z', '2023-04-02T01:01:00Z']
+...
+
+tarantool> select i + cast({'year': 1, 'month': 2} as interval) from t
+---
+- metadata:
+  - name: COLUMN_1
+    type: interval
+  rows:
+  - ['+2 years, 3 months']
+...
+
+```
+
+List of known names of interval atributes
+-----------------------------------------
+
+There is predefined list of know attributes for the map if we
+want to convert one to `INTERVAL` expression:
+
+- `year`
+- `month`
+- `week`
+- `day`
+- `hour`
+- `minute`
+- `second`
+- `nsec`
+
+```
+tarantool> select cast({'year': 1, 'month': 1, 'week': 1, 'day': 1, 'hour': 1, 'min': 1, 'sec': 1} as interval)
+---
+- metadata:
+  - name: COLUMN_1
+    type: interval
+  rows:
+  - ['+1 years, 1 months, 1 weeks, 1 days, 1 hours, 1 minutes, 1 seconds']
+...
+
+tarantool> \set language lua
+
+
+tarantool> v = {year = 1, month = 1, week = 1, day = 1, hour = 1,
+         >      min = 1, sec = 1, nsec = 1, adjust = 'none'}
+---
+...
+
+tarantool> box.execute('select cast(#v as interval);', {{['#v'] = v}})
+
+---
+- metadata:
+  - name: COLUMN_1
+    type: interval
+  rows:
+  - ['+1 years, 1 months, 1 weeks, 1 days, 1 hours, 1 minutes, 1.000000001 seconds']
+...
+
+```
 
 Timezone support
 ================
