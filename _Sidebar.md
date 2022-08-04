@@ -37,7 +37,8 @@
   * [Selecting Datetime MessagePack serialization schema](Selecting-Datetime-MessagePack-serialization-schema)
 
 **How To ...?**
-* [... add new fuzzers ](Fuzzing)
+* [... configure build system](Build-options)
+* [... add new fuzzers](Fuzzing)
 * [... build RPM or Deb package using packpack](PackPack)
 * [... calculate memory size](Memory-size-calculation)
 * [... debug core dump of stripped tarantool](How-to-debug-core-dump-of-stripped-tarantool)
