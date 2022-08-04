@@ -2,7 +2,7 @@
 
 ### CMake options
 
-**-G** - CMake is a build system generator that have support of a different build systems. Tarantool supports two of them: "Make" (`GNU Makefiles`) and "Ninja" (`Ninja`). Option `-G` allows specifying a target build system on generation stage.
+**-G** - CMake is a build system generator that have support of a different build systems. Tarantool supports two of them: "Make" (`Unix Makefiles`) and "Ninja" (`Ninja`). Option `-G` allows specifying a target build system on generation stage.
 
 How building Tarantool may look like:
 
