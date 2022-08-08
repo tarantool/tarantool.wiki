@@ -31,8 +31,8 @@ branches in git. A user sees releases, feature sets and release series.
 
 | Git branch | Feature set | Latest pre-release | Latest release |
 | ---------- | ----------- | ------------------ | -------------- |
-| `1.10`     | `1.10`      | N/A                | `1.10.13`      |
-| `2.10`     | `2.10`      | `2.10.0-rc1`       | `2.10.0`       |
+| `1.10`     | `1.10`      | N/A                | `1.10.14`      |
+| `2.10`     | `2.10`      | `2.10.0-rc1`       | `2.10.1`       |
 | `master`   | `2.11`      | not yet            | not yet        |
 
 Once we released a particular set of features, we generally shouldn't extend it
