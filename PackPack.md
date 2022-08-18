@@ -35,7 +35,7 @@ Key features of PackPack are:
   - (!!) For Tarantool:
 
     ```sh
-    OS=<...> DIST=<...> make -f .gitlab.mk package
+    OS=<...> DIST=<...> make -f .pack.mk package
     ```
 * Look for the built package in `build/` directory.
 
