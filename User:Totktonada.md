@@ -213,7 +213,7 @@ Generate the HTML API documentation:
 
 ```sh
 cmake .
-make module_api
+make api
 sed -e "s%@PROJECT_.\+_DIR@/%%" Doxyfile.API.in > Doxyfile.API
 doxygen Doxyfile.API
 ```
