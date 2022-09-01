@@ -6,6 +6,16 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[03080b79](https://github.com/LuaJIT/LuaJIT/commit/03080b79)|Add -F option to override filename in jit.bcsave (luajit -b).|[lj-884](https://github.com/LuaJIT/LuaJIT/pull/884)|any|any|||
+|[3b3d427a](https://github.com/LuaJIT/LuaJIT/commit/3b3d427a)|Patch luajit.pc with INSTALL_INC, if customized.|[lj-879](https://github.com/LuaJIT/LuaJIT/pull/879)|any|any|||
+|[633f265f](https://github.com/LuaJIT/LuaJIT/commit/633f265f)|LJ_GC64: Fix lua_concat().|[lj-881](https://github.com/LuaJIT/LuaJIT/issues/881)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/881#issue-1334816276)||
+|[a93f4bb3](https://github.com/LuaJIT/LuaJIT/commit/a93f4bb3)|Prevent use of RTLD_DEFAULT when NO_RTLD_DEFAULT is defined.|[lj-880](https://github.com/LuaJIT/LuaJIT/issues/880)|any|Android|||
+|[a7d02654](https://github.com/LuaJIT/LuaJIT/commit/a7d02654)|Improve GC estimation for userdata with attached managed memory.||any|any|||
+|[9c3df68a](https://github.com/LuaJIT/LuaJIT/commit/9c3df68a)|Add missing GC steps to string buffer methods.|[lj-872](https://github.com/LuaJIT/LuaJIT/issues/872)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/872#issue-1313873017)||
+|[e1339aed](https://github.com/LuaJIT/LuaJIT/commit/e1339aed)|x86/x64: Limit VLOAD fusion to simple cases.|[lj-869](https://github.com/LuaJIT/LuaJIT/issues/869)|x86/x64|any|[from the original issue](https://github.com/ccagml/use_luajit/blob/main/start_gs.lua)||
+|[3065c910](https://github.com/LuaJIT/LuaJIT/commit/3065c910)|OSX/iOS/ARM64: Fix generation of Mach-O object files.|[lj-865](https://github.com/LuaJIT/LuaJIT/issues/865)|arm64|OSX/iOS|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/865#issue-1303410105)||
+|[32984282](https://github.com/LuaJIT/LuaJIT/commit/32984282)|Prevent trace start at BC_ITERL after compiled BC_ITERN.|[lj-869](https://github.com/LuaJIT/LuaJIT/issues/869)|any|any|[from the original issue](https://github.com/ccagml/use_luajit/blob/main/start_gs.lua)||
+|[5677985d](https://github.com/LuaJIT/LuaJIT/commit/5677985d)|ARM64: Allow building with unwinding disabled.|[lj-866](https://github.com/LuaJIT/LuaJIT/issues/866)|arm64|any|||
 |[899093a9](https://github.com/LuaJIT/LuaJIT/commit/899093a9)|FFI: Fix sizeof expression in C parser for reference types.|[lj-861](https://github.com/LuaJIT/LuaJIT/issues/861)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/861#issue-1299821819)||
 |[36b2962d](https://github.com/LuaJIT/LuaJIT/commit/36b2962d)|FFI: Fix ffi.alignof() for reference types.|[lj-861](https://github.com/LuaJIT/LuaJIT/issues/861)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/861#issue-1299821819)||
 |[27a6fee8](https://github.com/LuaJIT/LuaJIT/commit/27a6fee8)|FFI: Allow ffi.metatype() for typedefs with attributes.|[lj-861](https://github.com/LuaJIT/LuaJIT/issues/861)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/861#issue-1299821819)||
