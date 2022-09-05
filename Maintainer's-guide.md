@@ -14,7 +14,7 @@ The answers are here.
 - [Future (series 1.10)](#future-series-110)
   - [Release 1.10.14](#release-11014)
 - [Future (series 2)](#future-series-2)
-  - [Release 2.10.2](#release-2101)
+  - [Release 2.10.1](#release-2101)
   - [Abandon 2.10 feature set](#abandon-210-feature-set)
     - [Reasoning](#reasoning)
   - [Release 2.11.0-rc1](#release-2110-rc1)
@@ -32,7 +32,7 @@ branches in git. A user sees releases, feature sets and release series.
 | Git branch | Feature set | Latest pre-release | Latest release |
 | ---------- | ----------- | ------------------ | -------------- |
 | `1.10`     | `1.10`      | N/A                | `1.10.14`      |
-| `2.10`     | `2.10`      | `2.10.0-rc1`       | `2.10.1`       |
+| `2.10`     | `2.10`      | `2.10.0-rc1`       | `2.10.2`       |
 | `master`   | `2.11`      | not yet            | not yet        |
 
 Once we released a particular set of features, we generally shouldn't extend it
