@@ -48,6 +48,7 @@
 * [... collect a coredump](How-to-collect-a-coredump)
 * [... generate luacov report for builtin module](How-to-generate-Lua-coverage-report-for-built-in-module%3F)
 * [... verify modified lua files via luacheck](https://github.com/tarantool/tarantool/wiki/How-to-verify-all-modified-lua-files-via-luachecks%3F)
+* [... verify Lua files in third_party?](How-to-verify-Lua-file-in-third_party--directory%3F)
 * [... rerun failed jobs](https://github.com/tarantool/tarantool/wiki/Rerunning-failed-jobs)
 
 **[Recipes](Recipes)**
