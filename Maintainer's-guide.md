@@ -12,9 +12,9 @@ The answers are here.
 
 - [Status of branches](#status-of-branches)
 - [Future (series 1.10)](#future-series-110)
-  - [Release 1.10.14](#release-11014)
+  - [Release 1.10.15](#release-11015)
 - [Future (series 2)](#future-series-2)
-  - [Release 2.10.1](#release-2101)
+  - [Release 2.10.4](#release-2104)
   - [Abandon 2.10 feature set](#abandon-210-feature-set)
     - [Reasoning](#reasoning)
   - [Release 2.11.0-rc1](#release-2110-rc1)
@@ -50,13 +50,13 @@ Product Team.
 
 ## Future (series 1.10)
 
-### Release 1.10.14
+### Release 1.10.15
 
 * Checkout the latest `1.10` commit.
-* [Generate][generate-changelog] `changelogs/1.10.14.md`.
+* [Generate][generate-changelog] `changelogs/1.10.15.md`.
 * `rm changelogs/unreleased/*.md`.
-* Push annotated tag `1.10.14`.
-* Release `1.10.14` on [GitHub][github-releases].
+* Push annotated tag `1.10.15`.
+* Release `1.10.15` on [GitHub][github-releases].
 * Notify the Infrastructure Team.
 * Update the 'Latest release' column in the table in this document.
 
@@ -70,20 +70,20 @@ document makes a guess about future (pre-)releases.
 The general description of those steps can be found in the [new release
 policy][new-release-policy] document (see the 'Development flow' section).
 
-### Release 2.10.1
+### Release 2.10.4
 
 * Checkout the latest `2.10` commit.
-* [Generate][generate-changelog] `changelogs/2.10.1.md`.
+* [Generate][generate-changelog] `changelogs/2.10.4.md`.
 * `rm changelogs/unreleased/*.md`.
-* Push annotated tag `2.10.1`.
-* Release `2.10.1` on [GitHub][github-releases].
+* Push annotated tag `2.10.4`.
+* Release `2.10.4` on [GitHub][github-releases].
 * Notify the Infrastructure Team.
 * Update the 'Latest release' column in the table in this document.
 
 ### Abandon 2.10 feature set
 
-This section assumes that we'll decide to make `2.11.0` the next release, not
-`2.10.2`. (Let's change the document if the reality will be different.)
+This section assumes that at some point we'll decide to make `2.11.0` the next
+release, not some `2.10.X`.
 
 * Remove `2.10` from the tables in this document.
 * Don't push bugfixes to `2.10` anymore.
