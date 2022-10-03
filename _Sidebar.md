@@ -69,7 +69,8 @@
   * [[GSoC 2021 ideas]]
   * [Final reports (2021)](GSoC#final-reports-2021)
   * [[GSoC 2022 ideas]]
-  * [[Tarantool Summer of Code 2022 ideas]]
+  * [Tarantool Summer of Code (TSoC) 2022](TSoC)
+  * [TSoC 2022 ideas](Tarantool-Summer-of-Code-2022-ideas)
 
 **[Old discussions](Old-discussions)**
 
