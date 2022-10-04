@@ -21,7 +21,7 @@
 * Grammar-based fuzzing of SQL engine (medium) - Римма Толкачева
 * Adding the HyperLogLog algorithm to Tarantool (medium) - Максим Кайтмазян
 * Calculate bloom filter and page size automatically (medium) - Эмир Вильданов
-* Fuzzing Lua (LuaJIT) in Tarantool (medium) - Дмитрий Нестеров (@ligurio так ведь?)
+* Fuzzing Lua (LuaJIT) in Tarantool (medium) - Дмитрий Нестеров
 * ~~Introduce dynamic trace probes to Tarantool kernel for SystemTap/dtrace (medium) - Михаил Петроченков~~
 * Implement page cache for vinyl (medium) - Корней Иванишин
 
