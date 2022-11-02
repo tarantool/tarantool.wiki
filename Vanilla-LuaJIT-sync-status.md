@@ -6,7 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
-|[6c4826f1](https://github.com/LuaJIT/LuaJIT/commit/6c4826f1)|ARM64: Fix IR_SLOAD assembly.|[lj-902](https://github.com/LuaJIT/LuaJIT/issues/902)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/903#issue-1395231856)||
+|[6c4826f1](https://github.com/LuaJIT/LuaJIT/commit/6c4826f1)|ARM64: Fix IR_SLOAD assembly.|[lj-903](https://github.com/LuaJIT/LuaJIT/issues/903)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/903#issue-1395231856)||
 |[dad04f17](https://github.com/LuaJIT/LuaJIT/commit/dad04f17)|Fix trace join to BC_JLOOP originating from BC_ITERN.||any|any|||
 |[fffd3eaf](https://github.com/LuaJIT/LuaJIT/commit/fffd3eaf)|Fix compiler warnings.|[lj-893](https://github.com/LuaJIT/LuaJIT/issues/893)|any|Windows|||
 |[46e62cd9](https://github.com/LuaJIT/LuaJIT/commit/46e62cd9)|Fix last edit.|[lj-902](https://github.com/LuaJIT/LuaJIT/issues/902)|any|any|||
