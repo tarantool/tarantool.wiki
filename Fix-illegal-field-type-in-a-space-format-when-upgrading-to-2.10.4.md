@@ -1,0 +1,106 @@
+The problem is described in [#7841](https://github.com/tarantool/tarantool/issues/7841).
+
+If you're hit into the problem or suspect that you may be affected, it is possible to boostrap tarantool 2.10.4 and newer using a trigger shown below.
+
+The trigger is to add into application's code, but shown here as part of a demonstration script, which recovers a single instance.
+
+**Caution:** Don't apply the script to individual nodes in a replicaset, it'll lead to a replication conflict. Add the trigger into application code instead, to all instances.
+
+After the trigger performs its work it is safe to remove it after creating a next snapshot and promoting all replicas (so they will not need older snap/xlog files).
+
+```lua
+#!/usr/bin/env tarantool
+
+-- Convert illegal type names in a space format that were
+-- allowed before tarantool 2.10.4.
+--
+-- The script sets a trigger to replace the illegal types,
+-- bootstraps the instance and creates a new snapshot with
+-- correct types.
+
+local log = require('log')
+local json = require('json')
+
+local transforms = {
+    [''] = 'num',
+    ['n'] = 'num',
+    ['nu'] = 'num',
+    ['s'] = 'str',
+    ['st'] = 'str',
+}
+
+-- The helper for before_replace().
+local function transform_field_def(name, field_def, field, new_type)
+    local field_def_old_str = json.encode(field_def)
+    field_def[field] = new_type
+    local field_def_new_str = json.encode(field_def)
+
+    local msg = 'Transform a field def in a _space entry %q: %s -> %s'
+    log.info(msg:format(name, field_def_old_str, field_def_new_str))
+end
+
+-- _space trigger.
+local function before_replace(_, tuple)
+    if tuple == nil then return tuple end
+
+    local name = tuple[3]
+    local format = tuple[7]
+
+    -- Update format if necessary.
+    local is_format_changed = false
+    for i, field_def in ipairs(format) do
+        local new_type = transforms[field_def.type]
+        if new_type ~= nil then
+            transform_field_def(name, field_def, 'type', new_type)
+            is_format_changed = true
+        end
+
+        local new_type = transforms[field_def[2]]
+        if new_type ~= nil then
+            transform_field_def(name, field_def, 2, new_type)
+            is_format_changed = true
+        end
+    end
+
+    -- No changed: skip.
+    if not is_format_changed then return tuple end
+
+    -- Rebuild the tuple.
+    local new_tuple = tuple:transform(7, 1, format)
+    log.info(('Transformed _space entry %s to %s'):format(
+        json.encode(tuple), json.encode(new_tuple)))
+    return new_tuple
+end
+
+-- on_schema_init trigger to set before_replace().
+local function on_schema_init()
+    box.space._space:before_replace(before_replace)
+end
+
+-- Set the trigger on _space.
+box.ctl.on_schema_init(on_schema_init)
+
+-- Recover the snapshot.
+box.cfg()
+
+-- Delete the triggers.
+box.space._space:before_replace(nil, before_replace)
+box.ctl.on_schema_init(nil, on_schema_init)
+
+-- Fake modification to bump LSM to let box.snapshot() actually
+-- do a snapshot.
+local tuple = box.space._schema:get({'version'})
+box.space._schema:replace(tuple)
+
+-- Create the snapshot with the updated data.
+box.snapshot()
+
+os.exit()
+```
+
+If anything to replace is found, the script will produce logs of the following kind:
+
+```c
+I> Transform a field def in a _space entry "hehe": {"name":"id","type":"st"} -> {"name":"id","type":"str"}
+I> Transformed _space entry [589,1,"hehe","memtx",0,{},[{"name":"id","type":"st"}]] to [589,1,"hehe","memtx",0,{},[{"name":"id","type":"str"}]]
+```
