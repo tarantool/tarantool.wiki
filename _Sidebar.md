@@ -63,6 +63,7 @@
 **[Upgrade instructions](Upgrade-instructions)**
 * [Fix wrong decimal indexing after upgrade to 2.10.1](Fix-wrong-order-of-decimals-and-doubles-in-indices)
 * [Caveats when upgrading a cluster on Tarantool 1.6](Caveats-when-upgrading-from-tarantool-1.6)
+* [Fix illegal field type in a space format when upgrading to 2.10.4](Fix-illegal-field-type-in-a-space-format-when-upgrading-to-2.10.4)
 
 **Useful links**
 * [Resources](Resources)
