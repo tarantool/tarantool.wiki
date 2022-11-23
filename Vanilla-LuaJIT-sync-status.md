@@ -6,6 +6,9 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[46aa45dc](https://github.com/LuaJIT/LuaJIT/commit/46aa45dc)|NX: Always compile with -fPIC.|[lj-909](https://github.com/LuaJIT/LuaJIT/pull/909)|any|Nintendo|||
+|[1c5113ae](https://github.com/LuaJIT/LuaJIT/commit/1c5113ae)|Clarify contact page.||any|any|||
+|[ca8d3257](https://github.com/LuaJIT/LuaJIT/commit/ca8d3257)|Ensure correct stack top for OOM error message.|[lj-906](https://github.com/LuaJIT/LuaJIT/issues/906)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/906#issue-1438184781)|[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
 |[6c4826f1](https://github.com/LuaJIT/LuaJIT/commit/6c4826f1)|ARM64: Fix IR_SLOAD assembly.|[lj-903](https://github.com/LuaJIT/LuaJIT/issues/903)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/903#issue-1395231856)||
 |[dad04f17](https://github.com/LuaJIT/LuaJIT/commit/dad04f17)|Fix trace join to BC_JLOOP originating from BC_ITERN.||any|any|||
 |[fffd3eaf](https://github.com/LuaJIT/LuaJIT/commit/fffd3eaf)|Fix compiler warnings.|[lj-893](https://github.com/LuaJIT/LuaJIT/issues/893)|any|Windows|||
@@ -66,7 +69,7 @@ with output put to the top of the table.
 |[c929efc0](https://github.com/LuaJIT/LuaJIT/commit/c929efc0)|Fix compiled error handling for buffer methods.|[lj-798](https://github.com/LuaJIT/LuaJIT/issues/798)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/798#issue-1105201007)||
 |[4077f0c3](https://github.com/LuaJIT/LuaJIT/commit/4077f0c3)|Prevent unroll across BC_ITERN.|[lj-796](https://github.com/LuaJIT/LuaJIT/issues/796)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/796#issue-1105106896)||
 |[1dddc55c](https://github.com/LuaJIT/LuaJIT/commit/1dddc55c)|Prevent replay of buffer operation for PHI operands.|[lj-797](https://github.com/LuaJIT/LuaJIT/pull/797)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/issues/797#issue-1105114990)||
-|[b5b20191](https://github.com/LuaJIT/LuaJIT/commit/b5b20191)|Save trace recorder state around VM event call.|[gh-6782](https://github.com/tarantool/tarantool/issues/6782)|any|any|[from the original issue](https://github.com/tarantool/tarantool/issues/6782#issue-1103266999)||
+|[b5b20191](https://github.com/LuaJIT/LuaJIT/commit/b5b20191)|Save trace recorder state around VM event call.|[gh-6782](https://github.com/tarantool/tarantool/issues/6782)|any|any|[from the original issue](https://github.com/tarantool/tarantool/issues/6782#issue-1103266999)|[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
 |[c4dfb625](https://github.com/LuaJIT/LuaJIT/commit/c4dfb625)|Bump copyright date.||any|any|||
 |[c21c6cb4](https://github.com/LuaJIT/LuaJIT/commit/c21c6cb4)|FFI: Ensure library is loaded before de-serializing FFI types.|[lj-795](https://github.com/LuaJIT/LuaJIT/issues/795)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/795#issue-1102221139)||
 |[d5a237ea](https://github.com/LuaJIT/LuaJIT/commit/d5a237ea)|Fix HREFK forwarding vs. table.clear().|[lj-792](https://github.com/LuaJIT/LuaJIT/issues/792)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/792#issue-1096902243)||
@@ -111,8 +114,8 @@ with output put to the top of the table.
 |[15ed84bd](https://github.com/LuaJIT/LuaJIT/commit/15ed84bd)|String buffers, part 4a: Add metatable serialization dictionary.||any|any|||
 |[3a654999](https://github.com/LuaJIT/LuaJIT/commit/3a654999)|Consider slots used by upvalues in use-def analysis.|[lj-737](https://github.com/LuaJIT/LuaJIT/issues/737)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/737#issue-951908951)||
 |[0e66fc96](https://github.com/LuaJIT/LuaJIT/commit/0e66fc96)|Prevent loop in snap_usedef().|[lj-736](https://github.com/LuaJIT/LuaJIT/issues/736)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/736#issue-951579264)||
-|[d87da3d5](https://github.com/LuaJIT/LuaJIT/commit/d87da3d5)|Fix io.close() error message.|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|any|any|||
-|[8430f774](https://github.com/LuaJIT/LuaJIT/commit/8430f774)|Fix io.close().|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|||[from the original issue](https://github.com/farmboy0/luaj/blob/cleanup/luaj-test/src/test/resources/compatibility/iolib.lua)||
+|[d87da3d5](https://github.com/LuaJIT/LuaJIT/commit/d87da3d5)|Fix io.close() error message.|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|any|any||[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
+|[8430f774](https://github.com/LuaJIT/LuaJIT/commit/8430f774)|Fix io.close().|[lj-735](https://github.com/LuaJIT/LuaJIT/issues/735)|||[from the original issue](https://github.com/farmboy0/luaj/blob/cleanup/luaj-test/src/test/resources/compatibility/iolib.lua)|[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
 |[81a79737](https://github.com/LuaJIT/LuaJIT/commit/81a79737)|Fix minilua vararg stack handling.|[lj-734](https://github.com/LuaJIT/LuaJIT/issues/734)|any|any|||
 |[bc98a3ad](https://github.com/LuaJIT/LuaJIT/commit/bc98a3ad)|PS4: Fix compile.|[lj-733](https://github.com/LuaJIT/LuaJIT/pull/733)|any|PS4|||
 |[6ca58015](https://github.com/LuaJIT/LuaJIT/commit/6ca58015)|Avoid out-of-range number of results when compiling select(k, ...).||any|any|||
@@ -226,7 +229,7 @@ with output put to the top of the table.
 |[f5b0fff5](https://github.com/LuaJIT/LuaJIT/commit/f5b0fff5)|Fix debug.debug() for non-string errors.|[lj-586](https://github.com/LuaJIT/LuaJIT/issues/586)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/586#issue-633253677)|[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
 |[1a4ff131](https://github.com/LuaJIT/LuaJIT/commit/1a4ff131)|Optimize table length computation with hinting.||any|any|||
 |[b2307c8a](https://github.com/LuaJIT/LuaJIT/commit/b2307c8a)|Remove pow() splitting and cleanup backends.|[lj-9](https://github.com/LuaJIT/LuaJIT/issues/9)|any|any|||
-|[5655be45](https://github.com/LuaJIT/LuaJIT/commit/5655be45)|Cleanup math function compilation and fix inconsistencies.||any|any|||
+|[5655be45](https://github.com/LuaJIT/LuaJIT/commit/5655be45)|Cleanup math function compilation and fix inconsistencies.||any|any||[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
 |[2f3f0788](https://github.com/LuaJIT/LuaJIT/commit/2f3f0788)|Fix bytecode register allocation for comparisons.|[gh-6227](https://github.com/tarantool/tarantool/issues/6227)|any|any||[66c6d16d](https://github.com/tarantool/luajit/commit/66c6d16d)|
 |[d75e2627](https://github.com/LuaJIT/LuaJIT/commit/d75e2627)|Don't compile math.modf() anymore.||any|any|||
 |[03208c81](https://github.com/LuaJIT/LuaJIT/commit/03208c81)|Fix math.min()/math.max() inconsistencies.||any|any|||
@@ -304,7 +307,7 @@ with output put to the top of the table.
 |[55f70823](https://github.com/LuaJIT/LuaJIT/commit/55f70823)|x86: Disassemble FMA3 instructions.|[lj-422](https://github.com/LuaJIT/LuaJIT/pull/422)|x86|any|||
 |[cc299958](https://github.com/LuaJIT/LuaJIT/commit/cc299958)|DynASM/x86: Add FMA3 instructions.|[lj-420](https://github.com/LuaJIT/LuaJIT/pull/420)|x86|any|||
 |[b025b01c](https://github.com/LuaJIT/LuaJIT/commit/b025b01c)|PPC/NetBSD: Fix endianess check.|[lj-421](https://github.com/LuaJIT/LuaJIT/pull/421)|ppc|NetBSD|||
-|[fb5e522f](https://github.com/LuaJIT/LuaJIT/commit/fb5e522f)|x86/x64: Check for jcc when using xor r,r in emit_loadi().|[lj-416](https://github.com/LuaJIT/LuaJIT/issues/416)|x64/x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/416#issuecomment-389310896)||
+|[fb5e522f](https://github.com/LuaJIT/LuaJIT/commit/fb5e522f)|x86/x64: Check for jcc when using xor r,r in emit_loadi().|[lj-416](https://github.com/LuaJIT/LuaJIT/issues/416)|x64/x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/416#issuecomment-389310896)|[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
 |[f5d424af](https://github.com/LuaJIT/LuaJIT/commit/f5d424af)|FFI: Make FP to U64 conversions match JIT backend behavior.|<ul><li>[lj-415](https://github.com/LuaJIT/LuaJIT/pull/415)</li><li>[lj-761](https://github.com/LuaJIT/LuaJIT/pull/761)</li></ul>|mips/x64/x86|any|some ideas: <ul><li>[from 415](https://github.com/LuaJIT/LuaJIT/pull/415#issuecomment-385867662)</li><li>[from 761](https://github.com/LuaJIT/LuaJIT/pull/761#issue-1034410729)</li></ul>||
 |[cf7a0540](https://github.com/LuaJIT/LuaJIT/commit/cf7a0540)|Bump copyright date to 2018.||any|any|||
 |[02b52198](https://github.com/LuaJIT/LuaJIT/commit/02b52198)|FFI: Add tonumber() specialization for failed conversions.|<ul><li>[lj-408](https://github.com/LuaJIT/LuaJIT/issues/408)</li><li>[lj-412](https://github.com/LuaJIT/LuaJIT/pull/412)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/408#issue-304788112)|[b805d4a](https://github.com/tarantool/tarantool/commit/b805d4a)|
