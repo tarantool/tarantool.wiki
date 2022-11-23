@@ -104,3 +104,22 @@ If anything to replace is found, the script will produce logs of the following k
 I> Transform a field def in a _space entry "hehe": {"name":"id","type":"st"} -> {"name":"id","type":"str"}
 I> Transformed _space entry [589,1,"hehe","memtx",0,{},[{"name":"id","type":"st"}]] to [589,1,"hehe","memtx",0,{},[{"name":"id","type":"str"}]]
 ```
+
+### Cartridge related
+
+Such fix can be adopted for cartridge based applications in something like way.
+Replace first box.cfg with cartridge cfg.
+```lua
+
+-- Set the trigger on _space.
+box.ctl.on_schema_init(on_schema_init)
+
+-- Init cartridge. The snapshot is recovered while configuration.
+cartridge.cfg(...)
+
+-- Delete the triggers.
+box.space._space:before_replace(nil, before_replace)
+box.ctl.on_schema_init(nil, on_schema_init)
+
+-- Dont call box.snapshot because app is long lived.
+```
