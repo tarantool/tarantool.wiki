@@ -1,8 +1,10 @@
 ## Overview
 
-The problem is described in [#7841](https://github.com/tarantool/tarantool/issues/7841).
+The problem is described in
+[#7841](https://github.com/tarantool/tarantool/issues/7841).
 
-If you're upgrading from Tarantool 2.10.3 or older to Tarantool 2.10.4 or beyond consider the instruction below.
+If you're upgrading from Tarantool 2.10.3 or older to Tarantool 2.10.4 or
+newer, consider the instruction below.
 
 ## Am I affected?
 
@@ -101,25 +103,17 @@ $ ./verify.lua 00000000000002045337.snap
 Everything looks nice!
 ```
 
-## How to fix the snapshot
+## How to fix an application
 
-It is possible to boostrap tarantool 2.10.4 and newer using a trigger shown below.
+Add the following code into application's instance file. The instance file is
+called `init.lua` for a cartridge application.
 
-The trigger is to add into application's code, but shown here as part of a demonstration script, which recovers a single instance.
-
-**Caution:** Don't apply the script to individual nodes in a replicaset, it'll lead to a replication conflict. Add the trigger into application code instead, to all instances.
-
-After the trigger performs its work it is safe to remove it after creating a next snapshot and promoting all replicas (so they will not need older snap/xlog files).
+The code must be placed **before** `box.cfg()`/`vshard.cfg()`/`cartridge.cfg()`
+call.
 
 ```lua
-#!/usr/bin/env tarantool
-
 -- Convert illegal type names in a space format that were
 -- allowed before tarantool 2.10.4.
---
--- The script sets a trigger to replace the illegal types,
--- bootstraps the instance and creates a new snapshot with
--- correct types.
 
 local log = require('log')
 local json = require('json')
@@ -182,6 +176,70 @@ end
 
 -- Set the trigger on _space.
 box.ctl.on_schema_init(on_schema_init)
+```
+
+Optionally you can delete the triggers after
+`box.cfg()`/`vshard.cfg()`/`cartridge.cfg()`:
+
+```lua
+-- Delete the triggers.
+box.space._space:before_replace(nil, before_replace)
+box.ctl.on_schema_init(nil, on_schema_init)
+```
+
+Example for a cartridge application:
+
+```lua
+-- <..define before_replace function..>
+-- <..define on_schema_init function..>
+
+-- Set the trigger on _space.
+box.ctl.on_schema_init(on_schema_init)
+
+-- Init cartridge. The snapshot is recovered while configuration.
+cartridge.cfg(<...>)
+
+-- Delete the triggers.
+box.space._space:before_replace(nil, before_replace)
+box.ctl.on_schema_init(nil, on_schema_init)
+```
+
+If anything to replace is found, the trigger will produce logs of the following
+kind:
+
+```c
+I> Transform a field def in a _space entry "hehe": {"name":"id","type":"st"} -> {"name":"id","type":"str"}
+I> Transformed _space entry [589,1,"hehe","memtx",0,{},[{"name":"id","type":"st"}]] to [589,1,"hehe","memtx",0,{},[{"name":"id","type":"str"}]]
+```
+
+## How to fix a snapshot
+
+This recipe **is not recommended** for replicasets with more than one instance,
+because special measures must be taken into account to don't stuck into a
+replication conflict.
+
+However it may be useful for a single-instance application or if you're
+replication professional and know what you're doing.
+
+**Caution:** Don't apply the script to individual nodes in a replicaset, it'll
+lead to a replication conflict. Add the trigger into application code instead,
+to all instances. See the section above for a recipe how to do so.
+
+```lua
+#!/usr/bin/env tarantool
+
+-- Convert illegal type names in a space format that were
+-- allowed before tarantool 2.10.4.
+--
+-- The script sets a trigger to replace the illegal types,
+-- bootstraps the instance and creates a new snapshot with
+-- correct types.
+
+-- <..define before_replace function..>
+-- <..define on_schema_init function..>
+
+-- Set the trigger on _space.
+box.ctl.on_schema_init(on_schema_init)
 
 -- Recover the snapshot.
 box.cfg()
@@ -199,30 +257,4 @@ box.space._schema:replace(tuple)
 box.snapshot()
 
 os.exit()
-```
-
-If anything to replace is found, the script will produce logs of the following kind:
-
-```c
-I> Transform a field def in a _space entry "hehe": {"name":"id","type":"st"} -> {"name":"id","type":"str"}
-I> Transformed _space entry [589,1,"hehe","memtx",0,{},[{"name":"id","type":"st"}]] to [589,1,"hehe","memtx",0,{},[{"name":"id","type":"str"}]]
-```
-
-## Cartridge related
-
-This fix can be adopted for cartridge-based applications in the following way.
-Replace the first box.cfg with cartridge cfg.
-```lua
-
--- Set the trigger on _space.
-box.ctl.on_schema_init(on_schema_init)
-
--- Init cartridge. The snapshot is recovered while configuration.
-cartridge.cfg(...)
-
--- Delete the triggers.
-box.space._space:before_replace(nil, before_replace)
-box.ctl.on_schema_init(nil, on_schema_init)
-
--- Don't call box.snapshot because app is long-lived.
 ```
