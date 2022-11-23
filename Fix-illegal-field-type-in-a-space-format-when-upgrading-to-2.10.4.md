@@ -51,14 +51,14 @@ for _, record in xlog.pairs(arg[1]) do
     local format = tuple[7]
 
     local is_format_broken = false
-    for i, field_def in ipairs(format) do
+    for _, field_def in ipairs(format) do
         if illegal_types[field_def.type] ~= nil then
-            report_field_def(name, field_def, 'type')
+            report_field_def(name, field_def)
             is_format_broken = true
         end
 
         if illegal_types[field_def[2]] ~= nil then
-            report_field_def(name, field_def, 2)
+            report_field_def(name, field_def)
             is_format_broken = true
         end
 
