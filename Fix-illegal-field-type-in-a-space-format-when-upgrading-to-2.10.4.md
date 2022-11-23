@@ -107,8 +107,8 @@ I> Transformed _space entry [589,1,"hehe","memtx",0,{},[{"name":"id","type":"st"
 
 ### Cartridge related
 
-Such fix can be adopted for cartridge based applications in something like way.
-Replace first box.cfg with cartridge cfg.
+This fix can be adopted for cartridge-based applications in the following way.
+Replace the first box.cfg with cartridge cfg.
 ```lua
 
 -- Set the trigger on _space.
@@ -121,5 +121,5 @@ cartridge.cfg(...)
 box.space._space:before_replace(nil, before_replace)
 box.ctl.on_schema_init(nil, on_schema_init)
 
--- Dont call box.snapshot because app is long lived.
+-- Don't call box.snapshot because app is long-lived.
 ```
