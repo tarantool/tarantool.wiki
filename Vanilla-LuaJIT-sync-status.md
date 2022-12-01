@@ -40,7 +40,7 @@ with output put to the top of the table.
 |[96157d36](https://github.com/LuaJIT/LuaJIT/commit/96157d36)|Avoid zero-sized arrays in jit_State.|[lj-850](https://github.com/LuaJIT/LuaJIT/pull/850)|any|any|||
 |[b32e9485](https://github.com/LuaJIT/LuaJIT/commit/b32e9485)|Don't use jit_State during build with JIT disabled.|[lj-850](https://github.com/LuaJIT/LuaJIT/pull/850)|any|any|||
 |[68bb1140](https://github.com/LuaJIT/LuaJIT/commit/68bb1140)|DynASM/ARM64: Fix LSL/BFI* encoding with variable registers.|[lj-848](https://github.com/LuaJIT/LuaJIT/pull/848)|arm64|any|||
-|[d4b6bb80](https://github.com/LuaJIT/LuaJIT/commit/d4b6bb80)|Fix ITERN loop detection when hook checks are enabled.||any|any|||
+|[d4b6bb80](https://github.com/LuaJIT/LuaJIT/commit/d4b6bb80)|Fix ITERN loop detection when hook checks are enabled.||any|any|[from the mailing list](https://www.freelists.org/post/luajit/Infinite-loop-with-LUAJIT-ENABLE-CHECKHOOK-in-v21,1)||
 |[bb7a3072](https://github.com/LuaJIT/LuaJIT/commit/bb7a3072)|Prevent C compiler undefined-behavior optimization.|[lj-845](https://github.com/LuaJIT/LuaJIT/issues/845)|any|any|||
 |[4ef96cff](https://github.com/LuaJIT/LuaJIT/commit/4ef96cff)|Fix alias analysis for table length forwarding.|[lj-843](https://github.com/LuaJIT/LuaJIT/pull/843)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/843#issue-1242196992)||
 |[80bb1428](https://github.com/LuaJIT/LuaJIT/commit/80bb1428)|Fix loop initialization in table.foreach().|[lj-844](https://github.com/LuaJIT/LuaJIT/issues/844)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/844#issue-1242312852)Note: this is an optimisation.||
