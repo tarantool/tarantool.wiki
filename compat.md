@@ -25,15 +25,15 @@ Options will be switched to the next stage in major releases, this way developer
 
 ## Basic compat usage
 If you want to explicitly secure every behavior in compat, you may do it manually
-and then call `get_setup()` to get a Lua command that sets up compat with all
+and then call `compat.dump()` to get a Lua command that sets up compat with all
 thouse picked options. You should place this commands at the beginning of your
 `init.lua`. This way you are guaranteed to get the same behavior on
 any other Tarantool version. [Full tutorial can be found here](compat%3Atutorial).
 
 ## Existing options
 * [JSON encode escape forward slash](compat%3Ajson_escape_forward_slash)
-* [Lua-YAML prettier multiline
-  output](compat%3Ayaml_pretty_multiline)
+* [Lua-YAML prettier multiline output](compat%3Ayaml_pretty_multiline)
+* [Fiber channel graceful close](compat%3Afiber_channel_graceful_close)
 
 ## Frozen options
 Currently there are no frozen options.
