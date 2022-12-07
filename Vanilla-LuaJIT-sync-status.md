@@ -96,7 +96,7 @@ with output put to the top of the table.
 |[a2047d3f](https://github.com/LuaJIT/LuaJIT/commit/a2047d3f)|Fix compiler warning.|[lj-749](https://github.com/LuaJIT/LuaJIT/issues/749)|any|Linux|||
 |[1811c4b0](https://github.com/LuaJIT/LuaJIT/commit/1811c4b0)|Windows/x64: Document MSVC flags for C++ exception interoperability.||any|Windows|see also [this thread in ML](https://www.freelists.org/post/luajit/Windows-x64-C-exception-interoperability)||
 |[94a40bb2](https://github.com/LuaJIT/LuaJIT/commit/94a40bb2)|FFI: Ensure returned string is alive in ffi.typeinfo().|[lj-745](https://github.com/LuaJIT/LuaJIT/issues/745)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/745#issue-1005449715)||
-|[78350a25](https://github.com/LuaJIT/LuaJIT/commit/78350a25)|OSX/ARM64: Disable unwind info.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx|||
+|[78350a25](https://github.com/LuaJIT/LuaJIT/commit/78350a25)|OSX/ARM64: Disable unwind info.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[204cee2c](https://github.com/LuaJIT/LuaJIT/commit/204cee2c)|Fix stack allocation after on-trace stack check.||any|any|||
 |[191d87f5](https://github.com/LuaJIT/LuaJIT/commit/191d87f5)|Fix ITERN blacklisting.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
 |[1aa4af0b](https://github.com/LuaJIT/LuaJIT/commit/1aa4af0b)|Ensure ITERN forward progress on interpreter bailout.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
