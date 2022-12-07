@@ -86,7 +86,7 @@ with output put to the top of the table.
 |[1d20f33d](https://github.com/LuaJIT/LuaJIT/commit/1d20f33d)|Windows: Fix binary output of jit.bcsave to stdout.|[lj-782](https://github.com/LuaJIT/LuaJIT/pull/782)|any|Windows|||
 |[7b994e0e](https://github.com/LuaJIT/LuaJIT/commit/7b994e0e)|Fix FOLD rule for x-0.|[lj-783](https://github.com/LuaJIT/LuaJIT/pull/783)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/783#issue-1083130740)||
 |[43f11794](https://github.com/LuaJIT/LuaJIT/commit/43f11794)|Update Android build docs.|[lj-770](https://github.com/LuaJIT/LuaJIT/issues/770)|any|Android|||
-|[bfcb74ed](https://github.com/LuaJIT/LuaJIT/commit/bfcb74ed)|OSX/ARM64: Fix external unwinding.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx|||
+|[bfcb74ed](https://github.com/LuaJIT/LuaJIT/commit/bfcb74ed)|OSX/ARM64: Fix external unwinding.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[bfd07653](https://github.com/LuaJIT/LuaJIT/commit/bfd07653)|Fix string buffer method recording.|[lj-755](https://github.com/LuaJIT/LuaJIT/issues/755)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/755#issue-1024150855)||
 |[05f1984e](https://github.com/LuaJIT/LuaJIT/commit/05f1984e)|Fix interaction of profiler and ITERN recording.|[lj-754](https://github.com/LuaJIT/LuaJIT/issues/754)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/754#issue-1020505484)||
 |[442eff63](https://github.com/LuaJIT/LuaJIT/commit/442eff63)|Fix compilation of multi-result call to next().|[lj-753](https://github.com/LuaJIT/LuaJIT/issues/753)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/753#issue-1018492796)||
@@ -100,12 +100,12 @@ with output put to the top of the table.
 |[204cee2c](https://github.com/LuaJIT/LuaJIT/commit/204cee2c)|Fix stack allocation after on-trace stack check.||any|any|||
 |[191d87f5](https://github.com/LuaJIT/LuaJIT/commit/191d87f5)|Fix ITERN blacklisting.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
 |[1aa4af0b](https://github.com/LuaJIT/LuaJIT/commit/1aa4af0b)|Ensure ITERN forward progress on interpreter bailout.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
-|[421c4c79](https://github.com/LuaJIT/LuaJIT/commit/421c4c79)|ARM64: Reorder interpreter stack frame and fix unwinding.|[lj-722](https://github.com/LuaJIT/LuaJIT/issues/722)|arm64|Linux|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/722#issue-921636141)||
+|[421c4c79](https://github.com/LuaJIT/LuaJIT/commit/421c4c79)|ARM64: Reorder interpreter stack frame and fix unwinding.|[lj-722](https://github.com/LuaJIT/LuaJIT/issues/722)|arm64|Linux|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/722#issue-921636141)|[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[28440544](https://github.com/LuaJIT/LuaJIT/commit/28440544)|Don't bail out to interpreter to JLOOP originating from ITERN.|[lj-744](https://github.com/LuaJIT/LuaJIT/issues/744)|any|any|||
 |[003f6856](https://github.com/LuaJIT/LuaJIT/commit/003f6856)|FFI: Don't load PC from non-function object in FFI continuation.|[lj-743](https://github.com/LuaJIT/LuaJIT/issues/743)|arm64/mips64|Fedora|[from LuaJIT test suite](https://github.com/openresty/luajit2-test-suite/blob/master/test/ffi/ffi_err.lua)||
 |[68ffbd31](https://github.com/LuaJIT/LuaJIT/commit/68ffbd31)|FFI: Don't load PC from non-function object in FFI continuation.|[lj-743](https://github.com/LuaJIT/LuaJIT/issues/743)|arm/mips/ppc|Fedora|[from LuaJIT test suite](https://github.com/openresty/luajit2-test-suite/blob/master/test/ffi/ffi_err.lua)||
 |[a622e2eb](https://github.com/LuaJIT/LuaJIT/commit/a622e2eb)|FFI: Fix missing cts->L initialization in argv2ctype().||any|any|||
-|[27ee3bcd](https://github.com/LuaJIT/LuaJIT/commit/27ee3bcd)|OSX/ARM64: Disable external unwinding for now.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx|||
+|[27ee3bcd](https://github.com/LuaJIT/LuaJIT/commit/27ee3bcd)|OSX/ARM64: Disable external unwinding for now.|<ul><li>[lj-698](https://github.com/LuaJIT/LuaJIT/issues/698)</li><li>[lj-757](https://github.com/LuaJIT/LuaJIT/pull/757)</li></ul>|arm64|osx||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[bb0f2410](https://github.com/LuaJIT/LuaJIT/commit/bb0f2410)|Compile table traversals: next(), pairs(), BC_ISNEXT/BC_ITERN.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
 |[986bb406](https://github.com/LuaJIT/LuaJIT/commit/986bb406)|Use IR_HIOP for generalized two-register returns.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
 |[c6f5ef64](https://github.com/LuaJIT/LuaJIT/commit/c6f5ef64)|Refactor table traversal.|[lj-275](https://github.com/LuaJIT/LuaJIT/pull/275)|any|any|||
@@ -166,12 +166,12 @@ with output put to the top of the table.
 |[5374a0a3](https://github.com/LuaJIT/LuaJIT/commit/5374a0a3)|Fix compiler warning.|[lj-689](https://github.com/LuaJIT/LuaJIT/issues/689)|any/LJ_GC64|any|||
 |[20f556e5](https://github.com/LuaJIT/LuaJIT/commit/20f556e5)|DynASM: Fix global label references||arm/arm64/mips/ppc|any|||
 |[d1132afb](https://github.com/LuaJIT/LuaJIT/commit/d1132afb)|DynASM/ARM64: Add VREG support.||arm64|any|||
-|[66563bda](https://github.com/LuaJIT/LuaJIT/commit/66563bda)|Fix build with busybox grep.|[lj-682](https://github.com/LuaJIT/LuaJIT/issues/682)|||||
+|[66563bda](https://github.com/LuaJIT/LuaJIT/commit/66563bda)|Fix build with busybox grep.|[lj-682](https://github.com/LuaJIT/LuaJIT/issues/682)|any|any||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[3217240b](https://github.com/LuaJIT/LuaJIT/commit/3217240b)|NetBSD: Use PROT_MPROTECT() and disable getentropy().|[lj-681](https://github.com/LuaJIT/LuaJIT/pull/681)|any|NetBSD|||
 |[94422268](https://github.com/LuaJIT/LuaJIT/commit/94422268)|Allow disabling the serializer.||any|any|||
-|[b9d52396](https://github.com/LuaJIT/LuaJIT/commit/b9d52396)|BSD: Fix build with BSD grep.|[lj-678](https://github.com/LuaJIT/LuaJIT/issues/678)|any|BSD|||
+|[b9d52396](https://github.com/LuaJIT/LuaJIT/commit/b9d52396)|BSD: Fix build with BSD grep.|[lj-678](https://github.com/LuaJIT/LuaJIT/issues/678)|any|BSD||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[668b1896](https://github.com/LuaJIT/LuaJIT/commit/668b1896)|Fix .bat file builds.||any|Windows/XBOX/PS|||
-|[d4a554d6](https://github.com/LuaJIT/LuaJIT/commit/d4a554d6)|OSX: Fix build by hardcoding external frame unwinding.|[lj-677](https://github.com/LuaJIT/LuaJIT/issues/677)|any|OSX|||
+|[d4a554d6](https://github.com/LuaJIT/LuaJIT/commit/d4a554d6)|OSX: Fix build by hardcoding external frame unwinding.|[lj-677](https://github.com/LuaJIT/LuaJIT/issues/677)|any|OSX||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[4c6b669c](https://github.com/LuaJIT/LuaJIT/commit/4c6b669c)|String buffers, part 1: object serialization.||any|any|||
 |[836fb5bb](https://github.com/LuaJIT/LuaJIT/commit/836fb5bb)|Reorganize lightuserdata interning code.||any|any||[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
 |[da20ea45](https://github.com/LuaJIT/LuaJIT/commit/da20ea45)|Upgrade docs to HTML5. It's about time.||any|any|||
@@ -182,7 +182,7 @@ with output put to the top of the table.
 |[ddd0fd8f](https://github.com/LuaJIT/LuaJIT/commit/ddd0fd8f)|Use weak guards for on-trace allocations.||any|any|||
 |[de89c602](https://github.com/LuaJIT/LuaJIT/commit/de89c602)|PPC: Fix GG_State loads.||ppc|any|||
 |[dbb78630](https://github.com/LuaJIT/LuaJIT/commit/dbb78630)|MIPS: Fix handling of long-range spare jumps.||mips/mips64|any|||
-|[e1319361](https://github.com/LuaJIT/LuaJIT/commit/e1319361)|Cleanup and enable external unwinding for more platforms.||any|OSX/Windows/Cygwin|||
+|[e1319361](https://github.com/LuaJIT/LuaJIT/commit/e1319361)|Cleanup and enable external unwinding for more platforms.||any|OSX/Windows/Cygwin||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[5ccfe94f](https://github.com/LuaJIT/LuaJIT/commit/5ccfe94f)|Remove specific version numbers from the docs.||any|any|||
 |[78773699](https://github.com/LuaJIT/LuaJIT/commit/78773699)|iOS: Don't use getentropy() since it's disallowed in the App Store.|[lj-668](https://github.com/LuaJIT/LuaJIT/issues/668)|any|iOS|||
 |[67dbec82](https://github.com/LuaJIT/LuaJIT/commit/67dbec82)|Linux/ARM64: Make mremap() non-moving due to VA space woes.|[lj-671](https://github.com/LuaJIT/LuaJIT/issues/671)|arm64|Linux|[from the original issue](https://github.com/raymond-w-ko/luajit-aarch64-crash-test-case)|[3682df1f](https://github.com/tarantool/luajit/commit/3682df1f)|
@@ -234,9 +234,9 @@ with output put to the top of the table.
 |[b2307c8a](https://github.com/LuaJIT/LuaJIT/commit/b2307c8a)|Remove pow() splitting and cleanup backends.|[lj-9](https://github.com/LuaJIT/LuaJIT/issues/9)|any|any|||
 |[5655be45](https://github.com/LuaJIT/LuaJIT/commit/5655be45)|Cleanup math function compilation and fix inconsistencies.||any|any||[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
 |[2f3f0788](https://github.com/LuaJIT/LuaJIT/commit/2f3f0788)|Fix bytecode register allocation for comparisons.|[gh-6227](https://github.com/tarantool/tarantool/issues/6227)|any|any||[66c6d16d](https://github.com/tarantool/luajit/commit/66c6d16d)|
-|[d75e2627](https://github.com/LuaJIT/LuaJIT/commit/d75e2627)|Don't compile math.modf() anymore.||any|any|||
+|[d75e2627](https://github.com/LuaJIT/LuaJIT/commit/d75e2627)|Don't compile math.modf() anymore.||any|any||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[03208c81](https://github.com/LuaJIT/LuaJIT/commit/03208c81)|Fix math.min()/math.max() inconsistencies.||any|any|||
-|[1e6e8aaa](https://github.com/LuaJIT/LuaJIT/commit/1e6e8aaa)|Fix narrowing of unary minus.||any|any|||
+|[1e6e8aaa](https://github.com/LuaJIT/LuaJIT/commit/1e6e8aaa)|Fix narrowing of unary minus.||any|any||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
 |[0eddcbea](https://github.com/LuaJIT/LuaJIT/commit/0eddcbea)|Cleanup CPU detection and tuning for old CPUs.|[lj-24](https://github.com/LuaJIT/LuaJIT/issues/24)|arm/mips/ppc/x64/x86|any|||
 |[5bf0da3d](https://github.com/LuaJIT/LuaJIT/commit/5bf0da3d)|ARM64: Fix {AHUV}LOAD specialized to nil/false/true.||arm64|any|Note: see also [this PR](https://github.com/openresty/luajit2/pull/94)||
 |[ae20998f](https://github.com/LuaJIT/LuaJIT/commit/ae20998f)|ARM, ARM64, PPC: Fix TSETR fallback.|<ul><li>[lj-583](https://github.com/LuaJIT/LuaJIT/pull/583)</li><li>[gh-6084](https://github.com/tarantool/tarantool/issues/6084)</li></ul>|arm/arm64/ppc|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/583#issue-417727765)|[dd75470e](https://github.com/tarantool/luajit/commit/dd75470e)|
