@@ -6,6 +6,9 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[564147f5](https://github.com/LuaJIT/LuaJIT/commit/564147f5)|ARM64: Fix code generation for IR_SLOAD with typecheck + conversion.|[lj-917](https://github.com/LuaJIT/LuaJIT/issue/917)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/917#issue-1470529960)||
+|[637721d0](https://github.com/LuaJIT/LuaJIT/commit/637721d0)|PS4/PS5: Fix build scripts.|[lj-914](https://github.com/LuaJIT/LuaJIT/pull/914)|any|PS4/PS5|||
+|[1d75cd4d](https://github.com/LuaJIT/LuaJIT/commit/1d75cd4d)|Avoid assertion in case of stack overflow from stitched trace.|[lj-913](https://github.com/LuaJIT/LuaJIT/issue/913)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/913#issue-1461072856)||
 |[46aa45dc](https://github.com/LuaJIT/LuaJIT/commit/46aa45dc)|NX: Always compile with -fPIC.|[lj-909](https://github.com/LuaJIT/LuaJIT/pull/909)|any|Nintendo|||
 |[1c5113ae](https://github.com/LuaJIT/LuaJIT/commit/1c5113ae)|Clarify contact page.||any|any|||
 |[ca8d3257](https://github.com/LuaJIT/LuaJIT/commit/ca8d3257)|Ensure correct stack top for OOM error message.|[lj-906](https://github.com/LuaJIT/LuaJIT/issues/906)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/906#issue-1438184781)|[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
