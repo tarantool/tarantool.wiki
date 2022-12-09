@@ -60,7 +60,7 @@ $ for f in .github/workflows/*.yml; do                                      \
   done | uniq
 ```
 
-At now (2021-12-08) it is:
+At now (2022-12-08) it is:
 
 ```sh
 OS=el DIST=7
@@ -68,18 +68,13 @@ OS=el DIST=8
 OS=debian DIST=buster
 OS=debian DIST=bullseye
 OS=debian DIST=stretch
-OS=fedora DIST=30
-OS=fedora DIST=31
-OS=fedora DIST=32
-OS=fedora DIST=33
 OS=fedora DIST=34
-OS=opensuse-leap DIST=15.1
-OS=opensuse-leap DIST=15.2
+OS=fedora DIST=35
+OS=fedora DIST=36
 OS=ubuntu DIST=xenial
 OS=ubuntu DIST=bionic
 OS=ubuntu DIST=focal
-OS=ubuntu DIST=groovy
-OS=ubuntu DIST=hirsute
+OS=ubuntu DIST=jammy
 ```
 
 #### Debug build
