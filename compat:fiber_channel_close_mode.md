@@ -1,4 +1,4 @@
-# Fiber channel graceful close
+# Fiber channel close mode
 
 Before the change there was an unexpected behavior when using
 channel:close(), as it closed the channel entirely and discarded all

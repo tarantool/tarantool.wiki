@@ -33,7 +33,7 @@ any other Tarantool version. [Full tutorial can be found here](compat%3Atutorial
 ## Existing options
 * [JSON encode escape forward slash](compat%3Ajson_escape_forward_slash)
 * [Lua-YAML prettier multiline output](compat%3Ayaml_pretty_multiline)
-* [Fiber channel graceful close](compat%3Afiber_channel_graceful_close)
+* [Fiber channel close mode](compat%3Afiber_channel_close_mode)
 
 ## Frozen options
 Currently there are no frozen options.
