@@ -33,12 +33,12 @@
   * [Update regression tests](Update-regression-tests)
   * [Error injections](Error-injections)
 * Performance
+  * [Benchmarking](Benchmarking)
   * [Full performance info](https://github.com/tarantool/tarantool/wiki/Full-performance-info)
   * [performance research](performance-research)
   * [Selecting Datetime MessagePack serialization schema](Selecting-Datetime-MessagePack-serialization-schema)
 
 **How To ...?**
-* [... benchmarking](Benchmarking)
 * [... configure build system](Build-options)
 * [... add new fuzzers](Fuzzing)
 * [... build RPM or Deb package using packpack](PackPack)
