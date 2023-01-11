@@ -38,6 +38,7 @@
   * [Selecting Datetime MessagePack serialization schema](Selecting-Datetime-MessagePack-serialization-schema)
 
 **How To ...?**
+* [... benchmarking](Benchmarking)
 * [... configure build system](Build-options)
 * [... add new fuzzers](Fuzzing)
 * [... build RPM or Deb package using packpack](PackPack)
