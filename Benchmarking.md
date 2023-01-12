@@ -2,7 +2,7 @@
 
 Authors: Vyacheslav Ryanov, Alexander Turenko (imported from [go-tarantool](https://github.com/tarantool/go-tarantool/commit/976020c610ac34b4789a5e896ceb532e6dac285a)).
 
-Before any judgments, verify whether results are stable on given host and how large the noise. Run `make bench-diff` without changes and look on the report. Several times.
+Before any judgments, verify whether results are stable on given host and how large the noise. Run test without changes and look on the report. Several times.
 
 There are suggestions how to achieve best results:
 
