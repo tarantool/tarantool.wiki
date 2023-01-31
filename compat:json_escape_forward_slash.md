@@ -5,12 +5,13 @@ while according to the standard [rfc4627] it is unnecessary and is
 questionably compatible with other implementations.
 
 ## Old and new behavior
-tarantool.compat lets you chose between json encoder escaping `'/'` and not. To
-make it less confusing, msgpuck encoder also changes accordingly, providing
-unified encoding style for `log.info()`.
+tarantool.compat lets you chose between json encoder escaping `'/'` and not.
 
 You can select new/old behavior in tarantool.compat. It will affect global
 serializer instance and all others created with `json.new()` afterwards.
+
+Note that this option also affects the way log messages are encoded when
+written to the log in the json format (`box.cfg.log_format` is set to `'json'`).
 
 ## Known compatibility issues
 At this point we do not know any incompatible modules.
