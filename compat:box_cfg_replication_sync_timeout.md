@@ -13,4 +13,4 @@ It is important to set the desired behavior before the initial `box.cfg{}` call 
 At this point we do not know any incompatible modules.
 
 ## Detecting issues in you codebase
-We expect issues with user assuming that the node is not in orphan state (`box.info.status ~= "orphan"`) after `box.cfg{replication=...}` call returns. This is not true with new behaviour. To simulate ol behavior, one may add a `box.ctl.wait_rw()` call after the `box.cfg{}` call. `box.ctl.wait_rw()` returns only when the node becomes writable, and hence is not an orphan.
+We expect issues with user assuming that the node is not in orphan state (`box.info.status ~= "orphan"`) after `box.cfg{replication=...}` call returns. This is not true with new behaviour. To simulate old behavior, one may add a `box.ctl.wait_rw()` call after the `box.cfg{}` call. `box.ctl.wait_rw()` returns only when the node becomes writable, and hence is not an orphan.
