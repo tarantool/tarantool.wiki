@@ -6,6 +6,12 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[d0e88930](https://github.com/LuaJIT/LuaJIT/commit/d0e88930)|Fix compiler warning.|[lj-934](https://github.com/LuaJIT/LuaJIT/pull/934)|any|Cygwin|||
+|[a4f4f5b8](https://github.com/LuaJIT/LuaJIT/commit/a4f4f5b8)|Don't fail for Clang builds, which pretend to be an ancient GCC.|[lj-932](https://github.com/LuaJIT/LuaJIT/pull/932)|any|any|||
+|[8a5e398c](https://github.com/LuaJIT/LuaJIT/commit/8a5e398c)|Avoid negation of signed integers in C that may hold INT*_MIN.|[lj-928](https://github.com/LuaJIT/LuaJIT/issue/928)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/928#issue-1502612491) (one of the reproducers)||
+|[b2791179](https://github.com/LuaJIT/LuaJIT/commit/b2791179)|Correct fix for stack check when recording BC_VARG.|[gh-4053](https://github.com/tarantool/tarantool/issues/4053)|any|any|||
+|[de2e1ca9](https://github.com/LuaJIT/LuaJIT/commit/de2e1ca9)|Disable FMA by default. Use -Ofma or jit.opt.start("+fma") to enable.|[lj-918](https://github.com/LuaJIT/LuaJIT/issue/918)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/918#issue-1471489944)||
+|[cc96ab9d](https://github.com/LuaJIT/LuaJIT/commit/cc96ab9d)|FFI: Fix dangling reference to CType. Improve checks.|[lj-920](https://github.com/LuaJIT/LuaJIT/issue/920)|any|any|||
 |[564147f5](https://github.com/LuaJIT/LuaJIT/commit/564147f5)|ARM64: Fix code generation for IR_SLOAD with typecheck + conversion.|[lj-917](https://github.com/LuaJIT/LuaJIT/issue/917)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/917#issue-1470529960)||
 |[637721d0](https://github.com/LuaJIT/LuaJIT/commit/637721d0)|PS4/PS5: Fix build scripts.|[lj-914](https://github.com/LuaJIT/LuaJIT/pull/914)|any|PS4/PS5|||
 |[1d75cd4d](https://github.com/LuaJIT/LuaJIT/commit/1d75cd4d)|Avoid assertion in case of stack overflow from stitched trace.|[lj-913](https://github.com/LuaJIT/LuaJIT/issue/913)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/913#issue-1461072856)||
