@@ -339,10 +339,10 @@ with output put to the top of the table.
 |[06cd9fce](https://github.com/LuaJIT/LuaJIT/commit/06cd9fce)|ARM64: Fix assembly of HREFK.|<ul><li>[lj-357](https://github.com/LuaJIT/LuaJIT/issues/357)</li><li>[lj-359](https://github.com/LuaJIT/LuaJIT/pull/359)</li></ul>|ARM64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/357#issue-263524805)|[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
 |[9f0caad0](https://github.com/LuaJIT/LuaJIT/commit/9f0caad0)|Fix FOLD rule for strength reduction of widening.||any|any|[from the mailing list](https://www.freelists.org/post/luajit/Luajit-205-crash-on-Windows-710)|[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
 |[850f8c59](https://github.com/LuaJIT/LuaJIT/commit/850f8c59)|LJ_GC64: Make ASMREF_L references 64 bit.||any/LJ_GC64|any|[from the mailing list](https://gist.github.com/agentzh/60b7b3ae8db24934132cbf3978ae5525)||
-|[b4ed3219](https://github.com/LuaJIT/LuaJIT/commit/b4ed3219)|LJ_GC64: Fix ir_khash for non-string GCobj.|[lj-356](https://github.com/LuaJIT/LuaJIT/pull/356)|any/LJ_GC64|any|||
+|[b4ed3219](https://github.com/LuaJIT/LuaJIT/commit/b4ed3219)|LJ_GC64: Fix ir_khash for non-string GCobj.|[lj-356](https://github.com/LuaJIT/LuaJIT/pull/356)|any/LJ_GC64|any||[a82c2462](https://github.com/tarantool/tarantool/commit/a82c2462)|
 |[0c0e7b16](https://github.com/LuaJIT/LuaJIT/commit/0c0e7b16)|DynASM/x86: Fix potential REL_A overflow.||x86|any|||
 |[bf12f1da](https://github.com/LuaJIT/LuaJIT/commit/bf12f1da)|MIPS64: Hide internal function.||mips64|any|||
-|[05fbdf56](https://github.com/LuaJIT/LuaJIT/commit/05fbdf56)|x64/LJ_GC64: Fix type-check-only variant of SLOAD.|[lj-350](https://github.com/LuaJIT/LuaJIT/pull/350)|x64/LJ_GC64||||
+|[05fbdf56](https://github.com/LuaJIT/LuaJIT/commit/05fbdf56)|x64/LJ_GC64: Fix type-check-only variant of SLOAD.|[lj-350](https://github.com/LuaJIT/LuaJIT/pull/350)|x64/LJ_GC64|||[a82c2462](https://github.com/tarantool/tarantool/commit/a82c2462)|
 |[71b7bc88](https://github.com/LuaJIT/LuaJIT/commit/71b7bc88)|PPC: Add soft-float support to JIT compiler backend.|[lj-330](https://github.com/LuaJIT/LuaJIT/issues/330)|ppc|any|||
 |[6b082485](https://github.com/LuaJIT/LuaJIT/commit/6b082485)|x64/LJ_GC64: Fix fallback case of asm_fuseloadk64().||x64/LJ_GC64|any||[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
 |[f3d75075](https://github.com/LuaJIT/LuaJIT/commit/f3d75075)|Use https for freelists.org links.||any|any|||
