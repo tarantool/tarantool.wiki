@@ -5,12 +5,31 @@ while according to the standard [rfc4627] it is unnecessary and is
 questionably compatible with other implementations.
 
 ## Old and new behavior
-tarantool.compat lets you chose between json encoder escaping `'/'` and not.
+tarantool.compat lets you chose between json encoder escaping `'/'` and not
+by toggling the `json_escape_forward_slash` compat option:
 
-You can select new/old behavior in tarantool.compat. It will affect global
-serializer instance and all others created with `json.new()` afterwards.
+```
+tarantool> require('tarantool').compat.json_escape_forward_slash = 'old'
+---
+...
 
-Note that this option also affects the way log messages are encoded when
+tarantool> require('json').encode('foo/bar')
+---
+- '"foo\/bar"'
+...
+
+tarantool> require('tarantool').compat.json_escape_forward_slash = 'new'
+---
+...
+
+tarantool> require('json').encode('foo/bar')
+---
+- '"foo/bar"'
+...
+```
+
+The option affects both the global serializer instance and serializers created
+with `json.new()`. It also affects the way log messages are encoded when
 written to the log in the json format (`box.cfg.log_format` is set to `'json'`).
 
 ## Known compatibility issues
