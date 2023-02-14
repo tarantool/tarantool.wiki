@@ -326,7 +326,7 @@ with output put to the top of the table.
 |[046129db](https://github.com/LuaJIT/LuaJIT/commit/046129db)|Fix rechaining of pseudo-resurrected string keys.||any|any||[1e3ff0c6](https://github.com/tarantool/luajit/commit/1e3ff0c6)|
 |[03cd5aa7](https://github.com/LuaJIT/LuaJIT/commit/03cd5aa7)|Clear stack after print_jit_status() in CLI.|[lj-382](https://github.com/LuaJIT/LuaJIT/issues/382)|any|any|||
 |[d4ee8034](https://github.com/LuaJIT/LuaJIT/commit/d4ee8034)|Fix GCC 7 -Wimplicit-fallthrough warnings.||any|any|||
-|[b03a56f2](https://github.com/LuaJIT/LuaJIT/commit/b03a56f2)|FFI: Don't assert on #1LL (5.2 compatibility mode only).|[lj-386](https://github.com/LuaJIT/LuaJIT/issues/386)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/386#issue-292268577)||
+|[b03a56f2](https://github.com/LuaJIT/LuaJIT/commit/b03a56f2)|FFI: Don't assert on #1LL (5.2 compatibility mode only).|[lj-386](https://github.com/LuaJIT/LuaJIT/issues/386)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/386#issue-292268577)|(Fixed by [cc4bbec4](https://github.com/LuaJIT/LuaJIT/commit/cc4bbec4) FFI: Always fall back to metamethods for cdata length/concat. So, assume that this patch is already backported.) [b805d4a](https://github.com/tarantool/tarantool/commit/b805d4a)|
 |[8071aa4a](https://github.com/LuaJIT/LuaJIT/commit/8071aa4a)|MIPS64: Fix soft-float +-0.0 vs. +-0.0 comparison.||mips64|any|||
 |[c88602f0](https://github.com/LuaJIT/LuaJIT/commit/c88602f0)|Fix LuaJIT API docs for LUAJIT_MODE_*.|[lj-381](https://github.com/LuaJIT/LuaJIT/pull/381)|any|any|||
 |[9eaad857](https://github.com/LuaJIT/LuaJIT/commit/9eaad857)|Fix ARMv8 (32 bit subset) detection.|[lj-380](https://github.com/LuaJIT/LuaJIT/pull/380)|arm|any|||
