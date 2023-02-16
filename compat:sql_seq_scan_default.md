@@ -7,7 +7,77 @@ Old behavior - SELECT scan queries are always allowed.
 
 New behavior - SELECT scan queries are only allowed if the SEQSCAN keyword is used correctly.
 
-Note that `sql_seq_scan_default` compat option only affects sessions during initialization. This means that you should set `sql_seq_scan_default` before running `box.cfg{}` or creating a new session.
+Note that `sql_seq_scan_default` compat option only affects sessions during initialization. This means that you should set `sql_seq_scan_default` before running `box.cfg{}` or creating a new session. Also, a new session created before executing `box.cfg{}` will not be affected by the value of the compat option.
+
+Examples of setting the option before execution `box.cfg{}`:
+```
+Tarantool 2.11.0-entrypoint-1026-gf0d4f62ed
+type 'help' for interactive help
+tarantool> require('tarantool').compat.sql_seq_scan_default = 'new'
+---
+...
+
+tarantool> box.cfg{log_level = 1}
+---
+...
+
+tarantool> box.space._session_settings:get{'sql_seq_scan'}
+---
+- ['sql_seq_scan', false]
+...
+```
+
+```
+Tarantool 2.11.0-entrypoint-1026-gf0d4f62ed
+type 'help' for interactive help
+tarantool> require('tarantool').compat.sql_seq_scan_default = 'old'
+---
+...
+
+tarantool> box.cfg{log_level = 1}
+---
+...
+
+tarantool> box.space._session_settings:get{'sql_seq_scan'}
+---
+- ['sql_seq_scan', true]
+...
+```
+
+Examples of setting the option before creation of a new session after execution `box.cfg{}`:
+```
+Tarantool 2.11.0-entrypoint-1026-gf0d4f62ed
+type 'help' for interactive help
+tarantool> box.cfg{log_level = 1, listen = 3301}
+---
+...
+
+tarantool> require('tarantool').compat.sql_seq_scan_default = 'new'
+---
+...
+
+tarantool> cn = require('net.box').connect(box.cfg.listen)
+---
+...
+
+tarantool> cn.space._session_settings:get{'sql_seq_scan'}
+---
+- ['sql_seq_scan', false]
+...
+
+tarantool> require('tarantool').compat.sql_seq_scan_default = 'old'
+---
+...
+
+tarantool> cn = require('net.box').connect(box.cfg.listen)
+---
+...
+
+tarantool> cn.space._session_settings:get{'sql_seq_scan'}
+---
+- ['sql_seq_scan', true]
+...
+```
 
 ## Known compatibility issues
 At this point we do not know any incompatible modules.
