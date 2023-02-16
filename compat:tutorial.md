@@ -7,7 +7,7 @@ The options list is serialized in the interactive console with additional detail
 - The result of `compat` serialization can still be indexed as a normal key-value table.
 
 ```yaml
-tarantool> compat = require('tarantool').compat
+tarantool> compat = require('compat')
 ---
 ...
     
@@ -23,7 +23,7 @@ tarantool> compat
 2. **Listing options details:**
 - `current` — the state of the option
 - `default` — the default state of the option
-- `brief` — text options description with a link to [tarantool.wiki](https://github.com/tarantool/tarantool/wiki/compat) in a [specific format](https://github.com/tarantool/tarantool/wiki/compat%3Aoptio_name).
+- `brief` — text options description with a link to more detailed description
 
 ```yaml
 tarantool> compat.option_default_new
@@ -63,7 +63,7 @@ tarantool> compat.option_2
 ...
 ```
 
-5. **Getting tarantool.compat setup with `compat.dump()`:**
+5. **Getting `compat` setup with `compat.dump()`:**
 
 ```yaml
 tarantool> compat({
@@ -88,7 +88,7 @@ tarantool> compat
 # nil does output obsolete unset options as 'default'
 tarantool> compat.dump()
 ---
-- require('tarantool').compat({
+- require('compat')({
 			option_set_old          = 'old',
 			option_set_new          = 'new',
 			option_default_old      = 'default',
@@ -100,7 +100,7 @@ tarantool> compat.dump()
 # 'current' is same as nil with default set to current values
 tarantool> compat.dump('current')
 ---
-- require('tarantool').compat({
+- require('compat')({
 			option_set_old          = 'old',
 			option_set_new          = 'new',
 			option_default_old      = 'old',
@@ -112,7 +112,7 @@ tarantool> compat.dump('current')
 # 'new' outputs obsolete as 'new'.
 tarantool> compat.dump('new')
 ---
-- require('tarantool').compat({
+- require('compat')({
 			option_set_old          = 'new',
 			option_set_new          = 'new',
 			option_default_old      = 'new',
@@ -124,7 +124,7 @@ tarantool> compat.dump('new')
 # 'old' outputs obsolete options as 'new'.
 tarantool> compat.dump('old')
 ---
-- require('tarantool').compat({
+- require('compat')({
 			option_set_old          = 'old',
 			option_set_new          = 'old',
 			option_default_old      = 'old',
@@ -136,7 +136,7 @@ tarantool> compat.dump('old')
 # 'default' does output obsolete options as default.
 tarantool> dump('default')
 ---
-- require('tarantool').compat({
+- require('compat')({
 			option_set_old          = 'default',
 			option_set_new          = 'default',
 			option_default_old      = 'default',
@@ -155,12 +155,12 @@ tarantool> dump('default')
 ```yaml
 tarantool> compat.dump('new')
 ---
-- require('tarantool').compat({
+- require('compat')({
       option_2 = 'new',
       json_escape_forward_slash = 'new',
   })
 ...
-tarantool> require('tarantool').compat({
+tarantool> require('compat')({
       option_2 = 'new',
       json_escape_forward_slash = 'new',
   })

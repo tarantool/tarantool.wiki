@@ -5,7 +5,7 @@ Having a non-zero `replication_sync_timeout` gives the user a false assumption t
 We decided to set `replication_sync_timeout` to zero by default.
 
 ## Old and new behavior
-tarantool.compat lets you chose between old behavior - box.cfg.replication_sync_timeout is 300 seconds by default - and new behavior - box.cfg.replication_sync_timeout is 0 by default.
+`compat` lets you chose between old behavior - box.cfg.replication_sync_timeout is 300 seconds by default - and new behavior - box.cfg.replication_sync_timeout is 0 by default.
 
 It is important to set the desired behavior before the initial `box.cfg{}` call in order for it to take effect.
 

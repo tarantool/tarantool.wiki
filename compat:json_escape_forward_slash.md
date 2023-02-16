@@ -5,11 +5,11 @@ while according to the standard [rfc4627] it is unnecessary and is
 questionably compatible with other implementations.
 
 ## Old and new behavior
-tarantool.compat lets you chose between json encoder escaping `'/'` and not
+`compat` lets you chose between json encoder escaping `'/'` and not
 by toggling the `json_escape_forward_slash` compat option:
 
 ```
-tarantool> require('tarantool').compat.json_escape_forward_slash = 'old'
+tarantool> require('compat').json_escape_forward_slash = 'old'
 ---
 ...
 
@@ -18,7 +18,7 @@ tarantool> require('json').encode('foo/bar')
 - '"foo\/bar"'
 ...
 
-tarantool> require('tarantool').compat.json_escape_forward_slash = 'new'
+tarantool> require('compat').json_escape_forward_slash = 'new'
 ---
 ...
 

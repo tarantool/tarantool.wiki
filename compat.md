@@ -1,12 +1,10 @@
-# tarantool.compat
+# compat
 
 The usual way to handle compatibility problems is to introduce an option for new behavior and leave the old one by default. It is not always the perfect way.
 
 Sometimes we want to keep the old behavior for existing applications and offer the new one by default for new ones. For example, the old behavior is known to be problematic / less safe / does not correspond to user expectations. In contrast, the user doesn’t always read all the documentation and often assumes good defaults. It was decided to introduce a compatibility module to provide a direct way to deprecate unwanted behavior.
 
-
-
-`tarantool.compat` module is basically a global options table with additional verbose interface and helper functions. There are three stages of changing behavior:
+`compat` module is basically a global options table with additional verbose interface and helper functions. There are three stages of changing behavior:
 
 - old behavior by default
 - new behavior by default

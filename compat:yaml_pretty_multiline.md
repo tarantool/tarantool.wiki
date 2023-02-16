@@ -5,7 +5,7 @@ could be beneficial to enforce them, e.g. for better readability. This option
 allows to encode multiline strings in a block style.
 
 ## Old and new behavior
-tarantool.compat lets you chose between LYAML encoding multiline strings as
+`compat` lets you chose between LYAML encoding multiline strings as
 usual or in enforced block scalar style:
 
 ```
@@ -38,7 +38,7 @@ tarantool> return "Title: xxx\n- Item 1\n- Item 2\n"
 
 ```
 
-You can select new/old behavior in tarantool.compat. It will affect global yaml
+You can select new/old behavior in `compat`. It will affect global yaml
 encoder.
 
 ## Known compatibility issues
