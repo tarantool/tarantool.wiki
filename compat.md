@@ -34,6 +34,7 @@ any other Tarantool version. [Full tutorial can be found here](compat%3Atutorial
 * [Fiber channel close mode](compat%3Afiber_channel_close_mode)
 * [Default value for replication_sync_timeout](compat%3Abox_cfg_replication_sync_timeout)
 * [Default value for sql_seq_scan session setting](compat%3Asql_seq_scan_default)
+* [Default value for max fiber slice](compat%3Afiber_slice_default)
 
 ## Frozen options
 Currently there are no frozen options.
