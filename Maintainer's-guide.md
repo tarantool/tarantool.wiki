@@ -14,13 +14,13 @@ The answers are here.
 - [Future (series 1.10)](#future-series-110)
   - [Release 1.10.15](#release-11015)
 - [Future (series 2)](#future-series-2)
-  - [Release 2.10.4](#release-2104)
+  - [Release 2.10.5](#release-2105)
   - [Abandon 2.10 feature set](#abandon-210-feature-set)
     - [Reasoning](#reasoning)
   - [Release 2.11.0-rc1](#release-2110-rc1)
   - [Release 2.11.0-rc2](#release-2110-rc2)
   - [Release 2.11.0](#release-2110)
-  - [Start 2.12 feature set](#start-212-feature-set)
+  - [Start 3.0 feature set](#start-30-feature-set)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -70,13 +70,13 @@ document makes a guess about future (pre-)releases.
 The general description of those steps can be found in the [new release
 policy][new-release-policy] document (see the 'Development flow' section).
 
-### Release 2.10.4
+### Release 2.10.5
 
 * Checkout the latest `2.10` commit.
-* [Generate][generate-changelog] `changelogs/2.10.4.md`.
+* [Generate][generate-changelog] `changelogs/2.10.5.md`.
 * `rm changelogs/unreleased/*.md`.
-* Push annotated tag `2.10.4`.
-* Release `2.10.4` on [GitHub][github-releases].
+* Push annotated tag `2.10.5`.
+* Release `2.10.5` on [GitHub][github-releases].
 * Notify the Infrastructure Team.
 * Update the 'Latest release' column in the table in this document.
 
@@ -127,11 +127,11 @@ release.
 * Notify the Infrastructure Team.
 * Update the 'Latest release' column in the table in this document.
 
-### Start 2.12 feature set
+### Start 3.0 feature set
 
 * Push the latest `master` to the new `2.11` branch.
 * Checkout the `master` back and add a dummy commit.
-* Add annotated tag `2.12.0-entrypoint`.
+* Add annotated tag `3.0.0-entrypoint`.
 * Add `2.11` branch and change `master` branch in the tables in this document.
 
 [generate-changelog]: https://github.com/tarantool/tarantool/blob/master/doc/changelogs.md#generate-changelog-file
