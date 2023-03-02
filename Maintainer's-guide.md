@@ -25,25 +25,25 @@ The answers are here.
 Tarantool evolves in several parallel tracks. A developer looks on it as on
 branches in git. A user sees releases, feature sets and release series.
 
-| Git branch      | Feature set | Latest pre-release | Latest release |
-| --------------- | ----------- | ------------------ | -------------- |
-| `1.10`          | `1.10`      | N/A                | `1.10.15`      |
-| `2.10`          | `2.10`      | `2.10.0-rc1`       | `2.10.5`       |
-| `branch-2.11.0` | `2.11`      | `2.11.0-rc1`       | not yet        |
-| `2.11`          | `2.11`      | `2.11.0-rc1`       | not yet        |
-| `master`        | `3.0`       | not yet            | not yet        |
+| Git branch       | Feature set | Latest pre-release | Latest release |
+| ---------------- | ----------- | ------------------ | -------------- |
+| `1.10`           | `1.10`      | N/A                | `1.10.15`      |
+| `2.10`           | `2.10`      | `2.10.0-rc1`       | `2.10.5`       |
+| `release/2.11.0` | `2.11`      | `2.11.0-rc1`       | not yet        |
+| `2.11`           | `2.11`      | `2.11.0-rc1`       | not yet        |
+| `master`         | `3.0`       | not yet            | not yet        |
 
 Once we released a particular set of features, we generally shouldn't extend it
 with new features. It gives the simple rule, what kind of patches should go to
 what branches:
 
-| Git branch      | Low-risk bugfixes? | Bugfixes? | New features? | Breaking changes? |
-| --------------- | ------------------ | --------- | ------------- | ----------------- |
-| `1.10`          | No                 | No        | No            | No                |
-| `2.10`          | No                 | No        | No            | No                |
-| `branch-2.11.0` | Yes                | No        | No            | No                |
-| `2.11`          | Yes                | Yes       | No            | No                |
-| `master`        | Yes                | Yes       | Yes           | No                |
+| Git branch       | Low-risk bugfixes? | Bugfixes? | New features? | Breaking changes? |
+| ---------------- | ------------------ | --------- | ------------- | ----------------- |
+| `1.10`           | No                 | No        | No            | No                |
+| `2.10`           | No                 | No        | No            | No                |
+| `release/2.11.0` | Yes                | No        | No            | No                |
+| `2.11`           | Yes                | Yes       | No            | No                |
+| `master`         | Yes                | Yes       | Yes           | No                |
 
 Qualifying a bugfix as low-risk is in responsibility of CTO and the Product
 Team.
@@ -71,7 +71,7 @@ policy][new-release-policy] document (see the 'Development flow' section).
 
 ### Release 2.11.0-rc2
 
-* Checkout the latest `branch-2.11.0` commit.
+* Checkout the latest `release/2.11.0` commit.
 * [Generate][generate-changelog] `changelogs/2.11.0-rc2.md`.
 * Push annotated tag `2.11.0-rc2`.
 * Release `2.11.0-rc2` on [GitHub][github-releases].
@@ -80,7 +80,7 @@ policy][new-release-policy] document (see the 'Development flow' section).
 
 ### Release 2.11.0
 
-* Checkout the latest `branch-2.11.0` commit.
+* Checkout the latest `release/2.11.0` commit.
 * [Generate][generate-changelog] `changelogs/2.11.0.md`.
 * `rm changelogs/unreleased/*.md`.
 * Push annotated tag `2.11.0`.
