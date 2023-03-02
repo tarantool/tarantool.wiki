@@ -29,7 +29,7 @@ branches in git. A user sees releases, feature sets and release series.
 | --------------- | ----------- | ------------------ | -------------- |
 | `1.10`          | `1.10`      | N/A                | `1.10.15`      |
 | `2.10`          | `2.10`      | `2.10.0-rc1`       | `2.10.5`       |
-| `2.11.0-branch` | `2.11`      | `2.11.0-rc1`       | not yet        |
+| `branch-2.11.0` | `2.11`      | `2.11.0-rc1`       | not yet        |
 | `2.11`          | `2.11`      | `2.11.0-rc1`       | not yet        |
 | `master`        | `3.0`       | not yet            | not yet        |
 
@@ -41,7 +41,7 @@ what branches:
 | --------------- | ------------------ | --------- | ------------- | ----------------- |
 | `1.10`          | No                 | No        | No            | No                |
 | `2.10`          | No                 | No        | No            | No                |
-| `2.11.0-branch` | Yes                | No        | No            | No                |
+| `branch-2.11.0` | Yes                | No        | No            | No                |
 | `2.11`          | Yes                | Yes       | No            | No                |
 | `master`        | Yes                | Yes       | Yes           | No                |
 
@@ -71,7 +71,7 @@ policy][new-release-policy] document (see the 'Development flow' section).
 
 ### Release 2.11.0-rc2
 
-* Checkout the latest `2.11.0-branch` commit.
+* Checkout the latest `branch-2.11.0` commit.
 * [Generate][generate-changelog] `changelogs/2.11.0-rc2.md`.
 * Push annotated tag `2.11.0-rc2`.
 * Release `2.11.0-rc2` on [GitHub][github-releases].
@@ -80,7 +80,7 @@ policy][new-release-policy] document (see the 'Development flow' section).
 
 ### Release 2.11.0
 
-* Checkout the latest `2.11.0-branch` commit.
+* Checkout the latest `branch-2.11.0` commit.
 * [Generate][generate-changelog] `changelogs/2.11.0.md`.
 * `rm changelogs/unreleased/*.md`.
 * Push annotated tag `2.11.0`.
