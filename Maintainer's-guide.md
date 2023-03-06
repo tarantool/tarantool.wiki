@@ -40,7 +40,7 @@ what branches:
 | Git branch       | Low-risk bugfixes? | Bugfixes? | New features? | Breaking changes? |
 | ---------------- | ------------------ | --------- | ------------- | ----------------- |
 | `1.10`           | No                 | No        | No            | No                |
-| `2.10`           | No                 | No        | No            | No                |
+| `2.10`           | Yes                | Yes       | No            | No                |
 | `release/2.11.0` | Yes                | No        | No            | No                |
 | `2.11`           | Yes                | Yes       | No            | No                |
 | `master`         | Yes                | Yes       | Yes           | No                |
@@ -54,6 +54,8 @@ Product Team.
 ## 1.10 is stopped
 
 Release 1.10.15 is planned as the last one.
+
+However, we push bugfixes here, because..? Just in case.
 
 ## Future (series 2)
 
