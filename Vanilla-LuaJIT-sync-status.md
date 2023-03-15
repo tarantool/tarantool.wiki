@@ -264,7 +264,7 @@ with output put to the top of the table.
 |[38a5ed4b](https://github.com/LuaJIT/LuaJIT/commit/38a5ed4b)|Bump copyright date.||any|any|||
 |[981ec8d2](https://github.com/LuaJIT/LuaJIT/commit/981ec8d2)|Remove support for de-facto dead archs.||ppc64|any|||
 |[9749952b](https://github.com/LuaJIT/LuaJIT/commit/9749952b)|DynASM/x86: Fix BMI instructions.||x86|any|||
-|[54484e25](https://github.com/LuaJIT/LuaJIT/commit/54484e25)|Minor fixes.||any|any|||
+|[54484e25](https://github.com/LuaJIT/LuaJIT/commit/54484e25)|Minor fixes.||any|any||[61da8e8](https://github.com/tarantool/tarantool/commit/61da8e8)|
 |[94d0b530](https://github.com/LuaJIT/LuaJIT/commit/94d0b530)|MIPS: Add MIPS64 R6 port.||mips/mips64|any|||
 |[dfa692b7](https://github.com/LuaJIT/LuaJIT/commit/dfa692b7)|Fix string.char() recording with no arguments.||any|any||[f3e49068](https://github.com/tarantool/luajit/commit/f3e49068)|
 |[e49863ed](https://github.com/LuaJIT/LuaJIT/commit/e49863ed)|Followup fix for embedded bytecode loader.||any|any|||
