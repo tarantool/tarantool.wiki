@@ -6,6 +6,8 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[8135de2a](https://github.com/LuaJIT/LuaJIT/commit/8135de2a)|Improve error reporting on stack overflow.|[lj-962](https://github.com/LuaJIT/LuaJIT/issue/962)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/962#issue-1591136886)||
+|[126526ab](https://github.com/LuaJIT/LuaJIT/commit/126526ab)|Allow building sources with mixed LF/CRLF line-endings.|[lj-965](https://github.com/LuaJIT/LuaJIT/issue/965)|any|any|||
 |[d0e88930](https://github.com/LuaJIT/LuaJIT/commit/d0e88930)|Fix compiler warning.|[lj-934](https://github.com/LuaJIT/LuaJIT/pull/934)|any|Cygwin|||
 |[a4f4f5b8](https://github.com/LuaJIT/LuaJIT/commit/a4f4f5b8)|Don't fail for Clang builds, which pretend to be an ancient GCC.|[lj-932](https://github.com/LuaJIT/LuaJIT/pull/932)|any|any|||
 |[8a5e398c](https://github.com/LuaJIT/LuaJIT/commit/8a5e398c)|Avoid negation of signed integers in C that may hold INT*_MIN.|[lj-928](https://github.com/LuaJIT/LuaJIT/issue/928)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/928#issue-1502612491) (one of the reproducers)||
