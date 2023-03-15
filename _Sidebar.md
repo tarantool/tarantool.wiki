@@ -14,8 +14,11 @@
   * [LuaJIT guide](LuaJIT-guide)
   * [LuaJIT backporting guidelines](LuaJIT-backporting-guidelines)
 * Vinyl
+  * [Vinyl Architecture](Vinyl-Architecture)
   * [Vinyl Disk Layout](Vinyl-Disk-Layout)
   * [Vinyl math](Vinyl-math)
+  * Vinyl Cookbook
+    * Bullet1
 * [SQL](SQL)
   * [SQL performance benchmarks](SQL-performance-benchmarks)
   * [DDL internals](SQL%3A-DDL)
