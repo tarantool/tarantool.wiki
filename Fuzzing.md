@@ -39,7 +39,7 @@ It's important note that bugs found during fuzzing on OSS-Fuzz have have a limit
 ### Trophies
 
 - [Confirmed] Memleak in `sqlColumnsFromExprList`
-  https://github.com/tarantool/security/issues/120#issuecomment-1479398501
+  [Description](https://github.com/tarantool/security/issues/120#issuecomment-1479398501), [PR](https://github.com/tarantool/tarantool/pull/8487)
 - [Fixed] "Assertion "return bytecode expected" failed when exit on error
   from a snapshot for stitched traces." https://github.com/LuaJIT/LuaJIT/issues/913
 - [Confirmed] "Fix narrowing of unary minus"
