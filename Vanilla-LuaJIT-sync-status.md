@@ -240,7 +240,7 @@ with output put to the top of the table.
 |[8ae5170c](https://github.com/LuaJIT/LuaJIT/commit/8ae5170c)|Improve assertions.||any|any|||
 |[f5b0fff5](https://github.com/LuaJIT/LuaJIT/commit/f5b0fff5)|Fix debug.debug() for non-string errors.|[lj-586](https://github.com/LuaJIT/LuaJIT/issues/586)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/586#issue-633253677)|[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
 |[1a4ff131](https://github.com/LuaJIT/LuaJIT/commit/1a4ff131)|Optimize table length computation with hinting.||any|any|||
-|[b2307c8a](https://github.com/LuaJIT/LuaJIT/commit/b2307c8a)|Remove pow() splitting and cleanup backends.|[lj-9](https://github.com/LuaJIT/LuaJIT/issues/9)|any|any|||
+|[b2307c8a](https://github.com/LuaJIT/LuaJIT/commit/b2307c8a)|Remove pow() splitting and cleanup backends.|[lj-9](https://github.com/LuaJIT/LuaJIT/issues/9)|any|any|some reproducer available from [this gist](https://gist.github.com/Buristan/82e260b6da733096d4df19087895bf47)||
 |[5655be45](https://github.com/LuaJIT/LuaJIT/commit/5655be45)|Cleanup math function compilation and fix inconsistencies.||any|any||[a9e655d2](https://github.com/tarantool/tarantool/commit/a9e655d2)|
 |[2f3f0788](https://github.com/LuaJIT/LuaJIT/commit/2f3f0788)|Fix bytecode register allocation for comparisons.|[gh-6227](https://github.com/tarantool/tarantool/issues/6227)|any|any||[66c6d16d](https://github.com/tarantool/luajit/commit/66c6d16d)|
 |[d75e2627](https://github.com/LuaJIT/LuaJIT/commit/d75e2627)|Don't compile math.modf() anymore.||any|any||[91ffae2](https://github.com/tarantool/tarantool/commit/91ffae2)|
