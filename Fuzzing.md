@@ -38,6 +38,10 @@ It's important note that bugs found during fuzzing on OSS-Fuzz have have a limit
 
 ### Trophies
 
+- [Confirmed] LuaJIT: #57424 by ClusterFuzz-External
+- [Confirmed] LuaJIT: #57435 by ClusterFuzz-External, fixed by upstream
+- [Confirmed] buffer overflow in tnt_strptime
+  https://github.com/tarantool/tarantool/issues/8502
 - [Confirmed] Memleak in `sqlColumnsFromExprList`
   [Description](https://github.com/tarantool/security/issues/120#issuecomment-1479398501), [PR](https://github.com/tarantool/tarantool/pull/8487)
 - [Fixed] "Assertion "return bytecode expected" failed when exit on error
