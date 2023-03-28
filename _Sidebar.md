@@ -47,6 +47,7 @@
 * [... calculate memory size](Memory-size-calculation)
 * [... debug core dump of stripped tarantool](How-to-debug-core-dump-of-stripped-tarantool)
 * [... debug core from different OS](How-to-debug-core-from-different-OS)
+* [... debug fuzzer](How-To-Debug-Fuzzer-(ASAN-enabled-executable))
 * [... generate new bootstrap snapshot](How-to-generate-new-bootstrap-snapshot)
 * [... use Address Sanitizer](Address-Sanitizer)
 * [... collect a coredump](How-to-collect-a-coredump)
