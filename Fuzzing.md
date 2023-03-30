@@ -38,6 +38,7 @@ It's important note that bugs found during fuzzing on OSS-Fuzz have have a limit
 
 ### Trophies
 
+- [Confirmed] LuaJIT: #57548 by ClusterFuzz-External
 - [Confirmed] LuaJIT: #57424 by ClusterFuzz-External
 - [Confirmed] LuaJIT: #57435 by ClusterFuzz-External, fixed by upstream
 - [Confirmed] buffer overflow in tnt_strptime
