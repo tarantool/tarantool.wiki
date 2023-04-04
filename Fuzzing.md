@@ -38,13 +38,14 @@ It's important note that bugs found during fuzzing on OSS-Fuzz have have a limit
 
 ### Trophies
 
+- [Confirmed] Issue 57677 in oss-fuzz: tarantool:sql_fuzzer: Direct-leak in sql_xmalloc,
+  https://github.com/tarantool/tarantool/issues/8535
+- [Confirmed] Issue 57676 in oss-fuzz: tarantool:sql_fuzzer: Direct-leak in sql_xmalloc, [PR](https://github.com/tarantool/tarantool/pull/8487)
 - [Confirmed] LuaJIT: #57548 by ClusterFuzz-External
 - [Confirmed] LuaJIT: #57424 by ClusterFuzz-External
 - [Confirmed] LuaJIT: #57435 by ClusterFuzz-External, fixed by upstream
 - [Confirmed] buffer overflow in tnt_strptime
   https://github.com/tarantool/tarantool/issues/8502
-- [Confirmed] Memleak in `sqlColumnsFromExprList`
-  [Description](https://github.com/tarantool/security/issues/120#issuecomment-1479398501), [PR](https://github.com/tarantool/tarantool/pull/8487)
 - [Fixed] "Assertion "return bytecode expected" failed when exit on error
   from a snapshot for stitched traces." https://github.com/LuaJIT/LuaJIT/issues/913
 - [Confirmed] "Fix narrowing of unary minus"
