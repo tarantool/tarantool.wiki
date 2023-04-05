@@ -267,8 +267,8 @@ with output put to the top of the table.
 |[54484e25](https://github.com/LuaJIT/LuaJIT/commit/54484e25)|Minor fixes.||any|any||[61da8e8](https://github.com/tarantool/tarantool/commit/61da8e8)|
 |[94d0b530](https://github.com/LuaJIT/LuaJIT/commit/94d0b530)|MIPS: Add MIPS64 R6 port.||mips/mips64|any|||
 |[dfa692b7](https://github.com/LuaJIT/LuaJIT/commit/dfa692b7)|Fix string.char() recording with no arguments.||any|any||[f3e49068](https://github.com/tarantool/luajit/commit/f3e49068)|
-|[e49863ed](https://github.com/LuaJIT/LuaJIT/commit/e49863ed)|Followup fix for embedded bytecode loader.||any|any|||
-|[82033996](https://github.com/LuaJIT/LuaJIT/commit/82033996)|Fix embedded bytecode loader.||any|any|||
+|[e49863ed](https://github.com/LuaJIT/LuaJIT/commit/e49863ed)|Followup fix for embedded bytecode loader.|[lj-549](https://github.com/LuaJIT/LuaJIT/issues/549)|any|any|||
+|[82033996](https://github.com/LuaJIT/LuaJIT/commit/82033996)|Fix embedded bytecode loader.|[lj-549](https://github.com/LuaJIT/LuaJIT/issues/549)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/512#issue-478598778)||
 |[0bee44c9](https://github.com/LuaJIT/LuaJIT/commit/0bee44c9)|Properly fix pointer diff in string.find().|<ul><li>[gh-4476](https://github.com/tarantool/tarantool/issues/4476)</li><li>[lj-540](https://github.com/LuaJIT/LuaJIT/issues/540)</li></ul>|any|any|<ul><li>[from the Tarantool issue](https://github.com/tarantool/tarantool/issues/4476#issue-489232344)</li><li>[from the LuaJIT issue](https://github.com/LuaJIT/LuaJIT/issues/540#issuecomment-567939376)</li></ul>|[98b1cfcc](https://github.com/tarantool/luajit/commit/98b1cfcc) (via slightly different fix)|
 |[bd00094c](https://github.com/LuaJIT/LuaJIT/commit/bd00094c)|x64: Enable LJ_GC64 mode by default.||x64/LJ_GC64|any|||
 |[70f4b15e](https://github.com/LuaJIT/LuaJIT/commit/70f4b15e)|FFI: Eliminate hardcoded string hashes.|[lj-242](https://github.com/LuaJIT/LuaJIT/pull/242)|any|any|||
