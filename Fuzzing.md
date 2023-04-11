@@ -34,15 +34,15 @@ How-To Use:
 
 ### Fixing fuzzing bugs
 
-It's important note that bugs found during fuzzing on OSS-Fuzz have have a limited time to fix, see [bug disclosure guidelines](https://google.github.io/oss-fuzz/getting-started/bug-disclosure-guidelines/). To fix an issue one need to reproduce issue and debug if it is required and create a patch for review. These sections [debugging issues](https://google.github.io/oss-fuzz/advanced-topics/debugging/), [reproducing issues](https://google.github.io/oss-fuzz/advanced-topics/reproducing/) in documentation would be helpful.
+It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited time to fix, see [bug disclosure guidelines](https://google.github.io/oss-fuzz/getting-started/bug-disclosure-guidelines/). To fix an issue, one need to reproduce the issue and debug if it is required and create a patch for review. These sections [debugging issues](https://google.github.io/oss-fuzz/advanced-topics/debugging/), [reproducing issues](https://google.github.io/oss-fuzz/advanced-topics/reproducing/) in documentation would be helpful.
 
 ### Trophies
 
 - [Confirmed] Issue 57677 in oss-fuzz: tarantool:sql_fuzzer: Direct-leak in sql_xmalloc,
   https://github.com/tarantool/tarantool/issues/8535
 - [Confirmed] Issue 57676 in oss-fuzz: tarantool:sql_fuzzer: Direct-leak in sql_xmalloc, [PR](https://github.com/tarantool/tarantool/pull/8487)
-- [Confirmed] LuaJIT: #57548 by ClusterFuzz-External
-- [Confirmed] LuaJIT: #57424 by ClusterFuzz-External
+- [Confirmed] LuaJIT: #57548 by ClusterFuzz-External, https://github.com/LuaJIT/LuaJIT/issues/913
+- [Confirmed] LuaJIT: #57424 by ClusterFuzz-External, https://github.com/LuaJIT/LuaJIT/issues/981
 - [Confirmed] LuaJIT: #57435 by ClusterFuzz-External, fixed by upstream
 - [Confirmed] buffer overflow in tnt_strptime
   https://github.com/tarantool/tarantool/issues/8502
