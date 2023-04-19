@@ -27,7 +27,7 @@ Honestly, LuaJIT is not such ugly and complex as you expect. Check out this [tal
 ## Core platform:
 * Type system ([`src/lj_obj.h`](https://github.com/tarantool/luajit/blob/tarantool/src/lj_obj.h)): primitives, numbers, strings, [tables](https://ujit.rtfd.io/en/latest/public/tut-gstab.html), coroutines, prototypes (including list of literals and upvalues)
 * Interpreter ([`src/vm_x86.dasc`](https://github.com/tarantool/luajit/blob/tarantool/src/vm_x86.dasc)):
-  + [Bytecode reference](http://wiki.luajit.org/Bytecode-2.0)
+  + [Bytecode reference](https://web.archive.org/web/20220717120825/http://wiki.luajit.org/Bytecode-2.0)
   + Types of callable objects: Lua functions, C functions, fast functions
   + [Dispatch table](https://ujit.rtfd.io/en/latest/public/tut-dispatch.html)
   + Host frame vs. guest frame ([guest frame types](https://ujit.rtfd.io/en/latest/public/tut-frame-gotchas.html)): [Lua](https://ujit.rtfd.io/en/latest/public/tut-lua-calls.html), C, continuation, vararg, protected frames
