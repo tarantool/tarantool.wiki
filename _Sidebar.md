@@ -13,6 +13,7 @@
 * LuaJIT
   * [LuaJIT guide](LuaJIT-guide)
   * [LuaJIT backporting guidelines](LuaJIT-backporting-guidelines)
+  * [Vanilla LuaJIT sync status](Vanilla-LuaJIT-sync-status)
 * Vinyl
   * [Vinyl Architecture](Vinyl-Architecture)
   * [Vinyl Disk Layout](Vinyl-Disk-Layout)
