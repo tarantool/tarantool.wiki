@@ -6,6 +6,10 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[224129a8](https://github.com/LuaJIT/LuaJIT/commit/224129a8)|Fix last commit.|[lj-991](https://github.com/LuaJIT/LuaJIT/issues/991)|any|any|||
+|[1c279127](https://github.com/LuaJIT/LuaJIT/commit/1c279127)|Print errors from __gc finalizers instead of rethrowing them.|[lj-946](https://github.com/LuaJIT/LuaJIT/pull/946)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/946#issue-1534681853)||
+|[c7db8255](https://github.com/LuaJIT/LuaJIT/commit/c7db8255)|Fix TDUP load forwarding after table rehash.|[lj-980](https://github.com/LuaJIT/LuaJIT/issue/980)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/980#issue-1661102725)||
+|[96fc114a](https://github.com/LuaJIT/LuaJIT/commit/96fc114a)|Fix canonicalization of +-0.0 keys for IR_NEWREF.|[lj-981](https://github.com/LuaJIT/LuaJIT/issue/981)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/981#issue-1661102936)||
 |[8135de2a](https://github.com/LuaJIT/LuaJIT/commit/8135de2a)|Improve error reporting on stack overflow.|[lj-962](https://github.com/LuaJIT/LuaJIT/issue/962)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/962#issue-1591136886)||
 |[126526ab](https://github.com/LuaJIT/LuaJIT/commit/126526ab)|Allow building sources with mixed LF/CRLF line-endings.|[lj-965](https://github.com/LuaJIT/LuaJIT/issue/965)|any|any|||
 |[d0e88930](https://github.com/LuaJIT/LuaJIT/commit/d0e88930)|Fix compiler warning.|[lj-934](https://github.com/LuaJIT/LuaJIT/pull/934)|any|Cygwin|||
