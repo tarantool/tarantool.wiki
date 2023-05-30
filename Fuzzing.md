@@ -38,6 +38,8 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 ### Trophies
 
+- [Fixed] [sql: fix invalid negation](https://github.com/tarantool/tarantool/pull/8640)
+- [Memory leak in SQL](https://github.com/tarantool/security/issues/125)
 - [Confirmed] LuaJIT: #58555 by ClusterFuzz-External, tarantool:luaL_loadbuffer_fuzzer: Null-dereference READ in snap_restoreval
 - [Confirmed] Issue 57677 in oss-fuzz: tarantool:sql_fuzzer: Direct-leak in sql_xmalloc,
   https://github.com/tarantool/tarantool/issues/8535
