@@ -36,11 +36,14 @@ Once we released a particular set of features, we generally shouldn't extend it
 with new features. It gives the simple rule, what kind of patches should go to
 what branches:
 
-| Git branch       | Bugfixes? | New features? | Breaking changes?    |
-| ---------------- | --------- | ------------- | -------------------- |
-| `release/2.10`   | Yes       | No            | No                   |
-| `release/2.11`   | Yes       | No            | No                   |
-| `master`         | Yes       | Yes           | Yes (don't go crazy) |
+| Git branch       | Low-risk bugfixes? | Bugfixes? | New features? | Breaking changes?    |
+| ---------------- | ------------------ | --------- | ------------- | -------------------- |
+| `release/2.10`   | Yes                | No        | No            | No                   |
+| `release/2.11`   | Yes                | Yes       | No            | No                   |
+| `master`         | Yes                | Yes       | Yes           | Yes (don't go crazy) |
+
+Qualifying a bugfix as low-risk is in responsibility of CTO and the Product
+Team.
 
 An exception is possible, but it requires explicit agreement of CTO and the
 Product Team.
@@ -51,7 +54,7 @@ Release 1.10.15 is planned as the last one.
 
 ## 2.10 is on track
 
-We push bugfixes here.
+We push low-risk bugfixes here after CTO and the Product Team approve.
 
 ## 2.11 is on track
 
