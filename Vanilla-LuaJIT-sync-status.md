@@ -6,6 +6,10 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[51fb2f2c](https://github.com/LuaJIT/LuaJIT/commit/51fb2f2c)|DynASM: Fix warnings.|<ul><li>[lj-969](https://github.com/LuaJIT/LuaJIT/pull/969)</li><li>[lj-970](https://github.com/LuaJIT/LuaJIT/pull/970)</li></ul>|any|any|||
+|[2d8300c1](https://github.com/LuaJIT/LuaJIT/commit/2d8300c1)|Fix frame for on-trace out-of-memory error.|[lj-1004](https://github.com/LuaJIT/LuaJIT/issues/1004)|any|any|||
+|[9f452bbe](https://github.com/LuaJIT/LuaJIT/commit/9f452bbe)|Fix handling of instable types in TNEW/TDUP load forwarding.|[lj-994](https://github.com/LuaJIT/LuaJIT/issues/994)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/994#issue-1697049143)||
+|[8c20c3b1](https://github.com/LuaJIT/LuaJIT/commit/8c20c3b1)|Fix compiler warning.|[lj-990](https://github.com/LuaJIT/LuaJIT/pull/990)|any|any|||
 |[224129a8](https://github.com/LuaJIT/LuaJIT/commit/224129a8)|Fix last commit.|[lj-991](https://github.com/LuaJIT/LuaJIT/issues/991)|any|any|||
 |[1c279127](https://github.com/LuaJIT/LuaJIT/commit/1c279127)|Print errors from __gc finalizers instead of rethrowing them.|[lj-946](https://github.com/LuaJIT/LuaJIT/pull/946)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/946#issue-1534681853)||
 |[c7db8255](https://github.com/LuaJIT/LuaJIT/commit/c7db8255)|Fix TDUP load forwarding after table rehash.|[lj-980](https://github.com/LuaJIT/LuaJIT/issue/980)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/980#issue-1661102725)||
