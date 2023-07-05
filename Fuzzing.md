@@ -38,36 +38,27 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 ### Trophies
 
-- [Fixed] [sql: fix invalid negation](https://github.com/tarantool/tarantool/pull/8640)
-- [Memory leak in SQL](https://github.com/tarantool/security/issues/125)
-- [Confirmed] LuaJIT: #58555 by ClusterFuzz-External, tarantool:luaL_loadbuffer_fuzzer: Null-dereference READ in snap_restoreval
-- [Confirmed] Issue 57677 in oss-fuzz: tarantool:sql_fuzzer: Direct-leak in sql_xmalloc,
-  https://github.com/tarantool/tarantool/issues/8535
-- [Confirmed] Issue 57676 in oss-fuzz: tarantool:sql_fuzzer: Direct-leak in sql_xmalloc, [PR](https://github.com/tarantool/tarantool/pull/8487)
-- [Confirmed] LuaJIT: #57548 by ClusterFuzz-External, https://github.com/LuaJIT/LuaJIT/issues/913
-- [Confirmed] LuaJIT: #57424 by ClusterFuzz-External, https://github.com/LuaJIT/LuaJIT/issues/981
-- [Confirmed] LuaJIT: #57435 by ClusterFuzz-External, fixed by upstream
-- [Confirmed] buffer overflow in tnt_strptime
-  https://github.com/tarantool/tarantool/issues/8502
-- [Fixed] "Assertion "return bytecode expected" failed when exit on error
-  from a snapshot for stitched traces." https://github.com/LuaJIT/LuaJIT/issues/913
-- [Confirmed] "Fix narrowing of unary minus"
-  https://github.com/tarantool/tarantool/issues/6976
-- [Confirmed] `Assertion 'ls->p < ls->pe' failed: lj_bcread.c:122: uint32_t bcread_byte(LexState *)`
-  https://github.com/tarantool/tarantool/issues/4824
-- [Fixed] "http\_parser() crashes (src/lib/http\_parser/http\_parser.h)"
-  https://github.com/tarantool/security/issues/6
-- [Fixed] "swim: fix out of bounds access in proto decode"
-  https://github.com/tarantool/tarantool/pull/6614
-- [Fixed] "swim: fix debug assertion abort in proto decode"
-  https://github.com/tarantool/tarantool/pull/6662
-- [Fixed] "app: query parameters parsing is slow under ASAN"
-  https://github.com/tarantool/tarantool/issues/7155
-- [Confirmed] "Segmentation fault on msgpack decoding"
-  https://github.com/tarantool/tarantool/issues/7818 (found by luzer)
-- [Confirmed] "Wrong datetime calculation (A - B + B != A)"
-  https://github.com/tarantool/tarantool/issues/7145 (found by luzer)
-- [Fixed] "There is a difference of 1 sec with subtraction of the same datetimes"
-  https://github.com/tarantool/tarantool/issues/6882 (found by luzer)
-- [Confirmed] "Tarantool encode decimal number with unsupported precision"
-  https://github.com/tarantool/tarantool/issues/7112 (found by luzer)
+|Status|Component|Description|Found by|
+|-|-|-|-|
+|Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
+|Fixed|SQL|[tarantool#8640](https://github.com/tarantool/tarantool/pull/8640), sql: fix invalid negation|oss-sydr-fuzz|
+|Confirmed|SQL|[tarantool#125](https://github.com/tarantool/security/issues/125), Memory leak in SQL|oss-sydr-fuzz|
+|Confirmed|LuaJIT|[oss-fuzz#58555](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=58555), Null-dereference READ in `snap_restoreval`|OSS Fuzz|
+|Confirmed|SQL|[oss-fuzz#57677](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57677), Direct-leak in `sql_xmalloc`, https://github.com/tarantool/tarantool/issues/8535|OSS Fuzz|
+|Fixed|SQL|[oss-fuzz#57676](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57676), Direct-leak in `sql_xmalloc`, [PR](https://github.com/tarantool/tarantool/pull/8487)|OSS Fuzz|
+|Confirmed|LuaJIT|[oss-fuzz#57548](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57548), [LJ#913](https://github.com/LuaJIT/LuaJIT/issues/913), ASSERT: `bc_isret(((BCOp)((ins[-1])&0xff)))`|OSS Fuzz|
+|Confirmed|LuaJIT|[oss-fuzz#57424](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57424), [LJ#981](https://github.com/LuaJIT/LuaJIT/issues/981), ASSERT: `itype2irt(tv) == ((IRType)(((&J->fold.ins)->t).irt & IRT_TYPE))`|OSS Fuzz|
+|Confirmed|LuaJIT|[oss-fuzz#57435](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57435), ASSERT: `lj_obj_equal(tv, &tvk)`, fixed by upstream|OSS Fuzz|
+|Confirmed|App|[oss-fuzz#57602](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57602), tarantool:datetime_strptime_fuzzer: ASSERT: `mday >= 1 && mday <= 31`|OSS Fuzz|
+|Fixed|App|[tarantool#8502](https://github.com/tarantool/tarantool/issues/8502), buffer overflow in tnt_strptime|@ligurio|
+|Fixed|LuaJIT|[LJ#913](https://github.com/LuaJIT/LuaJIT/issues/913), Assertion "return bytecode expected" failed when exit on error from a snapshot for stitched traces|@ligurio|
+|Fixed|LuaJIT|[tarantool#6776](https://github.com/tarantool/tarantool/issues/6976), Fix narrowing of unary minus|@ligurio|
+|Confirmed|LuaJIT|[tarantool#4824](https://github.com/tarantool/tarantool/issues/4824), `Assertion 'ls->p < ls->pe' failed: lj_bcread.c:122: uint32_t bcread_byte(LexState *)`|@ligurio|
+|Fixed|App|[tarantool#6](https://github.com/tarantool/security/issues/6), `http_parser()` crashes (`src/lib/http_parser/http_parser.h`)|@ligurio|
+|Fixed|App|[tarantool#6614](https://github.com/tarantool/tarantool/pull/6614), swim: fix out of bounds access in proto decode|oss-sydr-fuzz|
+|Fixed|App|[tarantool#6662](https://github.com/tarantool/tarantool/pull/6662), swim: fix debug assertion abort in proto decode|oss-sydr-fuzz|
+|Fixed|App|[tarantool#7155](https://github.com/tarantool/tarantool/issues/7155), app: query parameters parsing is slow under ASAN|OSS Fuzz|
+|Fixed|App|[tarantool#7818](https://github.com/tarantool/tarantool/issues/7818), Segmentation fault on msgpack decoding|luzer|
+|Confirmed|App|[tarantool#7145](https://github.com/tarantool/tarantool/issues/7145), Wrong datetime calculation (A - B + B != A)|luzer|
+|Fixed|App|[tarantool#6882](https://github.com/tarantool/tarantool/issues/6882), There is a difference of 1 sec with subtraction of the same datetimes|luzer| 
+|Confirmed|App|[tarantool#7112](https://github.com/tarantool/tarantool/issues/7112), Tarantool encode decimal number with unsupported precision|luzer|
