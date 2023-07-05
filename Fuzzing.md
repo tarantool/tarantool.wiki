@@ -43,7 +43,7 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 |Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
 |Fixed|SQL|[tarantool#8640](https://github.com/tarantool/tarantool/pull/8640), sql: fix invalid negation|oss-sydr-fuzz|
 |Confirmed|SQL|[tarantool#125](https://github.com/tarantool/security/issues/125), Memory leak in SQL|oss-sydr-fuzz|
-|Confirmed|LuaJIT|[oss-fuzz#58555](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=58555), Null-dereference READ in `snap_restoreval`|OSS Fuzz|
+|Confirmed|LuaJIT|[oss-fuzz#58555](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=58555), [LJ#1016](https://github.com/LuaJIT/LuaJIT/issues/1016), Null-dereference READ in `snap_restoreval`|OSS Fuzz|
 |Confirmed|SQL|[oss-fuzz#57677](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57677), [tarantool#8535](https://github.com/tarantool/tarantool/issues/8535), Direct-leak in `sql_xmalloc`|OSS Fuzz|
 |Fixed|SQL|[oss-fuzz#57676](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57676), [tarantool#8487](https://github.com/tarantool/tarantool/pull/8487), Direct-leak in `sql_xmalloc`|OSS Fuzz|
 |Confirmed|LuaJIT|[oss-fuzz#57548](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57548), [LJ#913](https://github.com/LuaJIT/LuaJIT/issues/913), ASSERT: `bc_isret(((BCOp)((ins[-1])&0xff)))`|OSS Fuzz|
