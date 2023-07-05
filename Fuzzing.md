@@ -51,7 +51,6 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 |Confirmed|LuaJIT|[oss-fuzz#57435](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57435), ASSERT: `lj_obj_equal(tv, &tvk)`, fixed by upstream|OSS Fuzz|
 |Confirmed|App|[oss-fuzz#57602](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57602), tarantool:datetime_strptime_fuzzer: ASSERT: `mday >= 1 && mday <= 31`|OSS Fuzz|
 |Fixed|App|[tarantool#8502](https://github.com/tarantool/tarantool/issues/8502), buffer overflow in tnt_strptime|@ligurio|
-|Fixed|LuaJIT|[LJ#913](https://github.com/LuaJIT/LuaJIT/issues/913), Assertion "return bytecode expected" failed when exit on error from a snapshot for stitched traces|@ligurio|
 |Fixed|LuaJIT|[tarantool#6776](https://github.com/tarantool/tarantool/issues/6976), Fix narrowing of unary minus|@ligurio|
 |Confirmed|LuaJIT|[tarantool#4824](https://github.com/tarantool/tarantool/issues/4824), `Assertion 'ls->p < ls->pe' failed: lj_bcread.c:122: uint32_t bcread_byte(LexState *)`|@ligurio|
 |Fixed|App|[tarantool#6](https://github.com/tarantool/security/issues/6), `http_parser()` crashes (`src/lib/http_parser/http_parser.h`)|@ligurio|
