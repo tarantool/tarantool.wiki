@@ -14,7 +14,7 @@ There are suggestions how to achieve best results:
     Disable TurboBoost:
 
     ```shell
-    $ echo 0 > /sys/devices/system/cpu/intel_pstate/no_turbo
+    $ echo 1 > /sys/devices/system/cpu/intel_pstate/no_turbo
     ```
 
     Set fixed frequency: not sure it is possible.
