@@ -40,6 +40,8 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 |Status|Component|Description|Found by|
 |-|-|-|-|
+|Confirmed|LuaJIT| - |@Buristan|
+|Confirmed|LuaJIT| - |@Buristan|
 |Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
 |Fixed|SQL|[tarantool#8640](https://github.com/tarantool/tarantool/pull/8640), sql: fix invalid negation|oss-sydr-fuzz|
 |Confirmed|SQL|[tarantool#125](https://github.com/tarantool/security/issues/125), Memory leak in SQL|oss-sydr-fuzz|
