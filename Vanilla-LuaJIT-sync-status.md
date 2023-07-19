@@ -6,6 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[aa2db7eb](https://github.com/LuaJIT/LuaJIT/commit/aa2db7eb)|Fix base register coalescing in side trace.|<ul><li>[lj-1031](https://github.com/LuaJIT/LuaJIT/issues/1031)</li><li>[gh-8767](https://github.com/tarantool/tarantool/issues/8767)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1031#issue-1801045884)||
 |[8fbd576f](https://github.com/LuaJIT/LuaJIT/commit/8fbd576f)|ARM64: Fix assembly of HREFK.|[lj-1026](https://github.com/LuaJIT/LuaJIT/issues/1026)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1026#issuecomment-1627717789)||
 |[a01cba9d](https://github.com/LuaJIT/LuaJIT/commit/a01cba9d)|Fix maxslots when recording BC_VARG, part 2.|[lj-1024](https://github.com/LuaJIT/LuaJIT/issues/1024)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1024#issuecomment-1627690701)||
 |[0cc5fdfb](https://github.com/LuaJIT/LuaJIT/commit/0cc5fdfb)|Fix maxslots when recording BC_TSETM.|[lj-1025](https://github.com/LuaJIT/LuaJIT/issues/1025)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1025#issue-1778435004)||
