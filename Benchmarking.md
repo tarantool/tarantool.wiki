@@ -43,3 +43,4 @@ There are suggestions how to achieve best results:
      $ cpupower -c all frequency-set -g userspace
      $ cpupower -c all frequency-set -f 1.80GHz # adjust for your CPU
      ```
+* Drop clean caches, as well as reclaimable slab objects like dentries and inodes.  Once dropped, their memory becomes free. Run `sudo sh -c "sync; echo 3 > /proc/sys/vm/drop_caches"` right before benchmarking. See https://www.kernel.org/doc/Documentation/sysctl/vm.txt
