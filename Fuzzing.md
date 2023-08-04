@@ -40,6 +40,8 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 |Status|Component|Description|Found by|
 |-|-|-|-|
+|Unconfirmed|App/third_party|[tarantool#8948](https://github.com/tarantool/tarantool/issues/8948), UBSan: third_party/decNumber/decNumber.c:697:18: runtime error: left shift of 666666666 by 3 places cannot be represented in type 'int32_t' (aka 'int')|@ligurio|
+|Unconfirmed|IPROTO|[tarantool#8921](https://github.com/tarantool/tarantool/issues/8921), Memory leak in xrow_decode_error/diag_destroy|@ligurio|
 |Confirmed|LuaJIT| - |@Buristan|
 |Confirmed|LuaJIT| - |@Buristan|
 |Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
