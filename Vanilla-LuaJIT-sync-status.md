@@ -375,3 +375,4 @@ with output put to the top of the table.
 |[c7c3c4da](https://github.com/LuaJIT/LuaJIT/commit/c7c3c4da)|MIPS: Fix handling of spare long-range jump slots.||mips|any|||
 |[7381b620](https://github.com/LuaJIT/LuaJIT/commit/7381b620)|MIPS: Use precise search for exit jump patching.||mips|any|||
 |[630ff319](https://github.com/LuaJIT/LuaJIT/commit/630ff319)|Add missing LJ_MAX_JSLOTS check.||any|any||[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
+|[1c89933f](https://github.com/LuaJIT/LuaJIT/commit/1c89933f)|Fix LJ_MAX_JSLOTS assertion in rec_check_slots().||any|any|||
