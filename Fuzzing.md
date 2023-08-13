@@ -18,14 +18,14 @@ Fuzzers can be run in a three ways:
 
 How-To Use:
 ```    
-    $ mkdir build && cd build
-    $ cmake -DENABLE_FUZZER=ON \
-            -DENABLE_ASAN=ON \
-            -DCMAKE_BUILD_TYPE=Debug \
-            -DCMAKE_C_COMPILER="/usr/bin/clang" \
-            -DCMAKE_CXX_COMPILER="/usr/bin/clang++" ..
-    $ make fuzzers -j
-    $ ./test/fuzz/csv_fuzzer -workers=4 ../test/static/corpus/csv
+	$ mkdir build && cd build
+	$ cmake -DENABLE_FUZZER=ON \
+			-DENABLE_ASAN=ON \
+			-DCMAKE_BUILD_TYPE=Debug \
+			-DCMAKE_C_COMPILER="/usr/bin/clang" \
+			-DCMAKE_CXX_COMPILER="/usr/bin/clang++" ..
+	$ make fuzzers -j
+	$ ./test/fuzz/csv_fuzzer -workers=4 ../test/static/corpus/csv
 ```
 
 - To make fuzzing testing continuous, we run it per push to a master branch in our Continuous Integration tool. There is a [separate workflow in Github Actions](https://github.com/tarantool/tarantool/blob/master/.github/workflows/fuzzing.yml) to trigger running fuzzing on OSS-Fuzz infrastructure. To understanding results, see appropriate section in [OSS-Fuzz documentation](https://google.github.io/oss-fuzz/getting-started/continuous-integration/#understanding-results).
@@ -44,8 +44,8 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 |Unconfirmed|App/third_party|[tarantool#8948](https://github.com/tarantool/tarantool/issues/8948), UBSan: third_party/decNumber/decNumber.c:697:18: runtime error: left shift of 666666666 by 3 places cannot be represented in type 'int32_t' (aka 'int')|@ligurio|
 |Unconfirmed|IPROTO|[tarantool#8921](https://github.com/tarantool/tarantool/issues/8921), Memory leak in xrow_decode_error/diag_destroy|@ligurio|
 |Confirmed|LuaJIT| - |@Buristan|
-|Confirmed|LuaJIT| - |@Buristan|
-|Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
+|Confirmed|LuaJIT|[LJ#1033](https://github.com/LuaJIT/LuaJIT/issues/1033) Crash during parsing in the `predict_next()`|@Buristan|
+|Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), [LJ#1046 (fixed by upstream)](https://github.com/LuaJIT/LuaJIT/issues/1046) Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
 |Fixed|SQL|[tarantool#8640](https://github.com/tarantool/tarantool/pull/8640), sql: fix invalid negation|oss-sydr-fuzz|
 |Confirmed|SQL|[tarantool#125](https://github.com/tarantool/security/issues/125), Memory leak in SQL|oss-sydr-fuzz|
 |Confirmed|LuaJIT|[oss-fuzz#58555](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=58555), [LJ#1016](https://github.com/LuaJIT/LuaJIT/issues/1016), Null-dereference READ in `snap_restoreval`|OSS Fuzz|
