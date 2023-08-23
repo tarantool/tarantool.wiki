@@ -229,7 +229,7 @@ with output put to the top of the table.
 |[ee855749](https://github.com/LuaJIT/LuaJIT/commit/ee855749)|Documentation cleanup.|<ul><li>[lj-600](https://github.com/LuaJIT/LuaJIT/issues/600)</li><li>[lj-618](https://github.com/LuaJIT/LuaJIT/issues/618)</li></ul>|any|any|||
 |[56c04acc](https://github.com/LuaJIT/LuaJIT/commit/56c04acc)|FFI: Fix recording of union initialization.|[lj-650](https://github.com/LuaJIT/LuaJIT/pull/650)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/pull/650#issue-546000465)|[0d1e0cb7](https://github.com/tarantool/tarantool/commit/0d1e0cb7)|
 |[d67ff15a](https://github.com/LuaJIT/LuaJIT/commit/d67ff15a)|x64: Fix __call metamethod return dispatch.|<ul><li>[lj-636](https://github.com/LuaJIT/LuaJIT/pull/636)</li><li>[gh-4518](https://github.com/tarantool/tarantool/issues/4518)</li><li>[gh-4649](https://github.com/tarantool/tarantool/issues/4649)</li></ul>|x86 (on x64)|any||[1672bdc0](https://github.com/tarantool/luajit/commit/1672bdc0)|
-|[377a8488](https://github.com/LuaJIT/LuaJIT/commit/377a8488)|Fix binary number literal parsing.||any|any|||
+|[377a8488](https://github.com/LuaJIT/LuaJIT/commit/377a8488)|Fix binary number literal parsing.||any|any|[from the mailing list](https://www.freelists.org/post/luajit/Fractional-binary-number-literals)||
 |[a50262c4](https://github.com/LuaJIT/LuaJIT/commit/a50262c4)|Fix warning.||any|OSX/BSD/Solaris/Cygwin|||
 |[7aa3e313](https://github.com/LuaJIT/LuaJIT/commit/7aa3e313)|Fix warning.||any|any|||
 |[05046655](https://github.com/LuaJIT/LuaJIT/commit/05046655)|Minor changes and https-ify links.||any|any|||
