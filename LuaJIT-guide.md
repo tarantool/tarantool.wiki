@@ -27,15 +27,18 @@ Honestly, LuaJIT is not such ugly and complex as you expect. Check out this [tal
 ## Core platform:
 * Type system ([`src/lj_obj.h`](https://github.com/tarantool/luajit/blob/tarantool/src/lj_obj.h)): primitives, numbers, strings, [tables](https://ujit.rtfd.io/en/latest/public/tut-gstab.html), coroutines, prototypes (including list of literals and upvalues)
 * Interpreter ([`src/vm_x86.dasc`](https://github.com/tarantool/luajit/blob/tarantool/src/vm_x86.dasc)):
-  + [Bytecode reference](https://web.archive.org/web/20220717120825/http://wiki.luajit.org/Bytecode-2.0)
+  + [Bytecode reference](https://github.com/tarantool/tarantool/wiki/LuaJIT-Bytecodes)
   + Types of callable objects: Lua functions, C functions, fast functions
   + [Dispatch table](https://ujit.rtfd.io/en/latest/public/tut-dispatch.html)
   + Host frame vs. guest frame ([guest frame types](https://ujit.rtfd.io/en/latest/public/tut-frame-gotchas.html)): [Lua](https://ujit.rtfd.io/en/latest/public/tut-lua-calls.html), C, continuation, vararg, protected frames
   + [Error handling](https://ujit.rtfd.io/en/latest/public/tut-error-handling.html) incl. DWARF2 stack unwinding
 
 ## Garbage Collector
-* [Overview](http://wiki.luajit.org/New-Garbage-Collector)
+* [Overview](https://github.com/tarantool/tarantool/wiki/LuaJIT-3.0-new-Garbage-Collector)
 * [Gotchas](https://ujit.rtfd.io/en/latest/public/tut-garbage-gotchas.html): object chain, reachability rules, entry points, colors, phases
+
+## Old LuaJIT Wiki
+* [Content of the old missing LuaJIT Wiki page](https://github.com/tarantool/tarantool/wiki/Old-LuaJIT-Wiki)
 
 ## Talks
 * [Talk](https://youtu.be/ZeaDk9ElKws) by [Peter Cawley](https://github.com/corsix) about LuaJIT history and `LJ_GC64`
