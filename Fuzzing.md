@@ -40,7 +40,8 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 |Status|Component|Description|Found by|
 |-|-|-|-|
-|Unconfirmed|IPROTO|[tarantool#9098](https://github.com/tarantool/tarantool/issues/9098), Heap buffer overflow in xrow_decode_error|@ligurio|
+|Unconfirmed|App/third_party|[tarantool#9100](https://github.com/tarantool/tarantool/issues/9100), Segmentation fault in `tnt_dt_weeks_in_year`, [oss-fuzz#62043](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=62043)|OSS Fuzz|
+|Unconfirmed|IPROTO|[tarantool#9098](https://github.com/tarantool/tarantool/issues/9098), Heap buffer overflow in `xrow_decode_error`|@ligurio|
 |Fixed|LuaJIT|[LuaJIT#1054](https://github.com/LuaJIT/LuaJIT/issues/1054), Incorrect PC value in a function `predict_next`|@ligurio|
 |Confirmed|App/third_party|[tarantool#8965](https://github.com/tarantool/tarantool/issues/8965), stack-overflow in tzloadbody (src/lib/tzcode /localtime.c), [oss-fuzz#61184](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=61184) |OSS Fuzz|
 |Unconfirmed|App/third_party|[tarantool#8948](https://github.com/tarantool/tarantool/issues/8948), UBSan: third_party/decNumber/decNumber.c:697:18: runtime error: left shift of 666666666 by 3 places cannot be represented in type 'int32_t' (aka 'int')|@ligurio|
