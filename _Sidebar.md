@@ -12,6 +12,12 @@
 * [R tree index quick start and usage](R-tree-index-quick-start-and-usage)
 * LuaJIT
   * [LuaJIT guide](LuaJIT-guide)
+  * [LuaJIT Wiki](Old-LuaJIT-Wiki)
+    * [Bytecode](LuaJIT-Bytecodes)
+    * [IR](LuaJIT-SSA-IR)
+    * [GC](LuaJIT-3.0-new-Garbage-Collector)
+    * [NIY](LuaJIT-Not-Yet-Implemented)
+    * [Allocation Sinking Optimization](LuaJIT-Allocation-Sinking-Optimization)
   * [LuaJIT backporting guidelines](LuaJIT-backporting-guidelines)
   * [Vanilla LuaJIT sync status](Vanilla-LuaJIT-sync-status)
 * Vinyl
