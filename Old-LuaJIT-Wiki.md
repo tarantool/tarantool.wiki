@@ -2,7 +2,7 @@
 
 **WARNING: Tarantool's developers disclaimer: This wiki page is a slightly modified copy of the missing LuaJIT wiki page taken from [web archive](http://web.archive.org/web/20220625023254/http://wiki.luajit.org/Home). It may contain outdated content, use it with caution. New sections will be added soon.**
 
-Table of Contents
+# Table of Contents
 - - [Performance Tuning and Testing](#performance-tuning-and-testing)
 - - [LuaJIT Internals](#luajit-internals)
 
