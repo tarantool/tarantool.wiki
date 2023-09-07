@@ -18,6 +18,7 @@ The LuaJIT Wiki has been created to gather community resources about developing 
 
 ## Performance Tuning and Testing
 - [NYI](https://github.com/tarantool/tarantool/wiki/LuaJIT-Not-Yet-Implemented) - Things which are likely to cause NYI aborts from the JIT compiler
+- [Numerical Computing Performance Guide](https://github.com/tarantool/tarantool/wiki/Numerical-Computing-Performance-Guide) - Tips for writing performant LuaJIT code
 - [Reducing Testcases](https://github.com/tarantool/tarantool/wiki/Reducing-Test-Cases) - Hints for reducing the size of test cases
 
 ## LuaJIT Internals
