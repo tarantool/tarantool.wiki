@@ -25,5 +25,6 @@ The LuaJIT Wiki has been created to gather community resources about developing 
 - [Bytecode](https://github.com/tarantool/tarantool/wiki/LuaJIT-Bytecodes) - LuaJIT Bytecode reference
 - [SSA IR](https://github.com/tarantool/tarantool/wiki/LuaJIT-SSA-IR) - LuaJIT 2.0 SSA IR reference
 - [New Garbage Collector](https://github.com/tarantool/tarantool/wiki/LuaJIT-3.0-new-Garbage-Collector) - Design of the new garbage collector for LuaJIT 3.0
+- [Optimizations](https://github.com/tarantool/tarantool/wiki/LuaJIT-Optimizations) - Optimizations performed by LuaJIT
 - [Allocation Sinking Optimization](https://github.com/tarantool/tarantool/wiki/LuaJIT-Allocation-Sinking-Optimization) - Design of allocation optimizations used in LuaJIT 2.0
 - [Extended BNF](https://github.com/tarantool/tarantool/wiki/The-Complete-Syntax-of-LuaJIT) - The Complete Syntax of LuaJIT including FFI literals and Lua 5.2 extensions
