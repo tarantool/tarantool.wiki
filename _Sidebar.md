@@ -18,6 +18,7 @@
     * [GC](LuaJIT-3.0-new-Garbage-Collector)
     * [NIY](LuaJIT-Not-Yet-Implemented)
     * [Allocation Sinking Optimization](LuaJIT-Allocation-Sinking-Optimization)
+    * [EBNF](The-Complete-Syntax-of-LuaJIT)
   * [LuaJIT backporting guidelines](LuaJIT-backporting-guidelines)
   * [Vanilla LuaJIT sync status](Vanilla-LuaJIT-sync-status)
 * Vinyl
