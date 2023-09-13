@@ -40,12 +40,13 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 |Status|Component|Description|Found by|
 |-|-|-|-|
+|Unconfirmed|IPROTO|[tarantool#9136](https://github.com/tarantool/tarantool/issues/9136), Null-dereference READ in `error_set_prev`, [oss-fuzz#62288](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=62288&q=tarantool&can=2)|OSS Fuzz|
 |Unconfirmed|App/third_party|[tarantool#9100](https://github.com/tarantool/tarantool/issues/9100), Segmentation fault in `tnt_dt_weeks_in_year`, [oss-fuzz#62043](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=62043)|OSS Fuzz|
-|Unconfirmed|IPROTO|[tarantool#9098](https://github.com/tarantool/tarantool/issues/9098), Heap buffer overflow in `xrow_decode_error`|@ligurio|
+|Fixed|IPROTO|[tarantool#9098](https://github.com/tarantool/tarantool/issues/9098), Heap buffer overflow in `xrow_decode_error`|@ligurio|
 |Fixed|LuaJIT|[LuaJIT#1054](https://github.com/LuaJIT/LuaJIT/issues/1054), Incorrect PC value in a function `predict_next`|@ligurio|
-|Confirmed|App/third_party|[tarantool#8965](https://github.com/tarantool/tarantool/issues/8965), stack-overflow in tzloadbody (src/lib/tzcode /localtime.c), [oss-fuzz#61184](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=61184) |OSS Fuzz|
+|Confirmed|App/third_party|[tarantool#8965](https://github.com/tarantool/tarantool/issues/8965), stack-overflow in `tzloadbody` (src/lib/tzcode /localtime.c), [oss-fuzz#61184](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=61184) |OSS Fuzz|
 |Unconfirmed|App/third_party|[tarantool#8948](https://github.com/tarantool/tarantool/issues/8948), UBSan: third_party/decNumber/decNumber.c:697:18: runtime error: left shift of 666666666 by 3 places cannot be represented in type 'int32_t' (aka 'int')|@ligurio|
-|Fixed|IPROTO|[tarantool#8921](https://github.com/tarantool/tarantool/issues/8921), Memory leak in xrow_decode_error/diag_destroy|@ligurio|
+|Fixed|IPROTO|[tarantool#8921](https://github.com/tarantool/tarantool/issues/8921), Memory leak in `xrow_decode_error`/`diag_destroy`|@ligurio|
 |Confirmed|LuaJIT| - |@Buristan|
 |Fixed|LuaJIT|[LJ#1033](https://github.com/LuaJIT/LuaJIT/issues/1033) Crash during parsing in the `predict_next()`|@Buristan|
 |Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), [LJ#1046 (fixed by upstream)](https://github.com/LuaJIT/LuaJIT/issues/1046) Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
