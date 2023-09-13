@@ -6,6 +6,41 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[8af63f99](https://github.com/LuaJIT/LuaJIT/commit/8af63f99)|Windows/ARM64: Fix typo in exception unwinding.|[lj-593](https://github.com/LuaJIT/LuaJIT/issues/593)|arm64|Windows|||
+|[9e043724](https://github.com/LuaJIT/LuaJIT/commit/9e043724)|FFI: Fix 64 bit shift fold rules.|[lj-1079](https://github.com/LuaJIT/LuaJIT/issues/1079)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1079#issue-1890963837)||
+|[1c33f463](https://github.com/LuaJIT/LuaJIT/commit/1c33f463)|Windows/ARM64: Support Windows calling conventions.|[lj-593](https://github.com/LuaJIT/LuaJIT/issues/593)|arm64|Windows|||
+|[f63bc569](https://github.com/LuaJIT/LuaJIT/commit/f63bc569)|Windows/ARM64: Fix exception unwinding.|[lj-593](https://github.com/LuaJIT/LuaJIT/issues/593)|arm64|Windows|||
+|[836ab422](https://github.com/LuaJIT/LuaJIT/commit/836ab422)|ARM64: Remove unneeded IRCALL_* defs for math intrinsics.|[lj-593](https://github.com/LuaJIT/LuaJIT/issues/593)|arm64|Windows|||
+|[b174d5e6](https://github.com/LuaJIT/LuaJIT/commit/b174d5e6)|Fix Cygwin build.|<ul><li>[lj-1077](https://github.com/LuaJIT/LuaJIT/issues/1077)</li><li>[lj-1078](https://github.com/LuaJIT/LuaJIT/pull/1078)</li></ul>|any|Cygwin|||
+|[97609846](https://github.com/LuaJIT/LuaJIT/commit/97609846)|Allow path overrides in genversion.lua with minilua, too.|[lj-1067](https://github.com/LuaJIT/LuaJIT/issues/1067)|any|any|||
+|[cb413bf8](https://github.com/LuaJIT/LuaJIT/commit/cb413bf8)|Windows/ARM64: Add initial support.|<ul><li>[lj-593](https://github.com/LuaJIT/LuaJIT/issues/593)</li><li>[lj-964](https://github.com/LuaJIT/LuaJIT/pull/964)</li></ul>|arm64|Windows|||
+|[4fe20022](https://github.com/LuaJIT/LuaJIT/commit/4fe20022)|Improve architecture detection error messages.||any|any|||
+|[4611e25c](https://github.com/LuaJIT/LuaJIT/commit/4611e25c)|ARM64: Fuse rotates into logical operands.|[lj-1076](https://github.com/LuaJIT/LuaJIT/issues/1076)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1076#issue-1888818249)||
+|[90742d91](https://github.com/LuaJIT/LuaJIT/commit/90742d91)|ARM64: Don't fuse sign extensions into logical operands.|[lj-1076](https://github.com/LuaJIT/LuaJIT/issues/1076)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1076#issue-1888818249)||
+|[ba2b34f5](https://github.com/LuaJIT/LuaJIT/commit/ba2b34f5)|ARM64: Disassemble rotates on logical operands.|[lj-1076](https://github.com/LuaJIT/LuaJIT/issues/1076)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1076#issue-1888818249)||
+|[44da356e](https://github.com/LuaJIT/LuaJIT/commit/44da356e)|ARM: Fix stack check code generation.|[lj-1068](https://github.com/LuaJIT/LuaJIT/issues/1068)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1068#issue-1878786702)||
+|[b8c6ccd5](https://github.com/LuaJIT/LuaJIT/commit/b8c6ccd5)|ARM64: Fix LDP/STP fusion (again).|[lj-1075](https://github.com/LuaJIT/LuaJIT/pull/1075)|arm64|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/1075#issue-1886467843)||
+|[0705ef6c](https://github.com/LuaJIT/LuaJIT/commit/0705ef6c)|ARM64: Ensure branch is in range before emitting TBZ/TBNZ.|[lj-1074](https://github.com/LuaJIT/LuaJIT/issues/1074)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1074#issue-1884512072)||
+|[43eff4aa](https://github.com/LuaJIT/LuaJIT/commit/43eff4aa)|Fix mcode limit check for non-x86 archs.|[lj-1074](https://github.com/LuaJIT/LuaJIT/issues/1074)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1074#issue-1884512072)||
+|[de2e09f5](https://github.com/LuaJIT/LuaJIT/commit/de2e09f5)|ARM64: Improve BC_JLOOP.|[lj-1070](https://github.com/LuaJIT/LuaJIT/issues/1070)|arm64|any|||
+|[6c599960](https://github.com/LuaJIT/LuaJIT/commit/6c599960)|ARM64: Improve integer IR_MUL code generation.|[lj-1070](https://github.com/LuaJIT/LuaJIT/issues/1070)|arm64|any|||
+|[4ed83bd9](https://github.com/LuaJIT/LuaJIT/commit/4ed83bd9)|ARM64: Simplify code generation for IR_STRTO.|[lj-1070](https://github.com/LuaJIT/LuaJIT/issues/1070)|arm64|any|||
+|[a5ee3586](https://github.com/LuaJIT/LuaJIT/commit/a5ee3586)|ARM64: Use RID_TMP instead of scratch register in more places.|[lj-1070](https://github.com/LuaJIT/LuaJIT/issues/1070)|arm64|any|||
+|[c1877e64](https://github.com/LuaJIT/LuaJIT/commit/c1877e64)|ARM64: Improve IR_OBAR code generation.|[lj-1070](https://github.com/LuaJIT/LuaJIT/issues/1070)|arm64|any|||
+|[c2bdce39](https://github.com/LuaJIT/LuaJIT/commit/c2bdce39)|ARM64: Improve IR_UREF code generation.|[lj-1070](https://github.com/LuaJIT/LuaJIT/issues/1070)|arm64|any|||
+|[435d8c63](https://github.com/LuaJIT/LuaJIT/commit/435d8c63)|ARM64: Improve IR_HREF code generation.|[lj-1070](https://github.com/LuaJIT/LuaJIT/issues/1070)|arm64|any|||
+|[315dc3e7](https://github.com/LuaJIT/LuaJIT/commit/315dc3e7)|ARM64: Reload BASE via GL instead of spilling it.|[lj-1068](https://github.com/LuaJIT/LuaJIT/issues/1068)|arm64|any|||
+|[5149b0a3](https://github.com/LuaJIT/LuaJIT/commit/5149b0a3)|ARM64: Consolidate 32/64-bit constant handling in assembler.|[lj-1065](https://github.com/LuaJIT/LuaJIT/issues/1065)|arm64|any|<ul><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1065#issue-1873570256)</li><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1065#issuecomment-1702624511)</li></ul>||
+|[dfc122e4](https://github.com/LuaJIT/LuaJIT/commit/dfc122e4)|ARM64: Tune emit_lsptr. Avoid wrong load for asm_prof.|[lj-1065](https://github.com/LuaJIT/LuaJIT/issues/1065)|arm64|any|||
+|[4651ff2f](https://github.com/LuaJIT/LuaJIT/commit/4651ff2f)|ARM64: Inline only use of emit_loada.|[lj-1065](https://github.com/LuaJIT/LuaJIT/issues/1065)|arm64|any|||
+|[9daf9f90](https://github.com/LuaJIT/LuaJIT/commit/9daf9f90)|ARM64: Improve K13 constant rematerialization.|[lj-1065](https://github.com/LuaJIT/LuaJIT/issues/1065)|arm64|any|||
+|[7f9907b4](https://github.com/LuaJIT/LuaJIT/commit/7f9907b4)|Add NaN check to IR_NEWREF.|[lj-1069](https://github.com/LuaJIT/LuaJIT/issues/1069)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1069#issue-1879041565)||
+|[4d05806a](https://github.com/LuaJIT/LuaJIT/commit/4d05806a)|Allow override of paths for genversion.lua.|[lj-1067](https://github.com/LuaJIT/LuaJIT/issues/1067)|any|any|||
+|[19707009](https://github.com/LuaJIT/LuaJIT/commit/19707009)|Fix native MinGW build.|[lj-1071](https://github.com/LuaJIT/LuaJIT/issues/1071)|any|Windows|||
+|[41fb94de](https://github.com/LuaJIT/LuaJIT/commit/41fb94de)|Add randomized register allocation for fuzz testing.|[lj-1062](https://github.com/LuaJIT/LuaJIT/issues/1062)|any|any|||
+|[2f6c451c](https://github.com/LuaJIT/LuaJIT/commit/2f6c451c)|ARM64: Improve register allocation for integer IR_MUL/IR_MULOV.|[lj-1062](https://github.com/LuaJIT/LuaJIT/issues/1062)|arm64|any|||
+|[7ff8f26e](https://github.com/LuaJIT/LuaJIT/commit/7ff8f26e)|ARM64: Fix register allocation for IR_*LOAD.|[lj-1062](https://github.com/LuaJIT/LuaJIT/issues/1062)|arm64|any|||
+|[c6ee7e19](https://github.com/LuaJIT/LuaJIT/commit/c6ee7e19)|Update external MSDN URL in code.|[lj-1060](https://github.com/LuaJIT/LuaJIT/pull/1060)|any|any|||
 |[83954100](https://github.com/LuaJIT/LuaJIT/commit/83954100)|FFI/ARM64/OSX: Handle non-standard OSX C calling conventions.|<ul><li>[lj-205](https://github.com/LuaJIT/LuaJIT/issues/205)</li><li>[gh-6097](https://github.com/tarantool/tarantool/issues/6097)</li></ul>|arm64|OSX|||
 |[cf903edb](https://github.com/LuaJIT/LuaJIT/commit/cf903edb)|FFI: Unify stack setup for C calls in interpreter.|<ul><li>[lj-205](https://github.com/LuaJIT/LuaJIT/issues/205)</li><li>[gh-6097](https://github.com/tarantool/tarantool/issues/6097)</li></ul>|any|any|Note: required for the [83954100](https://github.com/LuaJIT/LuaJIT/commit/83954100)||
 |[7cc53f0b](https://github.com/LuaJIT/LuaJIT/commit/7cc53f0b)|ARM64: Prevent STP fusion for conditional code emitted by TBAR.|[lj-1057](https://github.com/LuaJIT/LuaJIT/issues/1057)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1057#issue-1869930434)||
