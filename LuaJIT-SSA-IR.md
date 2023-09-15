@@ -128,7 +128,7 @@ The columns of the IR are as follows:
      "userdata:%p" (table)--when do these occur?.
 ```
 
-See also SSA dump format comments: [http://lua-users.org/lists/lua-l/2008-06/msg00225.html](http://lua-users.org/lists/lua-l/2008-06/msg00225.html) (older version). See `formatk` in [dump.lua](http://repo.or.cz/w/luajit-2.0.git/blob/HEAD:/lib/dump.lua).
+See also SSA dump format comments: [http://lua-users.org/lists/lua-l/2008-06/msg00225.html](http://lua-users.org/lists/lua-l/2008-06/msg00225.html) (older version). See `formatk` in [dump.lua](https://github.com/LuaJIT/LuaJIT/blob/v2.1/src/jit/dump.lua).
 
 Each snapshot (SNAP) lists the modified stack slots and their values. The i-th value in the snapshot list represents the index of the IR that writes a value in slot number #i. `---` indicates that the slot is not written. Frames are separated by `|`. For further comments on snapshots, see [http://lua-users.org/lists/lua-l/2009-11/msg00089.html](http://lua-users.org/lists/lua-l/2009-11/msg00089.html).
 
