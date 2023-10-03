@@ -40,7 +40,7 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 |Status|Component|Description|Found by|
 |-|-|-|-|
-|Unconfirmed|IPROTO|[tarantool#9136](https://github.com/tarantool/tarantool/issues/9136), Null-dereference READ in `error_set_prev`, [oss-fuzz#62288](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=62288&q=tarantool&can=2)|OSS Fuzz|
+|Fixed|IPROTO|[tarantool#9136](https://github.com/tarantool/tarantool/issues/9136), Null-dereference READ in `error_set_prev`, [oss-fuzz#62288](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=62288&q=tarantool&can=2)|OSS Fuzz|
 |Unconfirmed|App/third_party|[tarantool#9100](https://github.com/tarantool/tarantool/issues/9100), Segmentation fault in `tnt_dt_weeks_in_year`, [oss-fuzz#62043](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=62043)|OSS Fuzz|
 |Fixed|IPROTO|[tarantool#9098](https://github.com/tarantool/tarantool/issues/9098), Heap buffer overflow in `xrow_decode_error`|@ligurio|
 |Fixed|LuaJIT|[LuaJIT#1054](https://github.com/LuaJIT/LuaJIT/issues/1054), Incorrect PC value in a function `predict_next`|@ligurio|
