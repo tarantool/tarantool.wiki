@@ -325,7 +325,7 @@ with output put to the top of the table.
 |[570e758c](https://github.com/LuaJIT/LuaJIT/commit/570e758c)|Handle old OSX/iOS without getentropy().|[lj-602](https://github.com/LuaJIT/LuaJIT/issues/602)|any|OSX/iOS|||
 |[7eb96843](https://github.com/LuaJIT/LuaJIT/commit/7eb96843)|Add FAQ about sandboxing. Minor fixes.|[lj-600](https://github.com/LuaJIT/LuaJIT/issues/600)|any|any|||
 |[53f82e6e](https://github.com/LuaJIT/LuaJIT/commit/53f82e6e)|Fix frame traversal for __gc handler frames.|[lj-601](https://github.com/LuaJIT/LuaJIT/issues/601)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/601#issue-655086702)|[6008b0ae](https://github.com/tarantool/luajit/commit/6008b0ae)|
-|[384d6d56](https://github.com/LuaJIT/LuaJIT/commit/384d6d56)|Fix Clang build.||any|any|||
+|[384d6d56](https://github.com/LuaJIT/LuaJIT/commit/384d6d56)|Fix Clang build.|[lj-595](https://github.com/LuaJIT/LuaJIT/issues/595)|any|any|||
 |[18eef08f](https://github.com/LuaJIT/LuaJIT/commit/18eef08f)|Android/ARM: Fix build with recent NDK.|[lj-594](https://github.com/LuaJIT/LuaJIT/issues/594)|arm|Android|||
 |[e1e3034c](https://github.com/LuaJIT/LuaJIT/commit/e1e3034c)|Fix compiler warning.||any|any|||
 |[5ef9e452](https://github.com/LuaJIT/LuaJIT/commit/5ef9e452)|Fix OSX build.|[lj-592](https://github.com/LuaJIT/LuaJIT/issues/592)|any|OSX/BSD/Solaris/Cygwin|||
