@@ -6,6 +6,11 @@ Before any judgments, verify whether results are stable on given host and how la
 
 There are suggestions how to achieve best results:
 
+* Disable AMD SMT or Intel HyperThreading using kernel command line argument: `nosmt`
+  * Alternative: via linux sysfs ([TBD](https://serverfault.com/questions/235825/disable-hyperthreading-from-within-linux-no-access-to-bios)).
+* Isolate CPU cores for benchmarking using kernel command line argument: `isolcpus=1,2,5-6`.
+* [Only for kernels compiled with `CONFIG_NO_HZ_FULL=y`] Set `nohz_full` mode for the isolated CPUs using kernel command line argument: `nohz_full=1,2,5-6`.
+* Offload interrupts from the isolated cores using kernel command line argument: `irqaffinity=3,4,7-8` __BEWARE: The CPU list should be opposite from the one given to `isolcpus`__.
 * Close all background applications, especially web browser. Look at `top` (`htop`, `atop`, ...) and if something bubbles there, close it.
 * Disable cron daemon.
 * Disable TurboBoost and set fixed frequency.
@@ -44,3 +49,8 @@ There are suggestions how to achieve best results:
      $ cpupower -c all frequency-set -f 1.80GHz # adjust for your CPU
      ```
 * Drop clean caches, as well as reclaimable slab objects like dentries and inodes.  Once dropped, their memory becomes free. Run `sudo sh -c "sync; echo 3 > /proc/sys/vm/drop_caches"` right before benchmarking. See https://www.kernel.org/doc/Documentation/sysctl/vm.txt
+* Run the workload on isolated cores:
+
+  ```shell
+  $ taskset -c 1,2,5-6 ./build/perf/tuple.perftest
+  ```
