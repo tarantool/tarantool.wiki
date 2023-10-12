@@ -178,3 +178,11 @@ There's a lot of sources of noise in a running system. One has two ways to work 
 Command: `taskset -c 4-7 ./build/perf/tuple.perftest`
 
 This section is only applicable if one has isolated CPUs for benchmarking (see the [corresponding section of the document](#isolate-cpus-for-benchmarking)).
+
+## Resources
+
+1. [My journey to stable benchmark, part 1 (system)](https://vstinner.github.io/journey-to-stable-benchmark-system.html)
+2. [Stack Overflow: How to get rid of interrupts on isolated cores (caused by simple Go app) during low-latency work?](https://stackoverflow.com/questions/76460740/how-to-get-rid-of-interrupts-on-isolated-cores-caused-by-simple-go-app-during)
+3. [Configuring Linux to stabilise latency](https://www.codethink.co.uk/articles/2018/configuring-linux-to-stabilise-latency/)
+4. [Low Latency Performance Tuning for Red Hat Enterprise Linux 7](https://access.redhat.com/sites/default/files/attachments/201501-perf-brief-low-latency-tuning-rhel7-v1.1.pdf)
+5. [CPU Isolation – Nohz_full – by SUSE Labs (part 3)](https://www.suse.com/c/cpu-isolation-nohz_full-part-3/)
