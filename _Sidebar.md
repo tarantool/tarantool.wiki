@@ -48,6 +48,7 @@
   * [Full performance info](https://github.com/tarantool/tarantool/wiki/Full-performance-info)
   * [performance research](performance-research)
   * [Selecting Datetime MessagePack serialization schema](Selecting-Datetime-MessagePack-serialization-schema)
+* [Privileges and Access control](https://github.com/tarantool/tarantool/wiki/Privileges-and-Access-Control-explained)
 
 **How To ...?**
 * [... configure build system](Build-options)
