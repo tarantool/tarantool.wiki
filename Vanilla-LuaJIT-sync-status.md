@@ -252,7 +252,7 @@ with output put to the top of the table.
 |[1d5ef35f](https://github.com/LuaJIT/LuaJIT/commit/1d5ef35f)|Fix IRXLOAD_* mode bits description.||any|any|||
 |[3a0cf697](https://github.com/LuaJIT/LuaJIT/commit/3a0cf697)|String buffers, part 3b: Change IR_BUFHDR op2 mode bits to mode.||any|any|||
 |[6df650fe](https://github.com/LuaJIT/LuaJIT/commit/6df650fe)|String buffers, part 3a: Add IR_TMPREF for passing TValues to helpers.||any|any|||
-|[71db0cf0](https://github.com/LuaJIT/LuaJIT/commit/71db0cf0)|Add IRCONV_NONE for pass-through INT to I64/U64 type change.||any|any|||
+|[71db0cf0](https://github.com/LuaJIT/LuaJIT/commit/71db0cf0)|Add IRCONV_NONE for pass-through INT to I64/U64 type change.||any|any|Note: needed for [29bc1f04](https://github.com/LuaJIT/LuaJIT/commit/29bc1f04)("String buffers, part 3d: Compile string buffer methods and functions.") ||
 |[44bd7437](https://github.com/LuaJIT/LuaJIT/commit/44bd7437)|Fix jit.dump() output for IR_CONV.||any|any|||
 |[e9577376](https://github.com/LuaJIT/LuaJIT/commit/e9577376)|Disable unreliable assertion for external frame unwinding.|[lj-722](https://github.com/LuaJIT/LuaJIT/issues/722)|arm64|Linux||[cde911d](https://github.com/tarantool/tarantool/commit/cde911d)|
 |[95140c50](https://github.com/LuaJIT/LuaJIT/commit/95140c50)|Flush and close output file after profiling run.|[lj-726](https://github.com/LuaJIT/LuaJIT/pull/726)|any|any||[34330b1](https://github.com/tarantool/tarantool/commit/34330b1)|
