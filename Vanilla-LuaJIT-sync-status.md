@@ -6,15 +6,18 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
-[656ecbcf](https://github.com/LuaJIT/LuaJIT/commit/656ecbcf)|DynASM/ARM64: Support ldp/stp of q registers.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1100)|arm64|Windows|||
-[d2a5487f](https://github.com/LuaJIT/LuaJIT/commit/d2a5487f)|ARM64: Use ADR and ADRP to form constants.|[lj-1100](https://github.com/LuaJIT/LuaJIT/issues/1100)|arm64|any|||
-[14866a68](https://github.com/LuaJIT/LuaJIT/commit/14866a68)|ARM64: Fix disassembly of U12 loads.|[lj-1100](https://github.com/LuaJIT/LuaJIT/issues/1100)|arm64|any|||
-[c5b075eb](https://github.com/LuaJIT/LuaJIT/commit/c5b075eb)|ARM64: Unify constant register handling in interpreter.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm64|any|||
-[9cc8bbb7](https://github.com/LuaJIT/LuaJIT/commit/9cc8bbb7)|ARM: Fix register hint for FFI calls with FP results.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm|any|||
-[1e93951b](https://github.com/LuaJIT/LuaJIT/commit/1e93951b)|ARM64: Fix register hint for FFI calls with FP results.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm64|Windows|||
-[007e4dce](https://github.com/LuaJIT/LuaJIT/commit/007e4dce)|ARM64: Restore fp before sp in C stack unwinders.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm64|Windows|||
-[becf5cc6](https://github.com/LuaJIT/LuaJIT/commit/becf5cc6)|FFI: Fix ffi.abi("pauth").|[lj-1098](https://github.com/LuaJIT/LuaJIT/issues/1098)|OSX|arm64|||
-[f72c19e4](https://github.com/LuaJIT/LuaJIT/commit/f72c19e4)|Maintain chain invariant in DCE.|[lj-1094](https://github.com/LuaJIT/LuaJIT/issues/1094)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1094#issue-1909230634)||
+|[e826d0c1](https://github.com/LuaJIT/LuaJIT/commit/e826d0c1)|Add 'cc' file type for saving bytecode.|[lj-1105](https://github.com/LuaJIT/LuaJIT/issues/1105)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1105#issue-1941772117)||
+|[4eb47df6](https://github.com/LuaJIT/LuaJIT/commit/4eb47df6)|FFI/Windows: Fix type declaration for int64_t and uint64_t.|[lj-1106](https://github.com/LuaJIT/LuaJIT/issues/1106)|any|Windows|||
+|[db944b2b](https://github.com/LuaJIT/LuaJIT/commit/db944b2b)|FFI: Fix dangling reference to CType in carith_checkarg().|[lj-1108](https://github.com/LuaJIT/LuaJIT/issues/1108)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1108#issue-1954606228)||
+|[656ecbcf](https://github.com/LuaJIT/LuaJIT/commit/656ecbcf)|DynASM/ARM64: Support ldp/stp of q registers.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1100)|arm64|Windows|||
+|[d2a5487f](https://github.com/LuaJIT/LuaJIT/commit/d2a5487f)|ARM64: Use ADR and ADRP to form constants.|[lj-1100](https://github.com/LuaJIT/LuaJIT/issues/1100)|arm64|any|||
+|[14866a68](https://github.com/LuaJIT/LuaJIT/commit/14866a68)|ARM64: Fix disassembly of U12 loads.|[lj-1100](https://github.com/LuaJIT/LuaJIT/issues/1100)|arm64|any|||
+|[c5b075eb](https://github.com/LuaJIT/LuaJIT/commit/c5b075eb)|ARM64: Unify constant register handling in interpreter.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm64|any|||
+|[9cc8bbb7](https://github.com/LuaJIT/LuaJIT/commit/9cc8bbb7)|ARM: Fix register hint for FFI calls with FP results.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm|any|||
+|[1e93951b](https://github.com/LuaJIT/LuaJIT/commit/1e93951b)|ARM64: Fix register hint for FFI calls with FP results.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm64|Windows|||
+|[007e4dce](https://github.com/LuaJIT/LuaJIT/commit/007e4dce)|ARM64: Restore fp before sp in C stack unwinders.|[lj-1096](https://github.com/LuaJIT/LuaJIT/issues/1096)|arm64|Windows|||
+|[becf5cc6](https://github.com/LuaJIT/LuaJIT/commit/becf5cc6)|FFI: Fix ffi.abi("pauth").|[lj-1098](https://github.com/LuaJIT/LuaJIT/issues/1098)|OSX|arm64|||
+|[f72c19e4](https://github.com/LuaJIT/LuaJIT/commit/f72c19e4)|Maintain chain invariant in DCE.|[lj-1094](https://github.com/LuaJIT/LuaJIT/issues/1094)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1094#issue-1909230634)||
 |[d1a2fef8](https://github.com/LuaJIT/LuaJIT/commit/d1a2fef8)|LJ_FR2: Fix stack checks in vararg calls.|[lj-1048](https://github.com/LuaJIT/LuaJIT/issues/1048)|any|any|<ul><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1048#issuecomment-1677936412)</li><li>[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1048#issue-1849585065)</li></ul>||
 |[aa6b15c1](https://github.com/LuaJIT/LuaJIT/commit/aa6b15c1)|Follow-up fix for stack overflow handling cleanup.|[lj-962](https://github.com/LuaJIT/LuaJIT/issues/962)|any|any|||
 |[a5d2f70c](https://github.com/LuaJIT/LuaJIT/commit/a5d2f70c)|Handle OOM error on stack resize in coroutine.resume and lua_checkstack.|[lj-1066](https://github.com/LuaJIT/LuaJIT/issues/1066)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1066#issuecomment-1705632092)||
