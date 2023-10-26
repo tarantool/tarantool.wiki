@@ -137,7 +137,6 @@ a combination such as “read,write,execute”.
 - `"space"`
     - `"read"` - e.g. allow select from a space
     - `"write"` - e.g. allow update on a space
-    - `"execute"` - does **not** have an effect, its a bug
     - `"create"` - e.g. allow [`box.schema.space.create`](https://www.tarantool.io/en/doc/latest/reference/reference_lua/box_schema/user_create/) (needs `"read,write"` for space `"_space"`)
     - `"drop"` - e.g. allow [`box.sequence.x:drop`](https://www.tarantool.io/en/doc/latest/reference/reference_lua/box_schema_sequence/drop/) (needs `"read,write"` for space `"_space"`)
     - `"alter"` - e.g. allow [`box.space.x.index.y:alter`](https://www.tarantool.io/en/doc/latest/reference/reference_lua/box_index/alter/) (needs `"read,write"` for space `"_space"`). If a space is created by a user, they can read/write it without explicit privilege
