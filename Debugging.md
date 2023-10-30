@@ -119,7 +119,7 @@ LSAN_OPTIONS=suppressions=${PWD}/asan/lsan.supp tarantool
 ```
 Otherwise Addres Sanitizer will report about memory leaks to stdout.
 
-```
+```c++
 ==532476== Memcheck, a memory error detector
 ==532476== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
 ==532476== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
@@ -249,7 +249,7 @@ Load extension: `source ~/tools/tarantool/luajit/luajit-gdb.py`.
 
 Load extension: `source tools/tarantool-gdb.py`.
 
-```
+```c++
 (gdb) source ~/sources/MRG/tarantool/tools/tarantool-gdb.py 
 (gdb) info tt-fibers 
   Id     Target   Name                               Stack              Function
@@ -275,7 +275,7 @@ Load extension: `source tools/tarantool-gdb.py`.
 
 Ищем файбер по `fid` (`fiber id`):
 
-```
+```c++
 (gdb) p ((struct fiber *)((char *)cord_ptr->alive->next - 144))->fid
 $98 = 125
 (gdb) p ((struct fiber *)((char *)cord_ptr->alive->next->next - 144))->fid
@@ -286,13 +286,13 @@ $99 = 119
 
 Посмотреть гостевой стек:
 
-```
+```c++
 (gdb) lj-stack ((struct fiber *)((char *)cord_ptr->alive->next->next - 144))->storage.lua.stack
 ```
 
 Отсюда 144:
 
-```
+```c++
 (gdb) p &cord_ptr->fiber->link
 $94 = (rlist *) 0x55a29fb92488 <main_cord+1160>
 (gdb) p cord_ptr->fiber
@@ -318,7 +318,8 @@ git clone https://github.com/tarantool/tarantool-dissector.git
 ```
 
 Copy or symlink the plugin files into the Wireshark plugin directory:
-```
+
+```sh
 mkdir -p ~/.local/lib/wireshark/plugins
 cd ~/.local/lib/wireshark/plugins
 ln -s /path/to/tarantool-dissector/MessagePack.lua ./
@@ -431,7 +432,7 @@ see https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#gper
 
 Create a script `interestingness.sh`:
 
-```
+```sh
 #!/bin/sh
 
 <fullpath>/src/luajit crash.lua 2>&1 | tee output.txt
