@@ -765,8 +765,6 @@ Use [LuaFormatter](https://github.com/Koihik/LuaFormatter) or any other tool to 
 ### TODO
 
 - https://staff.fnwi.uva.nl/h.vandermeer/docs/lua/luajit/luajit_debug.html
-- если не получается получить репродьюсер, то записать поведение с помощью rr
-- https://staff.fnwi.uva.nl/h.vandermeer/docs/lua/luajit/luajit_debug.html
 - https://blast.hk/moonloader/luajit/ext_profiler.html
 - https://github.com/geoffleyland/luatrace
 
