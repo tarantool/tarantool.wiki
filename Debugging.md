@@ -28,8 +28,9 @@
   - TODO
 - [LuaJIT](#luajit)
   - [General Recommendations](#general-recommendations-1)
+  - [Using logging](#using-logging-1)
   - [Component localisation](#component-localisation)
-  - Debug build
+  - [Debug build](#debug-build)
   - [Reducing test case](#reducing-test-case)
   - [TODO](#todo-1)
 - [References](#references)
@@ -679,6 +680,7 @@ Perhaps your problem is component-specific. Disable and enable LuaJIT components
 **HW/OS**: LuaJIT supports different platforms (operating system or architecture), probably your problem is OS-specific or architecture-specific.
 
 **JIT**: LuaJIT could interpret and compile Lua code. JIT compiler is a huge and sophisticated part of LuaJIT. Try to disable JIT and reproduce a problem without it. JIT could be disabled in command line `-joff` and in Lua with `jit.off`, see https://luajit.org/running.html.
+Note, you can disable JIT compilation for the project and for a certain modules.
 
 **Flags**: LuaJIT has a number of optimization levels and allows to control these levels as well as different optimizations. These levels and flags can move, hide or expose the problem, so it is worth to use these options. Optimization level could be set using command line option `-O[0-3]` and optimization flag using command line option `-O[+|-]flag` (`+` - enabled, `-` - disabled). See https://luajit.org/running.html
 
@@ -724,21 +726,24 @@ Set `CMAKE_BUILD_TYPE` to `Debug`, this will enable debugging in LuaJIT build. A
 
 ### Reducing test case
 
-**амальгамация Lua скрипта**
+Reducing testcase is a popular task on debugging LuaJIT problems. This section describes reducing step-by-step.
 
-- `luarocks install amalg` 
-- https://github.com/siffiejoe/lua-amalg
-- https://github.com/rindeal/Amalgamate
-- https://github.com/vinniefalco/Amalgamate
-- https://github.com/edlund/amalgamate
-- https://www.mikeash.com/pyblog/friday-qa-2018-06-29-debugging-with-c-reduce.html
+**Lua code amalgamation**
 
-**минимизация тестового примера**
+Sometimes LuaJIT problem is triggered in a Lua project or module that consists from a number of files. In such cases it is recommended to amalgamate files with Lua code to a single one.
 
-- избавиться от использования внешних модулей в Lua скрипте
-- минимизировать руками или автоматически
+There is a number of tools for doing this:
 
-Create a script `interestingness.sh`:
+- Lua: [siffiejoe/lua-amalg](https://github.com/siffiejoe/lua-amalg), setup: `luarocks install amalg`.
+- Lua: [rindeal/Amalgamate](https://github.com/rindeal/Amalgamate)
+- C/C++: [vinniefalco/Amalgamate](https://github.com/vinniefalco/Amalgamate)
+- C: [edlund/amalgamate](https://github.com/edlund/amalgamate)
+
+**reducing testcase**
+
+There is a number of tools that reduce data automatically. Al this tools works in a similar way: you create a script that executes program with reproducer and then pass script within data to a reducer tool. `creduce` is good enough in reducing Lua snippets. However, one could replace `creduce` with another one reducer. Consider these - alternatives: `cvise`, `treereduce` and [jubnzv/dd](https://github.com/jubnzv/dd). Note, testcases produced by fuzzing tests could be reduced automatically by test itself, pass `-minimize_crash=1` option and wait.
+
+Let's consider an example of using `creduce`. Create a script `interestingness.sh`:
 
 ```sh
 #!/bin/sh
@@ -747,19 +752,15 @@ Create a script `interestingness.sh`:
 grep "LuaJIT ASSERT lj_asm.c:147: checkmclim: red zone overflow:" output.txt
 ```
 
-Execute `creduce`:
+Run `creduce`:
 
 ```sh
 $ creduce interestingness.sh crash.lua
 ```
 
-`creduce` is good enough in reducing Lua snippets. However, one could replace `creduce` with another one reducer. Consider these        - alternatives: `cvise`, `treereduce` and [jubnzv/dd](https://github.com/jubnzv/dd). Note, testcases produced by fuzzing tests could be reduced automatically by test itself, pass `-minimize_crash=1` option and wait.
-
-For other alternatives, see https://github.com/ligurio/sqa-wiki/wiki/testcase-minimization.
-
 **formatting**
 
-- применить форматирование к crash.lua
+Use [LuaFormatter](https://github.com/Koihik/LuaFormatter) or any other tool to format reduced Lua code.
 
 ### TODO
 
@@ -767,8 +768,6 @@ For other alternatives, see https://github.com/ligurio/sqa-wiki/wiki/testcase-mi
 - если не получается получить репродьюсер, то записать поведение с помощью rr
 - https://staff.fnwi.uva.nl/h.vandermeer/docs/lua/luajit/luajit_debug.html
 - https://blast.hk/moonloader/luajit/ext_profiler.html
-- https://ujit.readthedocs.io/en/latest/public/test-benchmark.html
-- https://ujit.readthedocs.io/en/latest/public/test-reduce-cases.html
 - https://github.com/geoffleyland/luatrace
 
 ## References
