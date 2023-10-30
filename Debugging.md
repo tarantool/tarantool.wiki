@@ -243,14 +243,202 @@ set history filename ~/.gdb_history
 
 #### LuaJIT-specific
 
-Load extension: `source ~/tools/tarantool/luajit/luajit-gdb.py`.
+Load extension:
+
+```
+(gdb) source ~/tools/tarantool/luajit/luajit-gdb.py
+```
+
+**lj-arch**
+
+```c++
+(gdb) help lj-arch 
+
+lj-arch
+
+The command requires no args and dumps values of LJ_64 and LJ_GC64
+compile-time flags. These values define the sizes of host and GC
+pointers respectively.
+    
+(gdb) lj-arch 
+LJ_64: True, LJ_GC64: False, LJ_DUALNUM: False
+(gdb) 
+```
+
+**lj-gc**
+
+```c++
+(gdb) help lj-gc                
+
+lj-gc
+
+The command requires no args and dumps current GC stats:
+* total: <total number of allocated bytes in GC area>
+* threshold: <limit when gc step is triggered>
+* debt: <how much GC is behind schedule>
+* estimate: <estimate of memory actually in use>
+* stepmul: <incremental GC step granularity>
+* pause: <pause between successive GC cycles>
+* sweepstr: <sweep position in string table>
+* root: <number of all collectable objects>
+* gray: <number of gray objects>
+* grayagain: <number of objects for atomic traversal>
+* weak: <number of weak tables (to be cleared)>
+* mmudata: <number of udata|cdata to be finalized>
+    
+(gdb) lj-gc 
+GC stats: PAUSE
+        total: 2163422
+        threshold: 4325600
+        debt: 0
+        estimate: 2162874
+        stepmul: 200
+        pause: 200
+        sweepstr: 16384/16384
+        root: 14034 objects
+        gray: 0 objects
+        grayagain: 14023 objects
+        weak: 6230 objects
+        mmudata: 0 objects
+(gdb) 
+```
+
+**lj-stack**
+
+```c++
+(gdb) help lj-stack                                                             
+                                                                               
+lj-stack [<lua_State *>]                                                       
+                                       
+The command receives a lua_State address and dumps the given Lua
+coroutine guest stack:
+
+<snipped>
+
+(gdb) lj-stack                                                                 
+----------- Red zone:  5 slots -----------
+0x401d2828            [    ] VALUE: nil                           
+0x401d2820            [    ] VALUE: nil 
+0x401d2818            [    ] VALUE: nil                       
+0x401d2810            [    ] VALUE: nil               
+0x401d2808            [    ] VALUE: nil                             
+----------- Stack:    62 slots -----------
+0x401d2800            [   M] VALUE: nil                            
+0x401d2620:0x401d27f8 [    ] 60 slots: Free stack slots
+0x401d2618            [ BT ] VALUE: number 19
+0x401d2610            [S   ] FRAME: dummy L                           
+```
+
+**lj-state**
+
+```c++
+(gdb) help lj-state 
+
+lj-state
+The command requires no args and dumps current VM and GC states
+* VM state: <INTERP|C|GC|EXIT|RECORD|OPT|ASM|TRACE>
+* GC state: <PAUSE|PROPAGATE|ATOMIC|SWEEPSTRING|SWEEP|FINALIZE|LAST>
+* JIT state: <IDLE|ACTIVE|RECORD|START|END|ASM|ERR>
+    
+(gdb) lj-state 
+VM state: CFUNC
+GC state: PAUSE
+JIT state: IDLE
+```
+
+**lj-str**
+
+```c++
+(gdb) help lj-str 
+
+lj-str <GCstr *>
+
+The command receives a <gcr> of the corresponding GCstr object and dumps
+the payload, size in bytes and hash.
+
+*Caveat*: Since Python 2 provides no native Unicode support, the payload
+is replaced with the corresponding error when decoding fails.
+    
+(gdb) 
+```
+
+**lj-tab**
+
+```c++
+(gdb) help lj-tab 
+
+lj-tab <GCtab *>
+
+The command receives a GCtab adress and dumps the table contents:
+* Metatable address whether the one is set
+* Array part <asize> slots:
+  <aslot ptr>: [<index>]: <tv>
+* Hash part <hsize> nodes:
+  <hnode ptr>: { <tv> } => { <tv> }; next = <next hnode ptr>
+    
+(gdb) 
+```
+
+**lj-tv**
+
+```c++
+(gdb) help lj-tv 
+
+lj-tv <TValue *>
+
+The command receives a pointer to <tv> (TValue address) and dumps
+the type and some info related to it.
+
+* LJ_TNIL: nil
+* LJ_TFALSE: false
+* LJ_TTRUE: true
+* LJ_TLIGHTUD: light userdata @ <gcr>
+* LJ_TSTR: string <string payload> @ <gcr>
+* LJ_TUPVAL: upvalue @ <gcr>
+* LJ_TTHREAD: thread @ <gcr>
+* LJ_TPROTO: proto @ <gcr>
+* LJ_TFUNC: <LFUNC|CFUNC|FFUNC>
+  <LFUNC>: Lua function @ <gcr>, <nupvals> upvalues, <chunk:line>
+  <CFUNC>: C function <mcode address>
+  <FFUNC>: fast function #<ffid>
+* LJ_TTRACE: trace <traceno> @ <gcr>
+* LJ_TCDATA: cdata @ <gcr>
+* LJ_TTAB: table @ <gcr> (asize: <asize>, hmask: <hmask>)
+* LJ_TUDATA: userdata @ <gcr>
+* LJ_TNUMX: number <numeric payload>
+
+Whether the type of the given address differs from the listed above, then
+error message occurs.
+    
+(gdb) 
+```
+
 
 #### Tarantool-specific
 
-Load extension: `source tools/tarantool-gdb.py`.
+Load extension:
+
+```
+(gdb) source ~/sources/MRG/tarantool/tools/tarantool-gdb.py 
+```
+
+**tt-fibers**
 
 ```c++
-(gdb) source ~/sources/MRG/tarantool/tools/tarantool-gdb.py 
+(gdb) help tt-fiber 
+tt-fiber [FIBER_ID]
+Use this command to select fiber which stack need to be explored.
+FIBER_ID must be currently known, if omitted displays current fiber info.
+
+Please, be aware that the outermost frame (level #0) is filtered out for
+any fiber other than the one that is currently running, so backtrace in
+this case starts with level #1 frame. It's because GDB always starts frame
+sequence with a frame that matches actual value of the stack pointer register,
+but this frame only makes sense for the currently running fiber.
+
+Please, note that this command does NOT change currently running fiber,
+it just selects stack to explore w/o changing any register/data.
+
 (gdb) info tt-fibers 
   Id     Target   Name                               Stack              Function
   114    TtFiber  "etcd-client read stream"          0x7f3202a80918     0x555e49eec670 <lua_fiber_run_f>
@@ -299,6 +487,70 @@ $94 = (rlist *) 0x55a29fb92488 <main_cord+1160>
 $95 = (fiber *) 0x55a29fb923f8 <main_cord+1016>
 (gdb) p 0x55a29fb923f8-0x55a29fb92488
 $96 = -144
+```
+
+**tt-list**
+
+```c++
+tt-list                                                                        
+Display entries of the LIST_EXP.                                               
+If LIST_EXP refers to the concrete item rather than the entire list, only items 
+started with the specified one are displayed (up to the specified one in case
+of reverse direction).                                                         
+                                                                               
+Usage: tt-list [[OPTION]... --] LIST_EXP                               
+                                                                               
+Options:
+
+<snipped>
+```
+
+**tt-list-walk**
+
+```c++
+
+tt-list-walk
+This command implements 'walk' functionality, that is it iterates
+through the list but unlike 'tt-list' it displays one entry per
+invocation (sometimes it may be more convenient to see entries
+one-by-one instead of all-at-once). To move through the list you just
+need to repeat continuously the last command with the same arguments
+(that is just enter blank line) until the list is exhausted and message
+'No items left' is displayed.
+There can be only one active walk at a time. Once LIST_EXP or any option
+that affects entries sequence is changed, current active walk is dropped
+and the new one is started automatically.
+
+Usage: tt-list-walk [[OPTION]... --] LIST_EXP
+
+Options:
+
+<snipped>
+```
+
+**tt-mp**
+
+```c++
+(gdb) help tt-mp 
+
+Decode and print MsgPack referred by EXP in a human-readable form
+Usage: tt-mp [OPTIONS]... EXP
+
+Options:
+<snipped>
+```
+
+**tt-tuple**
+
+```c++
+(gdb) help tt-tuple 
+
+Decode and print tuple referred by EXP
+Usage: tt-tuple [OPTIONS]... EXP
+
+Options:
+
+<snipped>
 ```
 
 ## Using network sniffing
