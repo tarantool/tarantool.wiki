@@ -342,9 +342,12 @@ To use tcpdump with IPROTO support one need to build tcpdump with applied [patch
 
 ## Using profiling
 
-1. Попыриться в htop, увидеть, где bottleneck по CPU (если он есть).
-1. Еще есть 'l' вместо 'f' — дает file:lino вместо названий функций.
-1. Сам не пробовал, но есть рецепт от Сергоса:
+- TODO: Это общая рекомендация: отрезать крупные куски, затыкать их заглушками и смотреть, что изменилось (по RPS, по профилю — но не одновременно). Можно делать заглушки с сопоставимыми по размеру данными, можно намеренно с маленькими. Тут клево оторвать вообще все, кроме сетевых походов, и посмотреть на недостижимый идеал. Потом отрезаниями кода понять, где сколько до идеала скрывается.
+- TODO: `require('fiber').top_enable()`
+- TODO: Большие readahead.
+- TODO: Много таплов в runtime arena.
+- TODO: Ещё можно в ванильном луа включить трейс. Не нашел этого в доке, обошелся этим https://www.lua.org/pil/23.2.html. Еще есть `l` вместо f` — дает `file:lino` вместо названий функций.
+- TODO: Если в Lua не видно явно горячей функции, то тут возможны варианты: bottleneck вообще не там (см. пункт 6) или нагрузка размазана (см. пункт 7).
 
 ### Poor man's profiler
 
@@ -361,7 +364,7 @@ Note: Sampling works for both interpreted and JIT-compiled code. The results for
 - <generate workload>
 - `require('jit.p').stop()`
 
-It is possible to gnerate flamegraph using bundled profiler:
+It is possible to generate flamegraph using bundled profiler:
 
 - `require('jit.p').start('FG','output')`
 - `flamegraph.pl output > output.svg`
@@ -371,8 +374,6 @@ It is possible to gnerate flamegraph using bundled profiler:
 See notes about `jit.p` in [Tarantool Documentation](https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#jit-p).
 
 ### Sysprof
-
-Если в Lua не видно явно горячей функции, то тут возможны варианты: bottleneck вообще не там (см. пункт 6) или нагрузка размазана (см. пункт 7).
 
 See https://habr.com/ru/companies/vk/articles/758128/
 
@@ -386,21 +387,9 @@ See https://www.tarantool.io/en/doc/latest/reference/tooling/luajit_memprof/
 
 https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#perf
 
-7. Это общая рекомендация: отрезать крупные куски, затыкать их заглушками и смотреть, что изменилось (по RPS, по профилю — но не одновременно). Можно делать заглушки с сопоставимыми по размеру данными, можно намеренно с маленькими.
-
-Тут клево оторвать вообще все, кроме сетевых походов, и посмотреть на недостижимый идеал. Потом отрезаниями кода понять, где сколько до идеала скрывается.
-
 ### gperftools
 
 see https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#gperftools
-
-### TODO
-
-- `require('fiber').top_enable()`
-- Большие readahead.
-- Много таплов в runtime arena.
-
-Ещё можно в ванильном луа включить трейс. Не нашел этого в доке, обошелся этим https://www.lua.org/pil/23.2.html
 
 ## LuaJIT
 
