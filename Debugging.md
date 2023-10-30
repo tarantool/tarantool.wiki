@@ -4,7 +4,7 @@
 
 ## Table of Contents
 
-- General Recommendations
+- [General Recommendations](#general-recommendations)
 - Debugging environment
 - Using Git bisection
 - Using verbose mode
