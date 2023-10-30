@@ -2,11 +2,43 @@
 
 **Status:** Work-in-progress
 
+## Table of Contents
+
+- General Recommendations
+- Debugging environment
+- Using Git bisection
+- Using verbose mode
+- Using debug build
+- Using Address Sanitizer/Valgrind
+- Using debugger
+  - Using Lua debugger
+  - Using GDB/LLDB with extensions
+    - LuaJIT-specific
+    - Tarantool-specific
+- Using network sniffing
+  - Wireshark
+  - Tcpdump
+- Using profiling
+  - Poor man's profiler
+  - jit.p
+  - Sysprof
+  - Memprof
+  - perf
+  - gperftools
+  - TODO
+- LuaJIT
+  - General Recommendations
+  - Component localisation
+  - Debug build
+  - Reducing test case
+  - TODO
+- References
+
 ## General Recommendations
 
 Try to reproduce a problem on the latest version. Probably it is already fixed.
 
-### Debugging environment
+## Debugging environment
 
 Sometimes Tarantool has a problem that triggered in CI runner and cannot be reproduced locally. There is a helpful Github Action `action-tmate` ([doc](https://github.com/mxschmitt/action-tmate)) that helps to debug your GitHub Actions via SSH by using `tmate`.
 
@@ -25,7 +57,7 @@ grep -o CapAdd /var/lib/docker/containers/6b842b1290f5ca4e7b6a46bc6b985a93ab52f7
 CapAdd:["SYS_PTRACE"]
 ```
 
-### Using Git bisection
+## Using Git bisection
 
 If you suspect that the problem is a regression, let's check and, if so, just bisect it. It is semi-automatic action that may give much more information about the problem without any real investigation.
 
@@ -56,7 +88,7 @@ w
 <..repeat git clean, cmake && make, repro.lua..>
 ```
 
-### Using verbose mode
+## Using logging
 
 Use `say_debug` in C, `io.stderr:write()` or `log`-methods in Lua.
 
@@ -69,11 +101,11 @@ Enabling verbose mode in third party components:
   - [CURLOPT_VERBOSE](https://curl.se/libcurl/c/CURLOPT_VERBOSE.html) (could be enabled in Lua: `require('http.client').new():request(method, url, body, { verbose=true })`, see [documentation](https://www.tarantool.io/en/doc/latest/reference/reference_lua/http/#lua-data.request_options.verbose));
   - [CURLOPT_DEBUGFUNCTION](https://curl.se/libcurl/c/CURLOPT_DEBUGFUNCTION.html);
 
-### Using debug build
+## Using debug build
 
 A weird someone-breaks-a-memory problem may be caught early on some assertion in the Debug build. Our packages are built with `-DCMAKE_BUILD_TYPE=RelWithDebInfo`: it has debugging info, but has no assertions and built with `-O2`. Debug mode could be enabled with `-DCMAKE_BUILD_TYPE=Debug`. Use debug build for a module if the problem may be there.
 
-### Using Address Sanitizer/Valgrind
+## Using Address Sanitizer/Valgrind
 
 Build Tarantool with enabled Address Sanitizer (`ENABLE_ASAN`) or Valgrind (`ENABLE_VALGRIND`).
 
@@ -123,43 +155,18 @@ Date:   Tue Jul 11 17:36:37 2023 +0300
     fiber: turn off max slice check with ASAN
 ```
 
-### tarabrt.sh + gdb.sh
+## Using debugger
 
-FIXME: `tarabrt.sh` / `gdb.sh` можно поменять на `tt coredump` уже, see https://www.tarantool.io/en/doc/latest/reference/tooling/tt_cli/coredump/
+### Using Lua debugger
 
-Give the following link to a customer: https://raw.githubusercontent.com/tarantool/tarantool/master/tools/tarabrt.sh
-Basically, usage is the following:
+It used to be very hard to debug Lua sources using standard Tarantool console facilities. Usually one ends up with a number of debugging prints inserted here and there. In this release we introduce console debugger shell which significantly simplify debugging scenario for Lua modules.
 
-```sh
-$ /path/to/tarabrt.sh -c /path/to/core -d /target/dir
-```
-
-The customer sends us a tarball with coredump file, executable, libraries.
-
-Now use `tools/gdb.sh` from tarantool repository to run `gdb` with collected executable and libraries. Basically, usage is the following:
-
-```sh
-$ tar -xvf /path/to/archive.tar.gz
-$ /path/to/gdb.sh
-```
-
-I have a 'screencast' of usage of a preliminary version of the script: see https://lists.tarantool.org/tarantool-patches/20210315163046.lobxpj7pgy7tvgiu@tkn_work_nb/. But most of the highlighted problems are already fixed.
-
-## Using Lua debugger
-
-Tarantool написан на языке С, но пользователь может работать с ним с помощью Lua. Ранее отлаживать исходники на Lua с помощью стандартных средств консоли Tarantool было очень сложно. В этом релизе 2.11 добавили оболочку консольного отладчика, которая значительно упрощает отладку модулей Lua.
-
-Отладчик Lua поддерживает все стандартные отладочные операции: 
-
-- пошаговое выполнение; 
-- проверку значений переменных в локальном или глобальном контексте;
-- обход кадров стека;
-- установку точек остановки и многое другое. 
+Lua debugger supports all basic operations you may expect from debugger: step-by-step execution, investigations of variables in local or global context, traversing stack frames, setting breakpoints, and so on.
 
 ```lua
 local dbg = require("luadebug")
 
-dbg() -- Вызов оболочки отладчика
+dbg()
 
 local a = 1
 
@@ -195,7 +202,9 @@ break via dbg() => debug-dbg.lua:3 in chunk at debug-dbg.lua:0
 luadebug>
 ```
 
-В дополнение к использованию отладчика через вызов require('luadebug')(), о котором говорилось выше, можно использовать менее инвазивный подход — новый параметр -d. Таким образом, вы можете отлаживать Lua-скрипты напрямую:
+Screencast: https://asciinema.org/a/560039
+
+In addition to the instrumented approach of calling debugger via `require('luadebug')()` call mentioned above, one may use a less invasive approach, using the new `-d` option. This way you may debug Lua scripts directly, without any prior instrumentation:
 
 ```lua
 $ tarantool -d debug.lua
@@ -209,11 +218,9 @@ break via debug.lua => debug.lua:1 in chunk at debug.lua:0
    4    print(T)
 ```
 
-Screencast: https://asciinema.org/a/560039
+Note, Lua debugger has a limitations - there is no fiber support yet, see https://github.com/orgs/tarantool/discussions/5857.
 
-Note, Lua debugger has a limitations - there is no fiber support yet.
-
-## Using GDB/LLDB with extensions
+### Using GDB/LLDB with extensions
 
 Note, SMALL allocators poisons deallocated memory regions by certain symbols. It could be helpful on debugging session.
 
@@ -234,11 +241,11 @@ set history remove-duplicates 100
 set history filename ~/.gdb_history
 ```
 
-### LuaJIT-specific
+#### LuaJIT-specific
 
 Load extension: `source ~/tools/tarantool/luajit/luajit-gdb.py`.
 
-### Tarantool-specific
+#### Tarantool-specific
 
 Load extension: `source tools/tarantool-gdb.py`.
 
@@ -397,13 +404,12 @@ see https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#gper
 
 ## LuaJIT
 
-### Is LuaJIT-specific?
+### General Recommendations
 
-- попробовать выполнить скрипт в PUC Rio Lua
-
-### Is LuaJIT the Problem?
-
-### Is it reproduced on the latest version?
+- Is LuaJIT-specific?
+ - попробовать выполнить скрипт в PUC Rio Lua
+- Is LuaJIT the Problem?
+- Is it reproduced on the latest version?
 
 ### Component localisation
 
