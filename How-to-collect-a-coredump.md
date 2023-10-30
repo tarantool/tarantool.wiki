@@ -1,3 +1,5 @@
+**Note:** Please consider using `tt coredump`, see https://www.tarantool.io/en/doc/latest/reference/tooling/tt_cli/coredump/
+
 The script for collecting coredump is [here](https://github.com/tarantool/tarantool/blob/master/tools/tarabrt.sh).
 The collected artifacts can be easily loaded via [gdb.sh](https://github.com/tarantool/tarantool/blob/master/tools/gdb.sh).
 
