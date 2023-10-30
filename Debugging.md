@@ -11,8 +11,8 @@
 - [Using debug build](#using-debug-build)
 - [Using Address Sanitizer/Valgrind](#using-debug-build)
 - [Using debugger](#using-debugger)
-  - Using Lua debugger
-  - Using GDB/LLDB with extensions
+  - [Using Lua debugger](#using-lua-debugger)
+  - [Using GDB/LLDB with extensions](#using-gdblldb-with-extensions)
     - LuaJIT-specific
     - Tarantool-specific
 - [Using network sniffing](#using-network-sniffing)
@@ -648,23 +648,67 @@ see https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#gper
 
 ### General Recommendations
 
-- Is LuaJIT-specific?
+- is LuaJIT-specific?
  - попробовать выполнить скрипт в PUC Rio Lua
-- Is LuaJIT the Problem?
-- Is it reproduced on the latest version?
+- is LuaJIT the Problem?
+- is it reproduced on the latest version of tarantool's luajit and upstream luajit?
+
+### Using logging
+
+Don’t use `print`!
+
+`print` isn't implemented as a fast function, so traces containing `print` are aborted. So if you put a `print` in the middle of the problem trace, you’ll stop the trace being compiled and hide your problem.
+
+If you want to get some output use `io.write` which doesn’t abort traces, but beware - it does tickle the heuristics.
 
 ### Component localisation
 
-Попробовать выключить разные компоненты и выяснить их влияние:
+Perhaps your problem is component-specific. Disable and enable LuaJIT components to get this and find out how they influence on the problem.
 
-- OSX/arm64 -> GC64
-- FFI
-- GC64
-- Enable / disable JIT, компиляция (`jit.off`)
-- уровни оптимизации и виды оптимизации, см. https://ujit.readthedocs.io/en/latest/public/test-reduce-cases.html
-- is it arch-specific
+- GC64: CMake option `LUAJIT_ENABLE_GC64`. GC is enabled by default in Tarantool for Linux and disabled on macOS.
+- HW/OS: LuaJIT supports different platforms (operating system or architecture), probably your problem is OS-specific or architecture-specific.
+- JIT: LuaJIT could interpret and compile Lua code. JIT compiler is a huge and sophisticated part of LuaJIT. Try to disable JIT and reproduce a problem without it. JIT could be disabled in command line `-joff` and in Lua with `jit.off`, see https://luajit.org/running.html.
+- LuaJIT has a number of optimization levels and allows to control these levels as well as different optimizations. These levels and flags can move, hide or expose the problem, so it is worth to use these options. Optimization level could be set using command line option `-O[0-3]` and optimization flag using command line option `-O[+|-]flag` (`+` - enabled, `-` - disabled). See https://luajit.org/running.html
+
+Bisecting LuaJIT optimization level and flags could be automated with a script below:
+
+```sh
+#!/bin/bash
+
+set -e
+
+lua_bin=$1
+lua_code=$2
+
+echo "Lua runtime: $lua_bin"
+echo "Lua code:    $lua_code"
+
+$lua_bin $lua_code > /dev/null
+echo "lua OK"
+
+$lua_bin -joff $lua_code > /dev/null
+echo "$lua_bin -joff OK"
+
+for i in {1..50}
+do
+    echo -Ohotloop=$i
+    $lua_bin -Ohotloop=$i $lua_code > /dev/null
+    if [ $? -ne 0 ]
+    then
+        echo "Error on " $lua_bin -Ohotloop=$i $lua_code "> /dev/null"
+        for o in "" "1" "2" "3" "-fold" "-cse" "-dce" "-narrow" "-loop" "-fwd" "-dse" "-abc" "-fuse"
+        do
+            echo -O$o -Ohotloop=$i
+            $lua_bin -O$o -Ohotloop=$i $lua_code > /dev/null
+        done
+        break
+    fi
+done
+```
 
 ### Debug build
+
+Set `CMAKE_BUILD_TYPE` to `Debug`, this will enable debugging in LuaJIT build. Additionally it is useful to enable LuaJIT assertions by setting CMake variables `LUA_USE_APICHECK`, assertions for the Lua/C API, and `LUA_USE_ASSERT`, assertions for the whole LuaJIT VM, to `ON`. On building LuaJIT as a part of Tarantool these variables will be enabled automatically in `cmake/luajit.cmake`.
 
 ### Reducing test case
 
