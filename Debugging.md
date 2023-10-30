@@ -40,6 +40,8 @@ Try to reproduce a problem on the latest version. Probably it is already fixed.
 
 ## Debugging environment
 
+### Github Actions
+
 Sometimes Tarantool has a problem that triggered in CI runner and cannot be reproduced locally. There is a helpful Github Action `action-tmate` ([doc](https://github.com/mxschmitt/action-tmate)) that helps to debug your GitHub Actions via SSH by using `tmate`.
 
 By default a [failed](https://docs.github.com/en/actions/learn-github-actions/expressions#failure) step will cause all following steps to be skipped. You can specify that the `tmate` session only starts if a previous step failed.
@@ -49,6 +51,8 @@ By default a [failed](https://docs.github.com/en/actions/learn-github-actions/ex
     if: ${{ failure() }}
     uses: mxschmitt/action-tmate@v3
 ```
+
+### Docker
 
 Reproduced locally? If so, nice. If not, whether it reproduces on a given OS or distro? If so, good. `strace` and `gdb` requires `ptrace` capacity of a Docker container: use `docker run --privileged -it blah:blah` (or `--cap-add SYS_PTRACE`). If you setup everything already in a container, but forgot `--privileged`, stop it, add `ptrace` capacity into json, start again.
 
@@ -648,10 +652,15 @@ see https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#gper
 
 ### General Recommendations
 
-- is LuaJIT-specific?
- - попробовать выполнить скрипт в PUC Rio Lua
-- is LuaJIT the Problem?
-- is it reproduced on the latest version of tarantool's luajit and upstream luajit?
+is LuaJIT-specific? попробовать выполнить скрипт в PUC Rio Lua
+
+is LuaJIT the Problem?
+
+is it reproduced on the latest version of tarantool's luajit and upstream luajit?
+
+**Find unused code**
+
+Sorry for the shameless plug, but I use [luatrace](http://github.com/geoffleyland/luatrace) to find unused code that can (possibly) be removed, again reducing the size of the test case. Run `lua -luatrace.profile <file.lua>` and look at `annotated-source.txt` - you’ll see which lines aren’t executed. Of course not all unused code can be removed.
 
 ### Using logging
 
@@ -663,12 +672,15 @@ If you want to get some output use `io.write` which doesn’t abort traces, but 
 
 ### Component localisation
 
-Perhaps your problem is component-specific. Disable and enable LuaJIT components to get this and find out how they influence on the problem.
+Perhaps your problem is component-specific. Disable and enable LuaJIT components to get this and find out how they influence on the problem:
 
-- GC64: CMake option `LUAJIT_ENABLE_GC64`. GC is enabled by default in Tarantool for Linux and disabled on macOS.
-- HW/OS: LuaJIT supports different platforms (operating system or architecture), probably your problem is OS-specific or architecture-specific.
-- JIT: LuaJIT could interpret and compile Lua code. JIT compiler is a huge and sophisticated part of LuaJIT. Try to disable JIT and reproduce a problem without it. JIT could be disabled in command line `-joff` and in Lua with `jit.off`, see https://luajit.org/running.html.
-- LuaJIT has a number of optimization levels and allows to control these levels as well as different optimizations. These levels and flags can move, hide or expose the problem, so it is worth to use these options. Optimization level could be set using command line option `-O[0-3]` and optimization flag using command line option `-O[+|-]flag` (`+` - enabled, `-` - disabled). See https://luajit.org/running.html
+**GC64**: CMake option `LUAJIT_ENABLE_GC64`. GC is enabled by default in Tarantool for Linux and disabled on macOS.
+
+**HW/OS**: LuaJIT supports different platforms (operating system or architecture), probably your problem is OS-specific or architecture-specific.
+
+**JIT**: LuaJIT could interpret and compile Lua code. JIT compiler is a huge and sophisticated part of LuaJIT. Try to disable JIT and reproduce a problem without it. JIT could be disabled in command line `-joff` and in Lua with `jit.off`, see https://luajit.org/running.html.
+
+**Flags**: LuaJIT has a number of optimization levels and allows to control these levels as well as different optimizations. These levels and flags can move, hide or expose the problem, so it is worth to use these options. Optimization level could be set using command line option `-O[0-3]` and optimization flag using command line option `-O[+|-]flag` (`+` - enabled, `-` - disabled). See https://luajit.org/running.html
 
 Bisecting LuaJIT optimization level and flags could be automated with a script below:
 
