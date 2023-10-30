@@ -5,20 +5,20 @@
 ## Table of Contents
 
 - [General Recommendations](#general-recommendations)
-- Debugging environment
-- Using Git bisection
-- Using verbose mode
-- Using debug build
-- Using Address Sanitizer/Valgrind
-- Using debugger
+- [Debugging environment](#debugging-environment)
+- [Using Git bisection](#using-git-bisection)
+- [Using logging](#using-logging)
+- [Using debug build](#using-debug-build)
+- [Using Address Sanitizer/Valgrind](#using-debug-build)
+- [Using debugger](#using-debugger)
   - Using Lua debugger
   - Using GDB/LLDB with extensions
     - LuaJIT-specific
     - Tarantool-specific
-- Using network sniffing
+- [Using network sniffing](#using-network-sniffing)
   - Wireshark
   - Tcpdump
-- Using profiling
+- [Using profiling](#using-profiling)
   - Poor man's profiler
   - jit.p
   - Sysprof
@@ -26,13 +26,13 @@
   - perf
   - gperftools
   - TODO
-- LuaJIT
-  - General Recommendations
-  - Component localisation
+- [LuaJIT](#luajit)
+  - [General Recommendations](#general-recommendations-1)
+  - [Component localisation](#component-localisation)
   - Debug build
-  - Reducing test case
-  - TODO
-- References
+  - [Reducing test case](#reducing-test-case)
+  - [TODO](#todo-1)
+- [References](#references)
 
 ## General Recommendations
 
