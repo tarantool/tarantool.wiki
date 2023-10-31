@@ -427,9 +427,17 @@ Load extension:
 (gdb) source ~/sources/MRG/tarantool/tools/tarantool-gdb.py 
 ```
 
-**tt-fibers**
+**info tt-fibers**
+```
+Display currently known tarantool fibers of the current cord.
+Usage: info tt-fibers [ID]...
+If ID is given, it is a space-separated list of IDs of fibers to display.
+Otherwise, all fibers of the current cord are displayed.
+```
 
-```c++
+**tt-fiber**
+
+```
 (gdb) help tt-fiber 
 tt-fiber [FIBER_ID]
 Use this command to select fiber which stack need to be explored.
@@ -446,52 +454,27 @@ it just selects stack to explore w/o changing any register/data.
 
 (gdb) info tt-fibers 
   Id     Target   Name                               Stack              Function
-  114    TtFiber  "etcd-client read stream"          0x7f3202a80918     0x555e49eec670 <lua_fiber_run_f>
-  113    TtFiber  "etcd-client write stream"         0x7f3202980a58     0x555e49eec670 <lua_fiber_run_f>
-  111    TtFiber  "lua"                              0x7f3203380a78     0x555e49eec670 <lua_fiber_run_f>
-  108    TtFiber  "lua"                              0x7f3203080a78     0x555e49eec670 <lua_fiber_run_f>
-  105    TtFiber  "lua"                              0x7f3203980a78     0x555e49eec670 <lua_fiber_run_f>
-  103    TtFiber  "luatest"                          0x7f3209380978     0x555e49ee8060 <run_script_f>
-  101    TtFiber  "lua"                              0x7f3209180c68     0x555e49eec670 <lua_fiber_run_f>
-* 1      TtFiber  "sched"                          * 0x7fffd0d4a118     0x0
+<snipped>
+  107    TtFiber  "memtx.gc"                         0x7f0acb87fec8     0x55e699f61130 <memtx_engine_gc_f(typedef __va_list_tag __va_list_tag *)>
+  106    TtFiber  "checkpoint_daemon"                0x7f0ad13ffdd8     0x55e69a01d8d0 <gc_checkpoint_fiber_f>
+  105    TtFiber  "gc"                               0x7f0ad137fec8     0x55e69a01b960 <gc_cleanup_fiber_f>
+  104    TtFiber  "console/unix/:/var/run/tarantool/tarantool_pushmequeuetar2.control"   0x7f0ad127fd58     0x55e69a0d8970 <lua_fiber_run_f>
+  102    TtFiber  "on_shutdown"                      0x7f0ad117ff98     0x55e699f20b80 <on_shutdown_f(typedef __va_list_tag __va_list_tag *)>
+  101    TtFiber  "lua"                            * 0x7f0ad10ffe98     0x55e69a0d8970 <lua_fiber_run_f>
+* 1      TtFiber  "sched"                            0x7fff9efa5588     0x0
 (gdb) 
-(gdb) tt-fiber 114
+(gdb) tt-fiber 105
 #1  __pthread_kill_internal (signo=6, threadid=139852930820864) at ./nptl/pthread_kill.c:78
 78      in ./nptl/pthread_kill.c
 (gdb) bt
-#3  0x0000555e49f2012b in fiber_yield_impl (will_switch_back=true) at /home/sergeyb/sources/MRG/tarantool/src/lib/core/fiber.c:753
-#4  0x0000555e49f1f5ce in fiber_yield () at /home/sergeyb/sources/MRG/tarantool/src/lib/core/fiber.c:760
-#5  0x0000555e49f202af in fiber_yield_timeout (delay=15768000000) at /home/sergeyb/sources/MRG/tarantool/src/lib/core/fiber.c:804
-#6  0x0000555e49f2f2ed in fiber_cond_wait_timeout (c=0x7f3209040250, timeout=15768000000)
-<snipped>
-```
-
-Ищем файбер по `fid` (`fiber id`):
-
-```c++
-(gdb) p ((struct fiber *)((char *)cord_ptr->alive->next - 144))->fid
-$98 = 125
-(gdb) p ((struct fiber *)((char *)cord_ptr->alive->next->next - 144))->fid
-$99 = 119
-```
-
-Начинать с одного `->next`. Добавлять `->next` до попадания.
-
-Посмотреть гостевой стек:
-
-```c++
-(gdb) lj-stack ((struct fiber *)((char *)cord_ptr->alive->next->next - 144))->storage.lua.stack
-```
-
-Отсюда 144:
-
-```c++
-(gdb) p &cord_ptr->fiber->link
-$94 = (rlist *) 0x55a29fb92488 <main_cord+1160>
-(gdb) p cord_ptr->fiber
-$95 = (fiber *) 0x55a29fb923f8 <main_cord+1016>
-(gdb) p 0x55a29fb923f8-0x55a29fb92488
-$96 = -144
+#1  0x000055e69a103b3b in fiber_yield_timeout (delay=<optimized out>) at /build/usr/src/debug/tarantool-2.11.0/src/lib/core/fiber.c:750
+#2  0x000055e69a104095 in fiber_sleep (delay=<optimized out>) at /build/usr/src/debug/tarantool-2.11.0/src/lib/core/fiber.c:778
+#3  0x000055e69a01b9e0 in gc_cleanup_fiber_f (ap=<error reading variable: value has been optimized out>)
+    at /build/usr/src/debug/tarantool-2.11.0/src/box/gc.c:298
+#4  0x000055e699f20b60 in fiber_cxx_invoke(fiber_func, typedef __va_list_tag __va_list_tag *) (f=<optimized out>, ap=<optimized out>)
+    at /build/usr/src/debug/tarantool-2.11.0/src/lib/core/fiber.h:1227
+#5  0x000055e69a104136 in fiber_loop (data=<optimized out>) at /build/usr/src/debug/tarantool-2.11.0/src/lib/core/fiber.c:998
+#6  0x000055e69a3928cc in coro_init () at /build/usr/src/debug/tarantool-2.11.0/third_party/coro/coro.c:108
 ```
 
 **tt-list**
@@ -555,6 +538,25 @@ Usage: tt-tuple [OPTIONS]... EXP
 
 Options:
 
+<snipped>
+```
+
+**Посмотреть гостевой стек в файбере по известному fiber id (в примере 101)**
+
+Ищем файбер (подробнее про поиск можно посмотреть в `help tt-list`):
+```
+(gdb) tt-list -p '$entry->fid == 101' -- cord_ptr->alive
+rlist<fiber::link> of length 2149, ref=*(rlist*)0x55e69a8054e0 = {[2148] ((fiber*)0x7f0ad1000080) = {ctx = {sp = 0x7f0ad10ffe98}, 
+    stack_slab = 0x7f0ad1080000, stack = 0x7f0ad1082000, stack_watermark = 0x7f0ad10f0030, stack_size = 516096, max_slice = {warn = 0, err = 0}, 
+    stack_id = 0, gc = {cache = 0x55e69a805610 <main_cord+400>, slabs = {slabs = {prev = 0x7f0ad10000c8, next = 0x7f0ad10000c8}, stats = {
+          used = 0, total = 0}}, on_alloc_cb = 0x0, on_truncate_cb = 0x0, cb_arg = 0x0}, first_alloc_bt = 0x0, gc_initial_size = 0, 
+    caller = 0x55e69a805860 <main_cord+992>, csw = 1, fid = 101, flags = 0, clock_stat = {acc = 0, delta = 0, prev_delta = 0, cputime = 0},
+<snipped>
+```
+
+Смотрим гостевой стек (выражение для найденного файбера берем из результата предыдущей команды):
+```
+(gdb) lj-stack ((fiber*)0x7f0ad1000080)->storage.lua.stack
 <snipped>
 ```
 
