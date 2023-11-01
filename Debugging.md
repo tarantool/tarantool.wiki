@@ -679,6 +679,25 @@ Visit the project page for details: https://github.com/tarantool/tarantool-disse
 
 To use tcpdump with IPROTO support one need to build tcpdump with applied [patch](https://github.com/the-tcpdump-group/tcpdump/pull/1023). See steps to build in https://github.com/the-tcpdump-group/tcpdump/blob/master/INSTALL.md.
 
+Example of output:
+
+```
+283  16:57:32.821404 IP 127.0.0.1.3309 > 127.0.0.1.40078: Flags [P.], seq 21552:21655, ack 765, win 512, options [nop,nop,TS val 1977542710 ecr 1977542710], length 103: IPROTO
+	1) size 103: response: OK, SYNC: 17, SCHEMA_VERSION: 78
+284  16:57:32.821418 IP 127.0.0.1.40078 > 127.0.0.1.3309: Flags [P.], seq 765:784, ack 21655, win 512, options [nop,nop,TS val 1977542710 ecr 1977542710], length 19: IPROTO
+	1) size 19: request: CALL_16, SYNC: 18
+285  16:57:32.821431 IP 127.0.0.1.3309 > 127.0.0.1.40078: Flags [P.], seq 21655:21759, ack 784, win 512, options [nop,nop,TS val 1977542710 ecr 1977542710], length 104: IPROTO
+	1) size 104: response: OK, SYNC: 18, SCHEMA_VERSION: 78
+286  16:57:32.821444 IP 127.0.0.1.40078 > 127.0.0.1.3309: Flags [P.], seq 784:803, ack 21759, win 512, options [nop,nop,TS val 1977542710 ecr 1977542710], length 19: IPROTO
+	1) size 19: request: CALL_16, SYNC: 19
+287  16:57:32.821457 IP 127.0.0.1.3309 > 127.0.0.1.40078: Flags [P.], seq 21759:21864, ack 803, win 512, options [nop,nop,TS val 1977542710 ecr 1977542710], length 105: IPROTO
+	1) size 105: response: OK, SYNC: 19, SCHEMA_VERSION: 78
+288  16:57:32.821473 IP 127.0.0.1.40078 > 127.0.0.1.3309: Flags [P.], seq 803:822, ack 21864, win 512, options [nop,nop,TS val 1977542710 ecr 1977542710], length 19: IPROTO
+	1) size 19: request: CALL_16, SYNC: 20
+289  16:57:32.821487 IP 127.0.0.1.3309 > 127.0.0.1.40078: Flags [P.], seq 21864:21969, ack 822, win 512, options [nop,nop,TS val 1977542710 ecr 1977542710], length 105: IPROTO
+	1) size 105: response: OK, SYNC: 20, SCHEMA_VERSION: 78
+```
+
 ## Using profiling
 
 - TODO: Это общая рекомендация: отрезать крупные куски, затыкать их заглушками и смотреть, что изменилось (по RPS, по профилю — но не одновременно). Можно делать заглушки с сопоставимыми по размеру данными, можно намеренно с маленькими. Тут клево оторвать вообще все, кроме сетевых походов, и посмотреть на недостижимый идеал. Потом отрезаниями кода понять, где сколько до идеала скрывается.
