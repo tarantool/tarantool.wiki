@@ -13,26 +13,25 @@
 - [Using debugger](#using-debugger)
   - [Using Lua debugger](#using-lua-debugger)
   - [Using GDB/LLDB with extensions](#using-gdblldb-with-extensions)
-    - LuaJIT-specific
-    - Tarantool-specific
+    - [LuaJIT-specific](#luajit-specific)
+    - [Tarantool-specific](#tarantool-specific)
 - [Using network sniffing](#using-network-sniffing)
   - Wireshark
   - Tcpdump
 - [Using profiling](#using-profiling)
   - [Poor man's profiler](#poor-mans-profiler)
-  - jit.p
-  - Sysprof
-  - Memprof
+  - [jit.p](#jitp)
+  - [Sysprof](#sysprof)
+  - [Memprof](#memprof)
   - perf
   - gperftools
-  - TODO
 - [LuaJIT](#luajit)
   - [General Recommendations](#general-recommendations-1)
   - [Using logging](#using-logging-1)
+  - [Using debugger](#luajit-specific)
   - [Component localisation](#component-localisation)
   - [Debug build](#debug-build)
   - [Reducing test case](#reducing-test-case)
-  - [TODO](#todo-1)
 - [References](#references)
 
 ## General Recommendations
@@ -901,6 +900,10 @@ is it reproduced on the latest version of tarantool's luajit and upstream luajit
 
 Sorry for the shameless plug, but I use [luatrace](http://github.com/geoffleyland/luatrace) to find unused code that can (possibly) be removed, again reducing the size of the test case. Run `lua -luatrace.profile <file.lua>` and look at `annotated-source.txt` - you’ll see which lines aren’t executed. Of course not all unused code can be removed.
 
+- TODO: https://staff.fnwi.uva.nl/h.vandermeer/docs/lua/luajit/luajit_debug.html
+- TODO: https://blast.hk/moonloader/luajit/ext_profiler.html
+- TODO: https://github.com/geoffleyland/luatrace
+
 ### Using logging
 
 Don’t use `print`!
@@ -999,12 +1002,6 @@ $ creduce interestingness.sh crash.lua
 **formatting**
 
 Use [LuaFormatter](https://github.com/Koihik/LuaFormatter) or any other tool to format reduced Lua code.
-
-### TODO
-
-- https://staff.fnwi.uva.nl/h.vandermeer/docs/lua/luajit/luajit_debug.html
-- https://blast.hk/moonloader/luajit/ext_profiler.html
-- https://github.com/geoffleyland/luatrace
 
 ## References
 
