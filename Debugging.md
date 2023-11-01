@@ -1001,7 +1001,7 @@ $ creduce interestingness.sh crash.lua
 
 **formatting**
 
-Use [LuaFormatter](https://github.com/Koihik/LuaFormatter) or any other tool to format reduced Lua code.
+Use [LuaFormatter](https://github.com/Koihik/LuaFormatter), [StyLua](https://github.com/JohnnyMorganz/StyLua) or any other tool to format reduced Lua code.
 
 ## References
 
