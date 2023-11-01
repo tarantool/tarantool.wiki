@@ -856,21 +856,43 @@ See notes about `jit.p` in [Tarantool Documentation](https://www.tarantool.io/en
 
 ### Sysprof
 
+The default profiling options for LuaJIT are not fine enough to get an understanding of performance. For example, `perf` only able to show host stack, so all the Lua calls are seen as single `pcall`. Oppositely, the `jit.p` module provided with LuaJIT is not able to give any information about the host stack. Here comes the sysprof: it is able to capture both guest and host stacks simultaneously, along with virtual machine states.
+
+Sysprof has the following Lua API:
+
 ```lua
-misc.sysprof.start{
-  mode = 'C', 
-  interval = 10,
-  path = 'file.bin',
-}
-
-payload()
-
+misc.sysprof.start(opts)
 misc.sysprof.stop()
-
-counters = misc.sysprof.report()
+misc.sysprof.report()
 ```
 
-See https://habr.com/ru/companies/vk/articles/758128/
+First two functions return boolean `res` and `err`, which is `nil` on success and contains an error message on failure.
+
+`misc.sysprof.report` returns a Lua table with counters.
+
+Parameter `opts` for the `misc.sysprof.start` can contain the following parameters:
+
+```
+{
+  mode = 'D'/'L'/'C', -- 'D' = DEFAULT, 'L' = LEAF, 'C' = CALLGRAPH
+  interval = 10, -- sampling interval in msec.
+  path = '/path/to/file' -- location to store profile data.
+}
+```
+
+where `mode` MUST be provided always, `interval` and `path` are optional. The default interval is 10 msec, `path` -- `sysprof.bin`.
+
+The default profile data parser is provided. Its output is `flamegraph.pl`-suitable, so one can do this:
+
+```
+$ luajit-parse-sysprof /path/to/profile/data > tmp
+$ flamegraph.pl tmp > graph.svg
+```
+
+See also:
+
+- [Document the LuaJIT platform profiler](https://github.com/tarantool/doc/issues/2587)
+- [Как профилировать, когда perf видит не все](https://habr.com/ru/companies/vk/articles/758128/)
 
 ### Memprof
 
