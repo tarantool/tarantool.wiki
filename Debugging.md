@@ -19,7 +19,7 @@
   - Wireshark
   - Tcpdump
 - [Using profiling](#using-profiling)
-  - Poor man's profiler
+  - [Poor man's profiler](#poor-mans-profiler)
   - jit.p
   - Sysprof
   - Memprof
@@ -692,7 +692,7 @@ To use tcpdump with IPROTO support one need to build tcpdump with applied [patch
 
 #### C
 
-These receipts are described in [Tarantool Documentation](https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#poor-mans-profilers).
+Note that these receipts are described in [Tarantool Documentation](https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#poor-mans-profilers).
 
 ```
 pstack <pid>
@@ -838,9 +838,13 @@ LuaJIT has a builtin [profiler](https://luajit.org/ext_profiler.html
 
 Note: Sampling works for both interpreted and JIT-compiled code. The results for JIT-compiled code may sometimes be surprising. LuaJIT heavily optimizes and inlines Lua code — there's no simple one-to-one correspondence between source code lines and the sampled machine code.
 
-- `require('jit.p').start('f', 'profile.txt')`
-- <generate workload>
-- `require('jit.p').stop()`
+```lua
+require('jit.p').start('f', 'profile.txt')
+
+<generate workload>
+
+require('jit.p').stop()
+```
 
 It is possible to generate flamegraph using bundled profiler:
 
