@@ -493,6 +493,80 @@ Options:
 <snipped>
 ```
 
+For example let's look at the list of engines (`-f id,name` is used to reduce the output)
+
+Example: The whole list.
+
+```gdb
+(gdb) tt-list -pretty -f id,name -- engines
+rlist<engine::link> of length 5, ref=*(rlist*)0x55e69a7bb290 = {
+  [0] ((engine*)0x55e69b29ecd0) = {
+    id = 0,
+    name = 0x55e69a3a81df "memtx"
+  },
+  [1] ((engine*)0x55e69b29e640) = {
+    id = 1,
+    name = 0x55e69a3a9c81 "sysview"
+  },
+  [2] ((engine*)0x55e69b29e6e0) = {
+    id = 2,
+    name = 0x55e69a3a9e9a "service"
+  },
+  [3] ((engine*)0x55e69b29e710) = {
+    id = 3,
+    name = 0x55e69a3a9e55 "blackhole"
+  },
+  [4] ((engine*)0x55e69b2a03f0) = {
+    id = 4,
+    name = 0x55e69a3aa095 "vinyl"
+  }
+}
+```
+
+Example: Display entries with the specific id.
+
+```gdb
+(gdb) tt-list -pretty -f id,name -p '$entry->id == 2' -- engines
+rlist<engine::link> of length 5, ref=*(rlist*)0x55e69a7bb290 = {
+  [2] ((engine*)0x55e69b29e6e0) = {
+    id = 2,
+    name = 0x55e69a3a9e9a "service"
+  }
+}
+```
+
+Example: Display entries with the id less than some number.
+
+```gdb
+(gdb) tt-list -pretty -f id,name -p '$entry->id < 2' -- engines
+rlist<engine::link> of length 5, ref=*(rlist*)0x55e69a7bb290 = {
+  [0] ((engine*)0x55e69b29ecd0) = {
+    id = 0,
+    name = 0x55e69a3a81df "memtx"
+  },
+  [1] ((engine*)0x55e69b29e640) = {
+    id = 1,
+    name = 0x55e69a3a9c81 "sysview"
+  }
+}
+```
+
+Example: Display entries with the id greater than some number.
+
+```gdb
+(gdb) tt-list -pretty -f id,name -p '$entry->id > 2' -- engines
+rlist<engine::link> of length 5, ref=*(rlist*)0x55e69a7bb290 = {
+  [3] ((engine*)0x55e69b29e710) = {
+    id = 3,
+    name = 0x55e69a3a9e55 "blackhole"
+  },
+  [4] ((engine*)0x55e69b2a03f0) = {
+    id = 4,
+    name = 0x55e69a3aa095 "vinyl"
+  }
+}
+```
+
 **tt-list-walk**
 
 ```c++
