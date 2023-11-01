@@ -16,8 +16,8 @@
     - [LuaJIT-specific](#luajit-specific)
     - [Tarantool-specific](#tarantool-specific)
 - [Using network sniffing](#using-network-sniffing)
-  - Wireshark
-  - Tcpdump
+  - [Wireshark](#wireshark)
+  - [Tcpdump](#tcpdump)
 - [Using profiling](#using-profiling)
   - [Poor man's profiler](#poor-mans-profiler)
   - [jit.p](#jitp)
