@@ -235,14 +235,20 @@ Note, SMALL allocators poisons deallocated memory regions by certain symbols. It
 There are two debugger extensions: LuaJIT-specific `luajit-gdb.py` and Tarantool-specific `tarantool-gdb.py`.
 NOTE: В ближайшее время расширения `luajit-gdb.py` и `luajit_lldb.py` будут объединены.
 
+These GDB settings are useful on debugging:
+
 ```
 $ cat ~/.gdbinit
 
-# https://stackoverflow.com/a/3176802/1598057
+# Cause GDB to print structures in an indented format with one member per line.
+set print pretty on
 
 set history save on
 set history size unlimited
+
+# Control the removal of duplicate history entries in the command history list.
 set history remove-duplicates 100
+
 set history filename ~/.gdb_history
 ```
 
@@ -680,12 +686,150 @@ To use tcpdump with IPROTO support one need to build tcpdump with applied [patch
 - TODO: `require('fiber').top_enable()`
 - TODO: Большие readahead.
 - TODO: Много таплов в runtime arena.
-- TODO: Ещё можно в ванильном луа включить трейс. Не нашел этого в доке, обошелся этим https://www.lua.org/pil/23.2.html. Еще есть `l` вместо f` — дает `file:lino` вместо названий функций.
 - TODO: Если в Lua не видно явно горячей функции, то тут возможны варианты: bottleneck вообще не там (см. пункт 6) или нагрузка размазана (см. пункт 7).
 
 ### Poor man's profiler
 
-see https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#poor-mans-profilers
+#### C
+
+These receipts are described in [Tarantool Documentation](https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#poor-mans-profilers).
+
+```
+pstack <pid>
+```
+
+To use this tool, first install it with a package manager that comes with your Linux distribution. This command prints an execution stack trace of a running process specified by the PID. You might want to run this command several times in a row to pinpoint the bottleneck that causes the slowdown.
+
+Once installed, say:
+
+```
+$ pstack $(pidof tarantool INSTANCENAME.lua)
+```
+
+Next, say:
+
+```
+$ echo $(pidof tarantool INSTANCENAME.lua)
+```
+
+to show the PID of the Tarantool instance that runs the INSTANCENAME.lua file.
+
+You should get similar output:
+
+```gdb
+Thread 19 (Thread 0x7f09d1bff700 (LWP 24173)):
+#0 0x00007f0a1a5423f2 in ?? () from /lib64/libgomp.so.1
+#1 0x00007f0a1a53fdc0 in ?? () from /lib64/libgomp.so.1
+#2 0x00007f0a1ad5adc5 in start_thread () from /lib64/libpthread.so.0
+#3 0x00007f0a1a050ced in clone () from /lib64/libc.so.6
+Thread 18 (Thread 0x7f09d13fe700 (LWP 24174)):
+#0 0x00007f0a1a5423f2 in ?? () from /lib64/libgomp.so.1
+#1 0x00007f0a1a53fdc0 in ?? () from /lib64/libgomp.so.1
+#2 0x00007f0a1ad5adc5 in start_thread () from /lib64/libpthread.so.0
+#3 0x00007f0a1a050ced in clone () from /lib64/libc.so.6
+<...>
+Thread 2 (Thread 0x7f09c8bfe700 (LWP 24191)):
+#0 0x00007f0a1ad5e6d5 in pthread_cond_wait@@GLIBC_2.3.2 () from /lib64/libpthread.so.0
+#1 0x000000000045d901 in wal_writer_pop(wal_writer*) ()
+#2 0x000000000045db01 in wal_writer_f(__va_list_tag*) ()
+#3 0x0000000000429abc in fiber_cxx_invoke(int (*)(__va_list_tag*), __va_list_tag*) ()
+#4 0x00000000004b52a0 in fiber_loop ()
+#5 0x00000000006099cf in coro_init ()
+Thread 1 (Thread 0x7f0a1c47fd80 (LWP 24172)):
+#0 0x00007f0a1a0512c3 in epoll_wait () from /lib64/libc.so.6
+#1 0x00000000006051c8 in epoll_poll ()
+#2 0x0000000000607533 in ev_run ()
+#3 0x0000000000428e13 in main ()
+
+gdb -ex “bt” -p <pid>
+```
+
+As with `pstack`, the GNU debugger (also known as gdb) needs to be installed before you can start using it. Your Linux package manager can help you with that.
+
+Once the debugger is installed, say:
+```
+$ gdb -ex "set pagination 0" -ex "thread apply all bt" --batch -p $(pidof tarantool INSTANCENAME.lua)
+```
+
+Next, say:
+```
+$ echo $(pidof tarantool INSTANCENAME.lua)
+```
+to show the PID of the Tarantool instance that runs the INSTANCENAME.lua file.
+
+After using the debugger, your console output should look like this:
+
+```gdb
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+<snipped>
+
+Thread 1 (Thread 0x7f72289ba940 (LWP 20535)):
+#0 _int_malloc (av=av@entry=0x7f7226e0eb20 <main_arena>, bytes=bytes@entry=504) at malloc.c:3697
+#1 0x00007f7226acf21a in __libc_calloc (n=<optimized out>, elem_size=<optimized out>) at malloc.c:3234
+#2 0x00000000004631f8 in vy_merge_iterator_reserve (capacity=3, itr=0x7f72264af9e0) at /usr/src/tarantool/src/box/vinyl.c:7629
+#3 vy_merge_iterator_add (itr=itr@entry=0x7f72264af9e0, is_mutable=is_mutable@entry=true, belong_range=belong_range@entry=false) at /usr/src/tarantool/src/box/vinyl.c:7660
+#4 0x00000000004703df in vy_read_iterator_add_mem (itr=0x7f72264af990) at /usr/src/tarantool/src/box/vinyl.c:8387
+#5 vy_read_iterator_use_range (itr=0x7f72264af990) at /usr/src/tarantool/src/box/vinyl.c:8453
+#6 0x000000000047657d in vy_read_iterator_start (itr=<optimized out>) at /usr/src/tarantool/src/box/vinyl.c:8501
+#7 0x00000000004766b5 in vy_read_iterator_next (itr=itr@entry=0x7f72264af990, result=result@entry=0x7f72264afad8) at /usr/src/tarantool/src/box/vinyl.c:8592
+#8 0x000000000047689d in vy_index_get (tx=tx@entry=0x7f7226468158, index=index@entry=0x2563860, key=<optimized out>, part_count=<optimized out>, result=result@entry=0x7f72264afad8) at /usr/src/tarantool/src/box/vinyl.c:5705
+#9 0x0000000000477601 in vy_replace_impl (request=<optimized out>, request=<optimized out>, stmt=0x7f72265a7150, space=0x2567ea0, tx=0x7f7226468158) at /usr/src/tarantool/src/box/vinyl.c:5920
+#10 vy_replace (tx=0x7f7226468158, stmt=stmt@entry=0x7f72265a7150, space=0x2567ea0, request=<optimized out>) at /usr/src/tarantool/src/box/vinyl.c:6608
+#11 0x00000000004615a9 in VinylSpace::executeReplace (this=<optimized out>, txn=<optimized out>, space=<optimized out>, request=<optimized out>) at /usr/src/tarantool/src/box/vinyl_space.cc:108
+#12 0x00000000004bd723 in process_rw (request=request@entry=0x7f72265a70f8, space=space@entry=0x2567ea0, result=result@entry=0x7f72264afbc8) at /usr/src/tarantool/src/box/box.cc:182
+#13 0x00000000004bed48 in box_process1 (request=0x7f72265a70f8, result=result@entry=0x7f72264afbc8) at /usr/src/tarantool/src/box/box.cc:700
+#14 0x00000000004bf389 in box_replace (space_id=space_id@entry=513, tuple=<optimized out>, tuple_end=<optimized out>, result=result@entry=0x7f72264afbc8) at /usr/src/tarantool/src/box/box.cc:754
+#15 0x00000000004d72f8 in lbox_replace (L=0x413c5780) at /usr/src/tarantool/src/box/lua/index.c:72
+#16 0x000000000050f317 in lj_BC_FUNCC ()
+#17 0x00000000004d37c7 in execute_lua_call (L=0x413c5780) at /usr/src/tarantool/src/box/lua/call.c:282
+#18 0x000000000050f317 in lj_BC_FUNCC ()
+#19 0x0000000000529c7b in lua_cpcall ()
+#20 0x00000000004f6aa3 in luaT_cpcall (L=L@entry=0x413c5780, func=func@entry=0x4d36d0 <execute_lua_call>, ud=ud@entry=0x7f72264afde0) at /usr/src/tarantool/src/lua/utils.c:962
+#21 0x00000000004d3fe7 in box_process_lua (handler=0x4d36d0 <execute_lua_call>, out=out@entry=0x7f7213020600, request=request@entry=0x413c5780) at /usr/src/tarantool/src/box/lua/call.c:382
+#22 box_lua_call (request=request@entry=0x7f72130401d8, out=out@entry=0x7f7213020600) at /usr/src/tarantool/src/box/lua/call.c:405
+#23 0x00000000004c0f27 in box_process_call (request=request@entry=0x7f72130401d8, out=out@entry=0x7f7213020600) at /usr/src/tarantool/src/box/box.cc:1074
+#24 0x000000000041326c in tx_process_misc (m=0x7f7213040170) at /usr/src/tarantool/src/box/iproto.cc:942
+#25 0x0000000000504554 in cmsg_deliver (msg=0x7f7213040170) at /usr/src/tarantool/src/cbus.c:302
+#26 0x0000000000504c2e in fiber_pool_f (ap=<error reading variable: value has been optimized out>) at /usr/src/tarantool/src/fiber_pool.c:64
+#27 0x000000000041122c in fiber_cxx_invoke(fiber_func, typedef __va_list_tag __va_list_tag *) (f=<optimized out>, ap=<optimized out>) at /usr/src/tarantool/src/fiber.h:645
+#28 0x00000000005011a0 in fiber_loop (data=<optimized out>) at /usr/src/tarantool/src/fiber.c:641
+#29 0x0000000000688fbf in coro_init () at /usr/src/tarantool/third_party/coro/coro.c:110
+```
+
+Run the debugger in a loop a few times to collect enough samples for making conclusions about why Tarantool demonstrates suboptimal performance. Use the following script:
+
+```
+$ rm -f stack-trace.txt
+$ watch -n 0.5 "gdb -ex 'set pagination 0' -ex 'thread apply all bt' --batch -p $(pidof tarantool INSTANCENAME.lua) | tee -a stack-trace.txt"
+```
+Structurally and functionally, this script is very similar to the one used with `fiber.info()` above.
+
+**Warning**: Use the poor man’s profilers with caution: each time they attach to a running process, this stops the process execution for about a second, which may leave a serious footprint in high-load services.
+
+#### Lua
+
+"Programming in Lua" describes hooks mechanism in debug library:
+
+> The hook mechanism of the `debug` library allows us to register a function that will be called at specific events as your program runs. There are four kinds of events that can trigger a hook: `call` events happen every time Lua calls a function; `return` events happen every time a function returns; `line` events happen when Lua starts executing a new line of code; and `count` events happen after a given number of instructions. Lua calls hooks with a single argument, a string describing the event that generated the call: "call", "return", "line", or "count". Moreover, for line events, it also passes a second argument, the new line number. We can always use `debug.getinfo` to get more information inside a hook.
+
+As a simple example, the following code installs a primitive tracer, which prints the number of each new line the interpreter executes:
+
+```lua
+debug.sethook(print, "l")
+```
+
+It simply installs print as the hook function and instructs Lua to call it only at line events. A more elaborated tracer can use getinfo to add the current file name to the trace: 
+
+```lua
+function trace (event, line)
+    local s = debug.getinfo(2).short_src
+    print(s .. ":" .. line)
+end
+    
+debug.sethook(trace, "l")
+```
 
 ### jit.p
 
@@ -708,6 +852,20 @@ It is possible to generate flamegraph using bundled profiler:
 See notes about `jit.p` in [Tarantool Documentation](https://www.tarantool.io/en/doc/latest/book/admin/server_introspection/#jit-p).
 
 ### Sysprof
+
+```lua
+misc.sysprof.start{
+  mode = 'C', 
+  interval = 10,
+  path = 'file.bin',
+}
+
+payload()
+
+misc.sysprof.stop()
+
+counters = misc.sysprof.report()
+```
 
 See https://habr.com/ru/companies/vk/articles/758128/
 
