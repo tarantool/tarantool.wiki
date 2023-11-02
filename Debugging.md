@@ -102,7 +102,7 @@ Enabling verbose mode in third party components:
 
 **Curl**
 
-Note that CMake build does not allow build curl and libcurl debug enabled, see [docs/INSTALL.cmake](https://github.com/curl/curl/blob/master/docs/INSTALL.cmake). However, consider options below for enabling verbose mode in libcurl:
+Consider options below for enabling verbose mode in libcurl:
 
 - [curl_global_trace](https://curl.se/libcurl/c/curl_global_trace.html);
 - [CURLOPT_VERBOSE](https://curl.se/libcurl/c/CURLOPT_VERBOSE.html) (could be enabled in Lua: `require('http.client').new():request(method, url, body, { verbose=true })`, see [documentation](https://www.tarantool.io/en/doc/latest/reference/reference_lua/http/#lua-data.request_options.verbose));
@@ -111,6 +111,12 @@ Note that CMake build does not allow build curl and libcurl debug enabled, see [
 ## Using debug build
 
 A weird someone-breaks-a-memory problem may be caught early on some assertion in the Debug build. Our packages are built with `-DCMAKE_BUILD_TYPE=RelWithDebInfo`: it has debugging info, but has no assertions and built with `-O2`. Debug mode could be enabled with `-DCMAKE_BUILD_TYPE=Debug`. Use debug build for a module if the problem may be there.
+
+Enabling debug mode in third party components:
+
+**Curl**
+
+Note that CMake build does not allow build curl and libcurl debug enabled, see [docs/INSTALL.cmake](https://github.com/curl/curl/blob/master/docs/INSTALL.cmake). However, `CMAKE_BUILD_TYPE=Debug` has worked for me.
 
 ## Using Address Sanitizer/Valgrind
 
