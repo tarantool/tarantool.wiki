@@ -6,6 +6,9 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[07b3cd3c](https://github.com/LuaJIT/LuaJIT/commit/07b3cd3c)|Check for upvalue state transition in IR_UREFO.|[lj-1085](https://github.com/LuaJIT/LuaJIT/issues/1085)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1085#issue-1900710308)||
+|[d133d67c](https://github.com/LuaJIT/LuaJIT/commit/d133d67c)|x64: Properly fix __call metamethod return dispatch.|[lj-1110](https://github.com/LuaJIT/LuaJIT/issues/1110)|x64|any|||
+|[f2e955da](https://github.com/LuaJIT/LuaJIT/commit/f2e955da)|Windows/x86: _BitScan*64 are only available on 64 bit archs.|[lj-1109](https://github.com/LuaJIT/LuaJIT/issues/1109)|x86|Windows|||
 |[e826d0c1](https://github.com/LuaJIT/LuaJIT/commit/e826d0c1)|Add 'cc' file type for saving bytecode.|[lj-1105](https://github.com/LuaJIT/LuaJIT/issues/1105)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1105#issue-1941772117)||
 |[4eb47df6](https://github.com/LuaJIT/LuaJIT/commit/4eb47df6)|FFI/Windows: Fix type declaration for int64_t and uint64_t.|[lj-1106](https://github.com/LuaJIT/LuaJIT/issues/1106)|any|Windows|||
 |[db944b2b](https://github.com/LuaJIT/LuaJIT/commit/db944b2b)|FFI: Fix dangling reference to CType in carith_checkarg().|[lj-1108](https://github.com/LuaJIT/LuaJIT/issues/1108)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1108#issue-1954606228)||
