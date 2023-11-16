@@ -6,6 +6,13 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[43d0a191](https://github.com/LuaJIT/LuaJIT/commit/43d0a191)|Fix last commit.|[lj-1117](https://github.com/LuaJIT/LuaJIT/issues/1117)|x86/x64|any|||
+|[64472364](https://github.com/LuaJIT/LuaJIT/commit/64472364)|x86/x64: Don't fuse loads across IR_NEWREF.|[lj-1117](https://github.com/LuaJIT/LuaJIT/issues/1117)|x86/x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1117#issuecomment-1808007700)||
+|[113a168b](https://github.com/LuaJIT/LuaJIT/commit/113a168b)|Improve last commit.|[lj-1117](https://github.com/LuaJIT/LuaJIT/issues/1117)|x86/x64|any|||
+|[45c88b79](https://github.com/LuaJIT/LuaJIT/commit/45c88b79)|x86/x64: Don't fuse loads across table.clear.|[lj-1117](https://github.com/LuaJIT/LuaJIT/issues/1117)|x86/x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1117#issue-1989422213)||
+|[d854d00c](https://github.com/LuaJIT/LuaJIT/commit/d854d00c)|x86/x64: Add more red zone checks to assembler backend.|[lj-1116](https://github.com/LuaJIT/LuaJIT/issues/1116)|x86/x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1116#issue-1986074642)||
+|[a4c16404](https://github.com/LuaJIT/LuaJIT/commit/a4c16404)|Add stack check to pcall/xpcall.|[lj-1048](https://github.com/LuaJIT/LuaJIT/issues/1048)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1048#issuecomment-1794518802)||
+|[65c84939](https://github.com/LuaJIT/LuaJIT/commit/65c84939)|Invalidate SCEV entry when returning to lower frame.|[lj-1115](https://github.com/LuaJIT/LuaJIT/pull/1115)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/1115#issue-1984567139)||
 |[433d7e8d](https://github.com/LuaJIT/LuaJIT/commit/433d7e8d)|FFI: Fix pragma push stack limit check and throw on overflow.|<ul><li>[lj-1114](https://github.com/LuaJIT/LuaJIT/issues/1114)</li><li>[gh-9339](https://github.com/tarantool/tarantool/issues/9339)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1114#issue-1981935616)||
 |[ce2cd617](https://github.com/LuaJIT/LuaJIT/commit/ce2cd617)|ARM64: Fix disassembly of ldp/stp offsets.|[lj-1113](https://github.com/LuaJIT/LuaJIT/issues/1113)|arm64|any|Note: Follow up for [lj-1100](https://github.com/LuaJIT/LuaJIT/issues/1100)||
 |[07b3cd3c](https://github.com/LuaJIT/LuaJIT/commit/07b3cd3c)|Check for upvalue state transition in IR_UREFO.|[lj-1085](https://github.com/LuaJIT/LuaJIT/issues/1085)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1085#issue-1900710308)||
