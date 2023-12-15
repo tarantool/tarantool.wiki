@@ -52,7 +52,11 @@ By default a [failed](https://docs.github.com/en/actions/learn-github-actions/ex
     uses: mxschmitt/action-tmate@v3
 ```
 
+This approach works on Linux workers only.
+
 ### Docker
+
+NOTE: It is a Linux-specific method.
 
 Reproduced locally? If so, nice. If not, whether it reproduces on a given OS or distro? If so, good. `strace` and `gdb` requires `ptrace` capacity of a Docker container: use `docker run --privileged -it blah:blah` (or `--cap-add SYS_PTRACE`). If you setup everything already in a container, but forgot `--privileged`, stop it, add `ptrace` capacity into json, start again.
 
@@ -60,6 +64,39 @@ Reproduced locally? If so, nice. If not, whether it reproduces on a given OS or 
 grep -o CapAdd /var/lib/docker/containers/6b842b1290f5ca4e7b6a46bc6b985a93ab52f70d68804c75cc5c180e113126f8/hostconfig.json`
 CapAdd:["SYS_PTRACE"]
 ```
+
+### QEMU
+
+How to run FreeBSD in QEMU:
+
+FreeBSD project publishes prepared QEMU images in https://download.freebsd.org/releases/VM-IMAGES/.
+
+Download an image and resize it:
+```
+curl -O https://download.freebsd.org/releases/VM-IMAGES/13.2-RELEASE/amd64/Latest/FreeBSD-13.2-RELEASE-amd64.qcow2.xz
+unxz FreeBSD-13.2-RELEASE-amd64.qcow2.xz
+qemu-img resize FreeBSD-13.2-RELEASE-amd64.qcow2 +10G
+```
+
+Run QEMU with image: `qemu-system-x86_64 -enable-kvm -smp 1 -m 2048 -drive file=FreeBSD-13.2-RELEASE-amd64.qcow2,format=qcow2 -enable-kvm -serial mon:stdio -net nic,model=virtio -net user`
+
+Inside FreeBSD guest OS:
+
+```
+login: root
+echo 'console="comconsole"' > /boot/loader.conf
+service growfs onestart
+halt -p
+```
+
+Run QEMU virtual machine again: `qemu-system-x86_64 -enable-kvm -smp 1 -m 2048 -drive file=FreeBSD-13.2-RELEASE-amd64.qcow2,format=qcow2 -enable-kvm -serial mon:stdio -net nic,model=virtio -net user -nographic`
+
+These links are helpful:
+
+- Building Tarantool on FreeBSD: https://www.tarantool.io/en/doc/latest/dev_guide/building_from_source/#building-from-source-freebsd
+- Building Tarantool on FreeBSD: https://github.com/tarantool/tarantool/blob/master/README.FreeBSD
+- https://www.digitalocean.com/community/questions/freebsd-growfs-operation-not-permitted-aka-enlarge-your-partition
+- https://wiki.freebsd.org/QemuRecipes
 
 ## Using Git bisection
 
