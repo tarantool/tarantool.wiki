@@ -17,8 +17,14 @@ Some modules may require additional steps. For example, Curl. Curl has a huge nu
 
 There are two ways for elimination changes in CMake options:
 
-1. review all commits made in new changes
-1. print CMake options with `cmake -L` [^2] before and after module bump and compare outputs
-
+1. review all commits made in new changes (`git lp curl-8_4_0..curl-8_5_0 -- 'CMakeLists.txt'`)
+1. print CMake options with `cmake -L` [^2] before and after module bump and compare outputs:
+```sh
+git checkout curl-8_4_0
+cmake -L > curl-8_4_0
+git checkout curl-8_5_0
+cmake -L > curl-8_5_0
+diff -u curl-8_4_0 curl-8_5_0
+```
 [^1]: https://github.com/orgs/tarantool/repositories?language=&q=&sort=&type=fork
 [^2]: https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-L-A-H
