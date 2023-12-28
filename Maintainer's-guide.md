@@ -14,10 +14,10 @@ The answers are here.
 - [1.10 is stopped](#110-is-stopped)
 - [2.10 is on track](#210-is-on-track)
 - [2.11 is on track](#211-is-on-track)
-- [3.0 is in development](#30-is-in-development)
+- [3.0 is on track](#30-is-on-track)
+- [3.1 is in development](#31-is-in-development)
 - [Release cheatsheet](#release-cheatsheet)
-  - [Release 2.11.1](#release-2111)
-  - [Release 3.0.0-beta1](#release-300-beta1)
+  - [Release 3.0.1](#release-301)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -26,21 +26,23 @@ The answers are here.
 Tarantool evolves in several parallel tracks. A developer looks on it as on
 branches in git. A user sees releases, feature sets and release series.
 
-| Git branch       | Feature set | Latest pre-release | Latest release |
-| ---------------- | ----------- | ------------------ | -------------- |
-| `release/2.10`   | `2.10`      | `2.10.0-rc1`       | `2.10.6`       |
-| `release/2.11`   | `2.11`      | `2.11.0-rc2`       | `2.11.0`       |
-| `master`         | `3.0`       | not yet            | not yet        |
+| Git branch       | Feature set | Latest (pre)release |
+| ---------------- | ----------- | ------------------- |
+| `release/2.10`   | `2.10`      | `2.10.8`            |
+| `release/2.11`   | `2.11`      | `2.11.2`            |
+| `release/3.0`    | `3.0`       | `3.0.0`             |
+| `master`         | `3.1`       | not yet             |
 
 Once we released a particular set of features, we generally shouldn't extend it
 with new features. It gives the simple rule, what kind of patches should go to
 what branches:
 
-| Git branch       | Low-risk bugfixes? | Bugfixes? | New features? | Breaking changes?    |
-| ---------------- | ------------------ | --------- | ------------- | -------------------- |
-| `release/2.10`   | Yes                | No        | No            | No                   |
-| `release/2.11`   | Yes                | Yes       | No            | No                   |
-| `master`         | Yes                | Yes       | Yes           | Yes (don't go crazy) |
+| Git branch       | Low-risk bugfixes? | Bugfixes? | New features? | Breaking changes? |
+| ---------------- | ------------------ | --------- | ------------- | ----------------- |
+| `release/2.10`   | Yes                | No        | No            | No                |
+| `release/2.11`   | Yes                | Yes       | No            | No                |
+| `release/3.0`    | Yes                | Yes       | No            | No                |
+| `master`         | Yes                | Yes       | Yes           | No                |
 
 Qualifying a bugfix as low-risk is in responsibility of CTO and the Product
 Team.
@@ -60,25 +62,27 @@ We push low-risk bugfixes here after CTO and the Product Team approve.
 
 We push bugfixes here.
 
-## 3.0 is in development
+## 3.0 is on track
+
+We push bugfixes here.
+
+## 3.1 is in development
 
 Features and bugfixes go here.
 
+No breaking changes.
+
 ## Release cheatsheet
 
-### Release 2.11.1
+### Release 3.0.1
 
-* Checkout the latest `release/2.11` commit.
-* [Generate][generate-changelog] `changelogs/2.11.1.md`.
+* Checkout the latest `release/3.0` commit.
+* [Generate][generate-changelog] `changelogs/3.0.1.md`.
 * `rm changelogs/unreleased/*.md`.
-* Push annotated tag `2.11.1`.
-* Release `2.11.1` on [GitHub][github-releases].
+* Push annotated tag `3.0.1`.
+* Release `3.0.1` on [GitHub][github-releases].
 * Notify the Infrastructure Team.
 * Update the 'Latest release' column in the table in this document.
-
-### Release 3.0.0-beta1
-
-TBD
 
 [generate-changelog]: https://github.com/tarantool/tarantool/blob/master/doc/changelogs.md#generate-changelog-file
 [github-releases]: https://github.com/tarantool/tarantool/releases
