@@ -19,6 +19,7 @@
     * [NIY](LuaJIT-Not-Yet-Implemented)
     * [Optimizations](LuaJIT-Optimizations)
     * [Allocation Sinking Optimization](LuaJIT-Allocation-Sinking-Optimization)
+    * [LuaJIT function inlining](LuaJIT-function-inlining)
     * [EBNF](The-Complete-Syntax-of-LuaJIT)
   * [LuaJIT backporting guidelines](LuaJIT-backporting-guidelines)
   * [Vanilla LuaJIT sync status](Vanilla-LuaJIT-sync-status)
