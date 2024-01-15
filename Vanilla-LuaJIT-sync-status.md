@@ -6,7 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
-|[c525bcb9](https://github.com/LuaJIT/LuaJIT/commit/c525bcb9)|DynASM/x86: Allow [&expr] operand.|[lj-1133](https://github.com/LuaJIT/LuaJIT/pull/1138)|x86/x64|any|||
+|[c525bcb9](https://github.com/LuaJIT/LuaJIT/commit/c525bcb9)|DynASM/x86: Allow [&expr] operand.|[lj-1138](https://github.com/LuaJIT/LuaJIT/pull/1138)|x86/x64|any|||
 |[65853056](https://github.com/LuaJIT/LuaJIT/commit/65853056)|Check for IR_HREF vs. IR_HREFK aliasing in non-nil store check.|[lj-1133](https://github.com/LuaJIT/LuaJIT/issues/1133)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1133#issue-2036473876)||
 |[7dbe5459](https://github.com/LuaJIT/LuaJIT/commit/7dbe5459)|Respect jit.off() on pending trace exit.|[lj-1134](https://github.com/LuaJIT/LuaJIT/issues/1134)|any|any|[lj-1134](https://github.com/LuaJIT/LuaJIT/issues/1134#issue-2037230957)||
 |[c42c62e7](https://github.com/LuaJIT/LuaJIT/commit/c42c62e7)|Simplify handling of instable types in TNEW/TDUP load forwarding.|[lj-994](https://github.com/LuaJIT/LuaJIT/issues/994)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/994#issuecomment-1851032982)||
