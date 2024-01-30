@@ -6,6 +6,11 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[343ce0ed](https://github.com/LuaJIT/LuaJIT/commit/343ce0ed)|Fix zero stripping in %g number formatting.|[lj-1149](https://github.com/LuaJIT/LuaJIT/issues/1149)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1149#issue-2099978692)||
+|[85b4fed0](https://github.com/LuaJIT/LuaJIT/commit/85b4fed0)|Fix unsinking of IR_FSTORE for NULL metatable.|[lj-1147](https://github.com/LuaJIT/LuaJIT/issues/1147)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1147#issue-2095919158)||
+|[3ca0a807](https://github.com/LuaJIT/LuaJIT/commit/3ca0a807)|DynASM/x86: Add endbr instruction.|<ul><li>[lj-1143](https://github.com/LuaJIT/LuaJIT/pull/1143)</li><li>[lj-1142](https://github.com/LuaJIT/LuaJIT/pull/1142)</li></ul>|x86/x64|any|||
+|[2f35cb45](https://github.com/LuaJIT/LuaJIT/commit/2f35cb45)|MIPS64 R2/R6: Fix FP to integer conversions.|[lj-1146](https://github.com/LuaJIT/LuaJIT/issues/1146)|mips|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1146#issue-2069151428)||
+|[4b90f6c4](https://github.com/LuaJIT/LuaJIT/commit/4b90f6c4)|Add cross-32/64 bit and deterministic bytecode generation.|<ul><li>[lj-993](https://github.com/LuaJIT/LuaJIT/issues/993)</li><li>[lj-1008](https://github.com/LuaJIT/LuaJIT/issues/1008)</li></ul>|any|any|||
 |[c525bcb9](https://github.com/LuaJIT/LuaJIT/commit/c525bcb9)|DynASM/x86: Allow [&expr] operand.|[lj-1138](https://github.com/LuaJIT/LuaJIT/pull/1138)|x86/x64|any|||
 |[65853056](https://github.com/LuaJIT/LuaJIT/commit/65853056)|Check for IR_HREF vs. IR_HREFK aliasing in non-nil store check.|[lj-1133](https://github.com/LuaJIT/LuaJIT/issues/1133)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1133#issue-2036473876)||
 |[7dbe5459](https://github.com/LuaJIT/LuaJIT/commit/7dbe5459)|Respect jit.off() on pending trace exit.|[lj-1134](https://github.com/LuaJIT/LuaJIT/issues/1134)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1134#issue-2037230957)||
