@@ -6,6 +6,10 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[defe61a5](https://github.com/LuaJIT/LuaJIT/commit/defe61a5)|Rework stack overflow handling.|[lj-1152](https://github.com/LuaJIT/LuaJIT/issues/1152)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1152#issuecomment-1922461739)||
+|[9cdd5a94](https://github.com/LuaJIT/LuaJIT/commit/9cdd5a94)|Preserve keys with dynamic values in template tables when saving bytecode.|[lj-1155](https://github.com/LuaJIT/LuaJIT/issues/1155)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1155#issue-2109838349)||
+|[14987af8](https://github.com/LuaJIT/LuaJIT/commit/14987af8)|Prevent include of luajit_rolling.h.|[lj-1145](https://github.com/LuaJIT/LuaJIT/pull/1145)|any|any|||
+|[e6c0ade9](https://github.com/LuaJIT/LuaJIT/commit/e6c0ade9)|Fix documentation bug about '\z' string escape.||any|any|||
 |[343ce0ed](https://github.com/LuaJIT/LuaJIT/commit/343ce0ed)|Fix zero stripping in %g number formatting.|[lj-1149](https://github.com/LuaJIT/LuaJIT/issues/1149)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1149#issue-2099978692)||
 |[85b4fed0](https://github.com/LuaJIT/LuaJIT/commit/85b4fed0)|Fix unsinking of IR_FSTORE for NULL metatable.|[lj-1147](https://github.com/LuaJIT/LuaJIT/issues/1147)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1147#issue-2095919158)||
 |[3ca0a807](https://github.com/LuaJIT/LuaJIT/commit/3ca0a807)|DynASM/x86: Add endbr instruction.|<ul><li>[lj-1143](https://github.com/LuaJIT/LuaJIT/pull/1143)</li><li>[lj-1142](https://github.com/LuaJIT/LuaJIT/pull/1142)</li></ul>|x86/x64|any|||
