@@ -6,6 +6,12 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[d06beb04](https://github.com/LuaJIT/LuaJIT/commit/d06beb04)|Handle all types of errors during trace stitching.|<ul><li>[lj-720](https://github.com/LuaJIT/LuaJIT/pull/720)</li><li>[lj-1166](https://github.com/LuaJIT/LuaJIT/issues/1166)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1166#issue-2149063194)||
+|[bcc5125a](https://github.com/LuaJIT/LuaJIT/commit/bcc5125a)|Fix recording of __concat metamethod.|[lj-1164](https://github.com/LuaJIT/LuaJIT/issues/1164)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1164#issue-2144308311)||
+|[cae36118](https://github.com/LuaJIT/LuaJIT/commit/cae36118)|Prevent down-recursion for side traces.|[lj-1169](https://github.com/LuaJIT/LuaJIT/issues/1169)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1169#issue-2163499556)||
+|[302366a3](https://github.com/LuaJIT/LuaJIT/commit/302366a3)|Check frame size limit before returning to a lower frame.|[lj-1173](https://github.com/LuaJIT/LuaJIT/issues/1173)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1173#issue-2176057964)||
+|[dda1ac27](https://github.com/LuaJIT/LuaJIT/commit/dda1ac27)|FFI: Treat cdata finalizer table as a GC root.|[lj-1168](https://github.com/LuaJIT/LuaJIT/issues/1168)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1168#issue-2157268069)||
+|[88ed9fdb](https://github.com/LuaJIT/LuaJIT/commit/88ed9fdb)|Handle stack reallocation in debug.setmetatable() and lua_setmetatable().|[lj-1172](https://github.com/LuaJIT/LuaJIT/issues/1172)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1172#issue-2166267868)||
 |[defe61a5](https://github.com/LuaJIT/LuaJIT/commit/defe61a5)|Rework stack overflow handling.|[lj-1152](https://github.com/LuaJIT/LuaJIT/issues/1152)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1152#issuecomment-1922461739)||
 |[9cdd5a94](https://github.com/LuaJIT/LuaJIT/commit/9cdd5a94)|Preserve keys with dynamic values in template tables when saving bytecode.|[lj-1155](https://github.com/LuaJIT/LuaJIT/issues/1155)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1155#issue-2109838349)||
 |[14987af8](https://github.com/LuaJIT/LuaJIT/commit/14987af8)|Prevent include of luajit_rolling.h.|[lj-1145](https://github.com/LuaJIT/LuaJIT/pull/1145)|any|any|||
