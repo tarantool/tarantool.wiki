@@ -7,7 +7,7 @@ with output put to the top of the table.
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
 |[9b5e837a](https://github.com/LuaJIT/LuaJIT/commit/9b5e837a)|Fix segment release check in internal memory allocator.|<ul><li>[lj-1157](https://github.com/LuaJIT/LuaJIT/issues/1157)</li><li>[lj-1179](https://github.com/LuaJIT/LuaJIT/issues/1179)</li></ul>|any|any|||
-|[d032c637](https://github.com/LuaJIT/LuaJIT/commit/d032c637)|Fix compiler warning.||any|any|||
+|[d032c637](https://github.com/LuaJIT/LuaJIT/commit/d032c637)|Fix compiler warning.||arm64|any|||
 |[f5affaa6](https://github.com/LuaJIT/LuaJIT/commit/f5affaa6)|FFI: Turn FFI finalizer table into a proper GC root.|[lj-1168](https://github.com/LuaJIT/LuaJIT/issues/1168)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1168#issuecomment-1997684382)||
 |[7110b935](https://github.com/LuaJIT/LuaJIT/commit/7110b935)|OSX/iOS: Always generate 64 bit non-FAT Mach-O object files.|[lj-1181](https://github.com/LuaJIT/LuaJIT/issues/1181)|any|OSX|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1181#issue-2202788411)||
 |[d2fe2a6d](https://github.com/LuaJIT/LuaJIT/commit/d2fe2a6d)|Show name of NYI bytecode in -jv and -jdump.|[lj-1176](https://github.com/LuaJIT/LuaJIT/issues/1176)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1176#issue-2188526968)||
