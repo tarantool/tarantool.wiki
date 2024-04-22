@@ -6,6 +6,13 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[9b5e837a](https://github.com/LuaJIT/LuaJIT/commit/9b5e837a)|Fix segment release check in internal memory allocator.|<ul><li>[lj-1157](https://github.com/LuaJIT/LuaJIT/issues/1157)</li><li>[lj-1179](https://github.com/LuaJIT/LuaJIT/issues/1179)</li></ul>|any|any|||
+|[d032c637](https://github.com/LuaJIT/LuaJIT/commit/d032c637)|Fix compiler warning.||any|any|||
+|[f5affaa6](https://github.com/LuaJIT/LuaJIT/commit/f5affaa6)|FFI: Turn FFI finalizer table into a proper GC root.|[lj-1168](https://github.com/LuaJIT/LuaJIT/issues/1168)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1168#issuecomment-1997684382)||
+|[7110b935](https://github.com/LuaJIT/LuaJIT/commit/7110b935)|OSX/iOS: Always generate 64 bit non-FAT Mach-O object files.|[lj-1181](https://github.com/LuaJIT/LuaJIT/issues/1181)|any|OSX|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1181#issue-2202788411)||
+|[d2fe2a6d](https://github.com/LuaJIT/LuaJIT/commit/d2fe2a6d)|Show name of NYI bytecode in -jv and -jdump.|[lj-1176](https://github.com/LuaJIT/LuaJIT/issues/1176)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1176#issue-2188526968)||
+|[b8b49bf3](https://github.com/LuaJIT/LuaJIT/commit/b8b49bf3)|Use generic trace error for OOM during trace stitching.|[lj-1166](https://github.com/LuaJIT/LuaJIT/issues/1166)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1166#issue-2149063194)||
+|[243b7682](https://github.com/LuaJIT/LuaJIT/commit/243b7682)|Fix serialization format docs.||any|any|||
 |[d06beb04](https://github.com/LuaJIT/LuaJIT/commit/d06beb04)|Handle all types of errors during trace stitching.|<ul><li>[lj-720](https://github.com/LuaJIT/LuaJIT/pull/720)</li><li>[lj-1166](https://github.com/LuaJIT/LuaJIT/issues/1166)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1166#issue-2149063194)||
 |[bcc5125a](https://github.com/LuaJIT/LuaJIT/commit/bcc5125a)|Fix recording of __concat metamethod.|[lj-1164](https://github.com/LuaJIT/LuaJIT/issues/1164)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1164#issue-2144308311)|[958b75d](https://github.com/tarantool/tarantool/commit/958b75d)|
 |[cae36118](https://github.com/LuaJIT/LuaJIT/commit/cae36118)|Prevent down-recursion for side traces.|[lj-1169](https://github.com/LuaJIT/LuaJIT/issues/1169)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1169#issue-2163499556)||
