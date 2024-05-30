@@ -16,7 +16,7 @@
     * [Bytecode](LuaJIT-Bytecodes)
     * [IR](LuaJIT-SSA-IR)
     * [GC](LuaJIT-3.0-new-Garbage-Collector)
-    * [NIY](LuaJIT-Not-Yet-Implemented)
+    * [NYI](LuaJIT-Not-Yet-Implemented)
     * [Optimizations](LuaJIT-Optimizations)
     * [Allocation Sinking Optimization](LuaJIT-Allocation-Sinking-Optimization)
     * [Function inlining Optimization](LuaJIT-function-inlining)
