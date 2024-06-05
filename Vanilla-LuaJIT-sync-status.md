@@ -6,6 +6,14 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[93e87998](https://github.com/LuaJIT/LuaJIT/commit/93e87998)|Update Nintendo Switch build script.|[lj-1214](https://github.com/LuaJIT/LuaJIT/pull/1214)|any|Nintendo Switch|||
+|[4a22050d](https://github.com/LuaJIT/LuaJIT/commit/4a22050d)|Prevent sanitizer warning in snap_restoredata().|[lj-1193](https://github.com/LuaJIT/LuaJIT/issues/1193)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1193#issue-2265424151)||
+|[80c1c65b](https://github.com/LuaJIT/LuaJIT/commit/80c1c65b)|Typo.||any|any|||
+|[4fc48c50](https://github.com/LuaJIT/LuaJIT/commit/4fc48c50)|Limit number of string format elements to compile.|[lj-1203](https://github.com/LuaJIT/LuaJIT/issues/1203)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1203#issuecomment-2131367905)||
+|[a6386bda](https://github.com/LuaJIT/LuaJIT/commit/a6386bda)|FFI: Clarify scalar boxing behavior.|[lj-1216](https://github.com/LuaJIT/LuaJIT/issues/1216)|any|any|||
+|[93981233](https://github.com/LuaJIT/LuaJIT/commit/93981233)|Fix internal link in docs.|[lj-1219](https://github.com/LuaJIT/LuaJIT/issues/1219)|any|any|||
+|[5790d253](https://github.com/LuaJIT/LuaJIT/commit/5790d253)|OSX/iOS: Fix SDK incompatibility.|[lj-1189](https://github.com/LuaJIT/LuaJIT/issues/1189)|any|OSX|||
+|[b3e49873](https://github.com/LuaJIT/LuaJIT/commit/b3e49873)|Windows/MSVC: Cleanup msvcbuild.bat and always generate PDB.|[lj-1127](https://github.com/LuaJIT/LuaJIT/issues/1127)|any|Windows|||
 |[9b5e837a](https://github.com/LuaJIT/LuaJIT/commit/9b5e837a)|Fix segment release check in internal memory allocator.|<ul><li>[lj-1157](https://github.com/LuaJIT/LuaJIT/issues/1157)</li><li>[lj-1179](https://github.com/LuaJIT/LuaJIT/issues/1179)</li></ul>|any|any|||
 |[d032c637](https://github.com/LuaJIT/LuaJIT/commit/d032c637)|Fix compiler warning.||arm64|any|||
 |[f5affaa6](https://github.com/LuaJIT/LuaJIT/commit/f5affaa6)|FFI: Turn FFI finalizer table into a proper GC root.|[lj-1168](https://github.com/LuaJIT/LuaJIT/issues/1168)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1168#issuecomment-1997684382)||
