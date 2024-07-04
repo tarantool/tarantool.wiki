@@ -1,10 +1,10 @@
 ## Recommendations for how to achieve stable results
 
-Authors: Vyacheslav Ryanov, Alexander Turenko, Magomed Kostoev (originally imported from [go-tarantool](https://github.com/tarantool/go-tarantool/commit/976020c610ac34b4789a5e896ceb532e6dac285a)).
+Authors: Vyacheslav Ryanov, Alexander Turenko, Magomed Kostoev, Sergey Bronnikov (originally imported from [go-tarantool](https://github.com/tarantool/go-tarantool/commit/976020c610ac34b4789a5e896ceb532e6dac285a)).
 
 Before any judgments, verify whether results are stable on given host and how large the noise. Run test without changes and look on the report. Several times.
 
-There are a bunch of suggestions how to achieve best results:
+There are a bunch of suggestions how to achieve best results
 - [Kernel command line parameters](#kernel-command-line-parameters):
   - [Disable AMD SMT or Intel Hyperthreading](#disable-amd-smt-or-intel-hyperthreading)
   - [Isolate CPUs for benchmarking](#isolate-cpus-for-benchmarking)
@@ -17,8 +17,11 @@ There are a bunch of suggestions how to achieve best results:
   - [Stabilize the CPU frequency](#stabilize-the-cpu-frequency)
   - [Uncertain: disable ASLR](#uncertain-disable-aslr)
   - [Workload-specific: drop disk caches](#workload-specific-drop-disk-caches)
+  - [Workload-specific: swapiness]
 - [Prepare the OS environment](#prepare-the-os-environment)
-- [Run benchmarks on isolated cores](#run-benchmarks-on-isolated-cores)
+- [Run benchmarks](#run-benchmarks)
+- [Results analysis](#results-analysis)
+- [Resources](#resources)
 
 ### Kernel command line parameters
 
@@ -65,7 +68,7 @@ Parameter: `irqaffinity=0,1,2-3`
 
 Check: `cat /proc/irq/default_smp_affinity`
 
-By default the Linux kernel handles IRQs from various sources on all available CPU cores. The interrupts can come from hardware, like timer or network devices. If we want to run our benchmarks uninterrupted we can offload the IRQ handling out from the isolated CPUs. This can be done by overriding the default IRQ affinity mask: one should specify any cores except the ones he has isolated for benchmarking. For example, if one has isolated CPUs #4, #5, #6 and #7, then he should specify cores #0, #1, #2 and #3 for the IRQ affinity mask, as shown in the example above.
+By default the Linux kernel handles IRQs from various sources on all available CPU cores. The interrupts can come from hardware, like timer or network devices. If we want to run our benchmarks uninterrupted we can offload the IRQ handling out from the isolated CPUs. This can be done by overriding the default IRQ affinity mask: one should specify any cores except the ones he has isolated for benchmarking. For example, if one has isolated CPUs #4, #5, #6 and #7, then he should specify cores #0, #1, #2 and #3 for the IRQ affinity mask, as shown in the example above. This could be done manually with a kernel parameter `irqaffinity` or automatically with [`irqbalance`](https://linux.die.net/man/1/irqbalance).
 
 #### Disable scheduling on single-task isolated CPUs
 
@@ -97,6 +100,13 @@ Some CPUs provide the ability to use 2 megabyte pages. The simple logic suggests
 
 Sadly my experience here is very limited so I can't say for sure yet if this change reduces benchmark jittering.
 
+**NOTE:** It is NOT recommended to use THP for database applications, because databases often have sparse rather than continuous memory access patterns. If high-level memory fragmentation is serious, a higher latency will occur when THP pages are allocated. If the direct compaction is enabled for THP, the CPU usage will surge. Therefore, it is recommended to disable THP:
+
+```
+echo never > /sys/kernel/mm/transparent_hugepage/enabled
+echo never > /sys/kernel/mm/transparent_hugepage/defrag
+```
+
 #### Even more uncertain: disable x86 machine check and soft/hard lockup detection
 
 Parameter: `nomce nowatchdog`
@@ -114,9 +124,9 @@ If a user has a good cooling system installed on his machine the CPU has a room 
 
 #### Stabilize the CPU frequency
 
-Command: `echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor`
+Command: `echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor` or `cpupower frequency-set --governor performance`
 
-The modern CPU frequency is not fixed and can change over time depending on the workload the user generates. In order to stabilize benchmarks the CPU scaling can be disabled, this can be done on both AMD and Intel by using the standard `sysfs` interface. In case if the default CPU frequency is too high for the cooling system the frequency can be limited using another standard sysfs inerface:
+The modern CPU frequency is not fixed and can change over time depending on the workload the user generates. In order to stabilize benchmarks the CPU scaling can be disabled, this can be done on both AMD and Intel by using the standard `sysfs` interface. In case if the default CPU frequency is too high for the cooling system the frequency can be limited using another standard `sysfs` inerface:
 1. Get the list of available frequences: `cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies`
 2. Set one of the frequences to required CPUs: `echo 1000000 | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq`
 
@@ -136,12 +146,23 @@ Linux kernel provides an interface to drop file system caches. This interface ca
 
 Not sure how can this feature be used for benchmarking since I have no experience with this, please feel free to provide additional information.
 
+#### Workload-specific: Swappiness
+
+Command: `sysctl vm.swappiness=10`
+
+A value from 0 to 100 which controls the degree to which the system favors anonymous memory or the page cache. A high value improves file-system performance, while aggressively swapping less active processes out of physical memory. A low value avoids swapping processes out of memory, which usually decreases latency, at the cost of I/O performance. The default value is 60. 
+
+A low swappiness value is recommended for database workloads. For example, for Oracle databases, Red Hat recommends a swappiness value of 10.
+
+`vm.swappiness=10`
+
 ### Prepare the OS environment
 
 There's a lot of sources of noise in a running system. One has two ways to work this out:
 1. Manual process management:
    * Close all background applications, especially web browser. Look at `top` (`htop`, `atop`, ...) and if something bubbles there, close it.
    * Disable cron daemon.
+   * Reduce a number of kernel background processes might reduce the noise. This can be accomplished by booting in `single-user`/`recovery` mode.
 2. Use hand-written initialization program that will run nothing but benchmarks. One option is to run bash with specific init-script:
    - Write the `init.c` program that simply runs bash with custom init script.
      ```C
@@ -173,11 +194,36 @@ There's a lot of sources of noise in a running system. One has two ways to work 
    - Reboot the system.
    - Now you have a system that has nothing running on it excepting bash and everything you run by your own hand. The drawback is no network working here. Please feel free to update the section on how to configure the internet in this mode.
 
-### Run benchmarks on isolated cores
+### Results analysis
+
+Tarantool microbenchmarks that placed to perf/ directory uses Google Benchmark output format.
+Results for these tests could be analysed with [`compare.py`](https://github.com/google/benchmark/blob/main/tools/compare.py) script provided by Google Benchmark project. Refer to documentation: https://github.com/google/benchmark/blob/main/docs/tools.md.
+
+### Run benchmarks
+
+#### Set a process's CPU affinity
 
 Command: `taskset -c 4-7 ./build/perf/tuple.perftest`
 
 This section is only applicable if one has isolated CPUs for benchmarking (see the [corresponding section of the document](#isolate-cpus-for-benchmarking)).
+
+#### Control NUMA policy for processes
+
+Command: `numactl --membind=1 --cpunodebind=1 --physcpubind=6,7,8,9,10,11 ./build/perf/tuple.perftest`
+
+To avoid accessing memory across Non-Uniform Memory Access (NUMA) nodes as much as possible, you can bind a thread/process to certain CPU cores by setting the CPU affinity of the thread. For ordinary programs, you can use the [`numactl`](https://linux.die.net/man/8/numactl) command for the CPU binding. It is applicable to a NUMA-capable hardware machines (whose CPU's can have multiple nodes of CPU cores where each node is assigned to a memory region), execute `numastat` to show per-NUMA-node memory statistics for processes and the operating system.
+
+#### Set process priority
+
+Command: `nice -n -5 taskset -c 4-7 ./build/perf/tuple.perftest`
+
+In Linux one can increase process priority using [`nice`](https://man7.org/linux/man-pages/man1/nice.1.html). By increasing priority process gets more CPU time and Linux scheduler favors it more in comparison with processes with normal priority.
+
+#### Disable ASLR
+
+Command: `setarch -R ./build/perf/tuple.perftest`
+
+Disable ASLR on a per-process basis. See the [corresponding section of the document](#uncertain-disable-aslr)).
 
 ## Resources
 
@@ -186,3 +232,9 @@ This section is only applicable if one has isolated CPUs for benchmarking (see t
 3. [Configuring Linux to stabilise latency](https://www.codethink.co.uk/articles/2018/configuring-linux-to-stabilise-latency/)
 4. [Low Latency Performance Tuning for Red Hat Enterprise Linux 7](https://access.redhat.com/sites/default/files/attachments/201501-perf-brief-low-latency-tuning-rhel7-v1.1.pdf)
 5. [CPU Isolation – Nohz_full – by SUSE Labs (part 3)](https://www.suse.com/c/cpu-isolation-nohz_full-part-3/)
+6. [PingCAP: Tune Operating System Performance](https://docs.pingcap.com/tidb/stable/tune-operating-system)
+7. [How to get consistent results when benchmarking on Linux?](https://easyperf.net/blog/2019/08/02/Perf-measurement-environment-on-Linux)
+8. [Red Hat: Performance Tuning Guide](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/6/html/performance_tuning_guide/index)
+9. [Google Benchmark: Reducing Variance](https://github.com/google/benchmark/blob/main/docs/tools.md)
+10. [Robust benchmarking in noisy environments](https://math.mit.edu/~edelman/publications/robust_benchmarking.pdf)
+11. [Stepping towards noiseless Linux environment](https://dl.acm.org/doi/10.1145/2318916.2318925)
