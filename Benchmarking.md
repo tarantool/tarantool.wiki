@@ -17,7 +17,7 @@ There are a bunch of suggestions how to achieve best results
   - [Stabilize the CPU frequency](#stabilize-the-cpu-frequency)
   - [Uncertain: disable ASLR](#uncertain-disable-aslr)
   - [Workload-specific: drop disk caches](#workload-specific-drop-disk-caches)
-  - [Workload-specific: swapiness]
+  - [Workload-specific: swappiness](#workload-specific-swappiness)
 - [Prepare the OS environment](#prepare-the-os-environment)
 - [Run benchmarks](#run-benchmarks)
 - [Results analysis](#results-analysis)
