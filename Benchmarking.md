@@ -225,7 +225,7 @@ Results for these tests could be analysed with [`compare.py`](https://github.com
 
 Command: ``
 
-##### Way 1 (see the [CPU isolation way 0](#isolate-cpus-for-benchmarking-way-1))
+##### Way 1 (see the [CPU isolation way 1](#isolate-cpus-for-benchmarking-way-1))
 
 Command: `sudo taskset -c 4-7 chrt 50 ./build/perf/tuple.perftest`
 
