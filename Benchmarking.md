@@ -7,7 +7,8 @@ Before any judgments, verify whether results are stable on given host and how la
 There are a bunch of suggestions how to achieve best results
 - [Kernel command line parameters](#kernel-command-line-parameters):
   - [Disable AMD SMT or Intel Hyperthreading](#disable-amd-smt-or-intel-hyperthreading)
-  - [Isolate CPUs for benchmarking](#isolate-cpus-for-benchmarking)
+  - [Isolate CPUs for benchmarking (way 0)](#isolate-cpus-for-benchmarking-way-0)
+  - [Isolate CPUs for benchmarking (way 1)](#isolate-cpus-for-benchmarking-way-1)
   - [Offload interrupts from the isolated CPUs](#offload-interrupts-from-the-isolated-cpus)
   - [Disable scheduling on single-task isolated CPUs](#disable-scheduling-on-single-task-isolated-cpus)
   - [Uncertain: use huge pages](#uncertain-use-huge-pages)
@@ -52,7 +53,19 @@ Check: `cat /sys/devices/system/cpu/smt/active`
 
 A modern CPU core is a pipelined superscalar overpowered beast. The problem is most of software does not use a single core it runs on at its full, so in order to unleash the hidden power each core pretends he's not one, but there's two of them: so the OS can schedule two threads on one core simultaneously. This makes regular OS routines faster because it increases the CPU utilization, but when measuring code performance this can play a bad game for us: if we run two threads on the same core they share some resources, including low-level caches. This can be a source of noise in the measurements so we're good to drop it with the `nosmt` kernel argument. Alternatively this can be done using [sysfs](https://serverfault.com/questions/235825/disable-hyperthreading-from-within-linux-no-access-to-bios) or through BIOS.
 
-#### Isolate CPUs for benchmarking
+#### Isolate CPUs for benchmarking (way 0)
+
+Command: `sudo cset shield --cpu 4,5,6-7 -k on`
+
+Check: `cset shield`
+
+**NOTE**: the `isolcpus` parameter must be disabled for this to work, otherwise it's going to have the same problems as described in the [way 1](#isolate-cpus-for-benchmarking-way-1).
+
+This way uses the linux's [cgroups](https://www.kernel.org/doc/Documentation/cgroup-v1/cgroups.txt) mechanism in order to isolate a set of cores. This system is pretty complicated, but in two words, we can automatically (using the [cset-shield](https://manpages.ubuntu.com/manpages/trusty/man1/cset-shield.1.html) utility as shown above) create a "user" group of specified CPUs and run our workloads in it, the system will use the remained processors.
+
+The command to run workload in the user group: `sudo cset shield --exec -- *the program with arguments*`.
+
+#### Isolate CPUs for benchmarking (way 1)
 
 Parameter: `isolcpus=4,5,6-7`
 
@@ -61,6 +74,12 @@ Check: `cat /sys/devices/system/cpu/isolated`
 The parameter can specify a single CPU (`isolcpus=1`), a CPU range (`isolcpus=2-3`) or a comma-separated list of ones (`isolcpus=4,5,6-7`).
 
 By default the Linux kernel uses all the CPU cores to schedule all tasks in the system. One can specify the `isolcpus` argument to prevent Linux from scheduling processes to specific ones. So Linux will never run any task on the isolated CPUs. The only way to use them is to assign the running executable to the CPUs explicitly, e.g. using `taskset -c <cpu_list> <executable_path>`. The `<cpu_list>` syntax is identical to the syntax used in the `isolcpus` parameter. For example, to run an executable on cores #4, #5, #6 and #7, one can use the following command: `taskset -c 4,5,6-7 <executable_path>`.
+
+The problem with this solution is that the only way to run a process on all the isolated cores without pinning each thread separately is using one of realtime scheduling algorithms using the `chrt` command, because the taskset alone will pin all the process threads into a single (random) isolated CPU, there's a [ticket](https://bugzilla.kernel.org/show_bug.cgi?id=116701) about this in the kernel bugtracker.
+
+The `chrt` workaround to this is the following: `sudo taskset 0xef chrt 50`.
+
+But this makes the process use non-standard, real-time round-robin scheduling mechanism (which may or may not be OK for one's usecase).
 
 #### Offload interrupts from the isolated CPUs
 
@@ -202,10 +221,13 @@ Results for these tests could be analysed with [`compare.py`](https://github.com
 ### Run benchmarks
 
 #### Set a process's CPU affinity
+##### Way 0 (see the [CPU isolation way 0](#isolate-cpus-for-benchmarking-way-0))
 
-Command: `taskset -c 4-7 ./build/perf/tuple.perftest`
+Command: ``
 
-This section is only applicable if one has isolated CPUs for benchmarking (see the [corresponding section of the document](#isolate-cpus-for-benchmarking)).
+##### Way 1 (see the [CPU isolation way 0](#isolate-cpus-for-benchmarking-way-1))
+
+Command: `sudo taskset -c 4-7 chrt 50 ./build/perf/tuple.perftest`
 
 #### Control NUMA policy for processes
 
@@ -238,3 +260,5 @@ Disable ASLR on a per-process basis. See the [corresponding section of the docum
 9. [Google Benchmark: Reducing Variance](https://github.com/google/benchmark/blob/main/docs/tools.md)
 10. [Robust benchmarking in noisy environments](https://math.mit.edu/~edelman/publications/robust_benchmarking.pdf)
 11. [Stepping towards noiseless Linux environment](https://dl.acm.org/doi/10.1145/2318916.2318925)
+12. [Multi-threaded programs forced onto a set of isolated cores have all threads scheduled on one CPU](https://bugzilla.kernel.org/show_bug.cgi?id=116701)
+13. [cset-shield(1)](https://manpages.ubuntu.com/manpages/trusty/man1/cset-shield.1.html)
