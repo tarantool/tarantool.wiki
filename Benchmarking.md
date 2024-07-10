@@ -223,7 +223,7 @@ Results for these tests could be analysed with [`compare.py`](https://github.com
 #### Set a process's CPU affinity
 ##### Way 0 (see the [CPU isolation way 0](#isolate-cpus-for-benchmarking-way-0))
 
-Command: ``
+Command: `sudo cset shield --exec -- *the program with arguments*`
 
 ##### Way 1 (see the [CPU isolation way 1](#isolate-cpus-for-benchmarking-way-1))
 
