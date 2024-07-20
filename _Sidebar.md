@@ -39,6 +39,7 @@
   * [SQL/Lua consistent types specification](SQL-Lua-Consistent-Type-Specification)
 * Appserver modules
   * [Datetime-internals](Datetime-internals)
+  * [Datetime‐RFC](Datetime‐RFC)
 * Testing
   * [qsync testing plan](qsync-testing-plan)
   * [What's wrong with tarantool tests?](What's-wrong-with-tarantool-tests%3F)
