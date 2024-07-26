@@ -38,8 +38,7 @@
 Datetime RFC specification
 ==========================
 
-We tried to follow RFC https://hackmd.io/@Mons/S1Vfc_axK#Datetime-in-Tarantool
-[in Russian] as much as possible, but there were introduced some subtle 
+We tried to follow [RFC](Datetime‐RFC) [in Russian] as much as possible, but there were introduced some subtle 
 differences comparing to the spec, which, hopefully, have simplified things matter
 a bit.
 
