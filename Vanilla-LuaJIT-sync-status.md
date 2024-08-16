@@ -6,6 +6,12 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[ae4735f6](https://github.com/LuaJIT/LuaJIT/commit/ae4735f6)|Reflect override of INSTALL_LJLIBD in package.path.|[lj-1239](https://github.com/LuaJIT/LuaJIT/issues/1239)|any|any|||
+|[6f834087](https://github.com/LuaJIT/LuaJIT/commit/6f834087)|ARM64: Use movi to materialize FP constants.|[lj-1245](https://github.com/LuaJIT/LuaJIT/pull/1245)|arm64|any|||
+|[2d54213e](https://github.com/LuaJIT/LuaJIT/commit/2d54213e)|Add more FOLD rules for integer conversions.|[lj-1246](https://github.com/LuaJIT/LuaJIT/pull/1246)|any|any|||
+|[86e7123b](https://github.com/LuaJIT/LuaJIT/commit/86e7123b)|Different fix for partial snapshot restore due to stack overflow.|[lj-1196](https://github.com/LuaJIT/LuaJIT/issues/1196)|any|any|||
+|[7369eff6](https://github.com/LuaJIT/LuaJIT/commit/7369eff6)|Fix IR_ABC hoisting.|[lj-1194](https://github.com/LuaJIT/LuaJIT/issues/1194)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1194#issuecomment-2080928968)||
+|[3bdc6498](https://github.com/LuaJIT/LuaJIT/commit/3bdc6498)|Limit CSE for IR_CARG to fix loop optimizations.|[lj-1244](https://github.com/LuaJIT/LuaJIT/issues/1244)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1244#issue-2459523240)||
 |[04dca791](https://github.com/LuaJIT/LuaJIT/commit/04dca791)|Call math.randomseed() without arguments to seed from system entropy.||any|any|||
 |[7421a1b3](https://github.com/LuaJIT/LuaJIT/commit/7421a1b3)|Restore state when recording __concat metamethod throws an error.|[lj-1234](https://github.com/LuaJIT/LuaJIT/issues/1234)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1234#issue-2380038095)||
 |[510f88d4](https://github.com/LuaJIT/LuaJIT/commit/510f88d4)|Add build flag LUAJIT_DISABLE_TAILCALL to disable tailcall generation.|[lj-1220](https://github.com/LuaJIT/LuaJIT/issues/1220)|any|any|||
