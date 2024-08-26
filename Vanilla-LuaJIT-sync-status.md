@@ -6,6 +6,17 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[e45fd4cb](https://github.com/LuaJIT/LuaJIT/commit/e45fd4cb)|Fix limit check in narrow_conv_backprop().|[lj-1262](https://github.com/LuaJIT/LuaJIT/issues/1262)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1262#issue-2482702926)||
+|[9bb6b35f](https://github.com/LuaJIT/LuaJIT/commit/9bb6b35f)|Always use IRT_NIL for IR_TBAR.|[lj-1258](https://github.com/LuaJIT/LuaJIT/pull/1258)|any|any|||
+|[c68711cc](https://github.com/LuaJIT/LuaJIT/commit/c68711cc)|ARM64: Use ldr literal to load FP constants.|[lj-1255](https://github.com/LuaJIT/LuaJIT/pull/1255)|arm64|any|||
+|[304da39c](https://github.com/LuaJIT/LuaJIT/commit/304da39c)|FFI: Add missing coercion when recording 64-bit bit.*().|[lj-1252](https://github.com/LuaJIT/LuaJIT/pull/1252)|any|any|[from the original PR](https://github.com/LuaJIT/LuaJIT/pull/1252#issue-2474224873)||
+|[cdc2db3a](https://github.com/LuaJIT/LuaJIT/commit/cdc2db3a)|ARM64: Make tobit conversions match JIT backend behavior.|[lj-1253](https://github.com/LuaJIT/LuaJIT/issues/1253)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1253#issue-2474240481)||
+|[32a683d2](https://github.com/LuaJIT/LuaJIT/commit/32a683d2)|ARM: Make hard-float tobit conversions match JIT backend behavior.|[lj-1253](https://github.com/LuaJIT/LuaJIT/issues/1253)|arm|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1253#issue-2474240481)||
+|[fb22d0f8](https://github.com/LuaJIT/LuaJIT/commit/fb22d0f8)|FFI: Drop finalizer table rehash after GC cycle.|[lj-1247](https://github.com/LuaJIT/LuaJIT/issues/1247)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1247#issue-2470220831)||
+|[ab39082f](https://github.com/LuaJIT/LuaJIT/commit/ab39082f)|Fix another potential file descriptor leak in luaL_loadfile*().|[lj-1249](https://github.com/LuaJIT/LuaJIT/issues/1249)|any|any|||
+|[bcc6cbb1](https://github.com/LuaJIT/LuaJIT/commit/bcc6cbb1)|MIPS32: Fix little-endian IR_RETF.|[lj-1250](https://github.com/LuaJIT/LuaJIT/pull/1250)|mips|any|||
+|[5ca25ee8](https://github.com/LuaJIT/LuaJIT/commit/5ca25ee8)|Correctly close VM state after early OOM during open.|[lj-1248](https://github.com/LuaJIT/LuaJIT/issues/1248)|||||
+|[19db4e9b](https://github.com/LuaJIT/LuaJIT/commit/19db4e9b)|Fix potential file descriptor leak in luaL_loadfile*().|[lj-1249](https://github.com/LuaJIT/LuaJIT/issues/1249)|any|any|||
 |[ae4735f6](https://github.com/LuaJIT/LuaJIT/commit/ae4735f6)|Reflect override of INSTALL_LJLIBD in package.path.|[lj-1239](https://github.com/LuaJIT/LuaJIT/issues/1239)|any|any|||
 |[6f834087](https://github.com/LuaJIT/LuaJIT/commit/6f834087)|ARM64: Use movi to materialize FP constants.|[lj-1245](https://github.com/LuaJIT/LuaJIT/pull/1245)|arm64|any|||
 |[2d54213e](https://github.com/LuaJIT/LuaJIT/commit/2d54213e)|Add more FOLD rules for integer conversions.|[lj-1246](https://github.com/LuaJIT/LuaJIT/pull/1246)|any|any|||
