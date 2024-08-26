@@ -15,7 +15,7 @@ with output put to the top of the table.
 |[fb22d0f8](https://github.com/LuaJIT/LuaJIT/commit/fb22d0f8)|FFI: Drop finalizer table rehash after GC cycle.|[lj-1247](https://github.com/LuaJIT/LuaJIT/issues/1247)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1247#issue-2470220831)||
 |[ab39082f](https://github.com/LuaJIT/LuaJIT/commit/ab39082f)|Fix another potential file descriptor leak in luaL_loadfile*().|[lj-1249](https://github.com/LuaJIT/LuaJIT/issues/1249)|any|any|||
 |[bcc6cbb1](https://github.com/LuaJIT/LuaJIT/commit/bcc6cbb1)|MIPS32: Fix little-endian IR_RETF.|[lj-1250](https://github.com/LuaJIT/LuaJIT/pull/1250)|mips|any|||
-|[5ca25ee8](https://github.com/LuaJIT/LuaJIT/commit/5ca25ee8)|Correctly close VM state after early OOM during open.|[lj-1248](https://github.com/LuaJIT/LuaJIT/issues/1248)|||||
+|[5ca25ee8](https://github.com/LuaJIT/LuaJIT/commit/5ca25ee8)|Correctly close VM state after early OOM during open.|[lj-1248](https://github.com/LuaJIT/LuaJIT/issues/1248)|any|any|||
 |[19db4e9b](https://github.com/LuaJIT/LuaJIT/commit/19db4e9b)|Fix potential file descriptor leak in luaL_loadfile*().|[lj-1249](https://github.com/LuaJIT/LuaJIT/issues/1249)|any|any|||
 |[ae4735f6](https://github.com/LuaJIT/LuaJIT/commit/ae4735f6)|Reflect override of INSTALL_LJLIBD in package.path.|[lj-1239](https://github.com/LuaJIT/LuaJIT/issues/1239)|any|any|||
 |[6f834087](https://github.com/LuaJIT/LuaJIT/commit/6f834087)|ARM64: Use movi to materialize FP constants.|[lj-1245](https://github.com/LuaJIT/LuaJIT/pull/1245)|arm64|any|||
