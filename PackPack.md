@@ -79,38 +79,14 @@ OS=ubuntu DIST=jammy
 
 #### Debug build
 
-Default build type is RelWithDebInfo. The following patch changes it to Debug
-for CentOS and Fedora:
+Default build type is RelWithDebInfo. `CMAKE_BUILD_TYPE` environment variable can be used to change it. For example to build the debug packages use the following command (make sure [this](https://github.com/tarantool/tarantool/commit/93b23501657169c54273eb2fa09a737f9396513c) commit is applied):
 
-```patch
-diff --git a/cmake/compiler.cmake b/cmake/compiler.cmake
-index b51832624..7bf9e3f40 100644
---- a/cmake/compiler.cmake
-+++ b/cmake/compiler.cmake
-@@ -253,6 +253,7 @@ if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
- # Remove VALGRIND code and assertions in *any* type of release build.
-     add_definitions("-DNDEBUG" "-DNVALGRIND")
- endif()
-+add_definitions("-Wp,-U_FORTIFY_SOURCE")
- 
- option(ENABLE_WERROR "Make all compiler warnings into errors" OFF)
- 
-diff --git a/rpm/tarantool.spec b/rpm/tarantool.spec
-index f83ce38cc..9726d7169 100644
---- a/rpm/tarantool.spec
-+++ b/rpm/tarantool.spec
-@@ -175,7 +175,7 @@ C and Lua/C modules.
- %cmake \
- %endif
-        -B . \
--         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-+         -DCMAKE_BUILD_TYPE=Debug \
-          -DCMAKE_INSTALL_LOCALSTATEDIR:PATH=%{_localstatedir} \
-          -DCMAKE_INSTALL_SYSCONFDIR:PATH=%{_sysconfdir} \
- %if %{with backtrace}
+```sh
+CMAKE_BUILD_TYPE=Debug OS=<...> DIST=<...> make -f .pack.mk package
 ```
 
 #### Disable tests
+The following patch disables tests for CentOS and Fedora:
 
 ```patch
 diff --git a/rpm/tarantool.spec b/rpm/tarantool.spec
