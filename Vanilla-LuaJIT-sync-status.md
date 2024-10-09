@@ -6,6 +6,13 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[97813fb9](https://github.com/LuaJIT/LuaJIT/commit/97813fb9)|macOS: Remove obsolete -single_module flag.|[lj-1284](https://github.com/LuaJIT/LuaJIT/issues/1284)|any|OSX|||
+|[b2915e9a](https://github.com/LuaJIT/LuaJIT/commit/b2915e9a)|macOS: Workaround for buggy XCode 15.0 - 15.2 linker.|[lj-1283](https://github.com/LuaJIT/LuaJIT/issues/1283)|any|OSX|||
+|[2240d844](https://github.com/LuaJIT/LuaJIT/commit/2240d844)|macOS: Fix macOS 15 / Clang 16 build.|<ul><li>[lj-1275](https://github.com/LuaJIT/LuaJIT/issues/1275)</li><li>[lj-1266](https://github.com/LuaJIT/LuaJIT/issues/1266)</li></ul>|any|OSX|||
+|[f5fd2220](https://github.com/LuaJIT/LuaJIT/commit/f5fd2220)|Fix bit op coercion in DUALNUM builds.|[lj-1273](https://github.com/LuaJIT/LuaJIT/issues/1273)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1273#issue-2535894399)||
+|[5141cbc2](https://github.com/LuaJIT/LuaJIT/commit/5141cbc2)|Fix compiliation of getmetatable() for UDTYPE_IO_FILE.|[lj-1279](https://github.com/LuaJIT/LuaJIT/issues/1279)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1279#issue-2548347124) Note: fix is incomplete, see the discussion [here](https://github.com/LuaJIT/LuaJIT/issues/1279#issuecomment-2382392847)||
+|[c63a1607](https://github.com/LuaJIT/LuaJIT/commit/c63a1607)|Remove ancient RtlUnwindEx workaround for MinGW64.|[lj-1272](https://github.com/LuaJIT/LuaJIT/pull/1272)|any|Windows|||
+|[87ae18af](https://github.com/LuaJIT/LuaJIT/commit/87ae18af)|Drop unused function wrapper.|<ul><li>[lj-1247](https://github.com/LuaJIT/LuaJIT/issues/1247)</li><li>[lj-1266](https://github.com/LuaJIT/LuaJIT/issues/1266)</li></ul>|any|any|||
 |[e45fd4cb](https://github.com/LuaJIT/LuaJIT/commit/e45fd4cb)|Fix limit check in narrow_conv_backprop().|[lj-1262](https://github.com/LuaJIT/LuaJIT/issues/1262)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1262#issue-2482702926)||
 |[9bb6b35f](https://github.com/LuaJIT/LuaJIT/commit/9bb6b35f)|Always use IRT_NIL for IR_TBAR.|[lj-1258](https://github.com/LuaJIT/LuaJIT/pull/1258)|any|any|||
 |[c68711cc](https://github.com/LuaJIT/LuaJIT/commit/c68711cc)|ARM64: Use ldr literal to load FP constants.|[lj-1255](https://github.com/LuaJIT/LuaJIT/pull/1255)|arm64|any|||
