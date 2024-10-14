@@ -74,3 +74,23 @@ When it's too long, it is okay to use the shorter form:
 
 * ...reachability of commits from at least one git ref (tag or branch) if the repository is used as a submodule for other repository. See https://github.com/tarantool/small/issues/20 for details.
 
+### Curl-specific steps
+
+Some modules may require additional steps. For example, Curl. Curl has a huge number of CMake options and these options continuously changing. These CMake options are used in `cmake/BuildLibCURL.cmake` for building curl library. Every bump of Curl module version requires careful updating file `cmake/BuildLibCURL.cmake`.
+
+There are two ways for elimination changes of CMake options in a Curl build system:
+
+1. Carefully review all commits made in a root `CMakeLists.txt` (`git log --patch curl-8_4_0..curl-8_5_0 -- 'CMakeLists.txt'`), where `curl-8_4_0` and `curl-8_5_0` are tags for a current and new versions.
+1. Compare lists of CMake options produced by a command `cmake -LA` [^1] made for both versions:
+
+```sh
+git checkout curl-8_4_0
+cmake -LA > curl-8_4_0
+git checkout curl-8_5_0
+cmake -LA > curl-8_5_0
+diff -u curl-8_4_0 curl-8_5_0
+```
+
+**ATTENTION**: Every bump of the Curl submodule must be verified by etcd-client tests.
+
+[^1]: https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-L-A-H
