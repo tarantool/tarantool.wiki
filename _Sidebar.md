@@ -54,7 +54,6 @@
 * [Privileges and Access control](https://github.com/tarantool/tarantool/wiki/Privileges-and-Access-Control-explained)
 
 **How To ...?**
-* [... update a third party library](Update-a-third-party-library)
 * [... configure build system](Build-options)
 * [... add new fuzzers](Fuzzing)
 * [... build RPM or Deb package using packpack](PackPack)
