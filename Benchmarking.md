@@ -22,7 +22,7 @@ There are a bunch of suggestions how to achieve best results
 - [Prepare the OS environment](#prepare-the-os-environment)
 - [Run benchmarks](#run-benchmarks)
 - [Results analysis](#results-analysis)
-- [Testing that it all works](testing-that-it-all-works)
+- [Testing that it all works](#testing-that-it-all-works)
 - [Resources](#resources)
 
 ### Kernel command line parameters
