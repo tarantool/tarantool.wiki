@@ -22,6 +22,7 @@ There are a bunch of suggestions how to achieve best results
 - [Prepare the OS environment](#prepare-the-os-environment)
 - [Run benchmarks](#run-benchmarks)
 - [Results analysis](#results-analysis)
+- [Testing that it all works](testing-that-it-all-works)
 - [Resources](#resources)
 
 ### Kernel command line parameters
@@ -217,6 +218,16 @@ There's a lot of sources of noise in a running system. One has two ways to work 
 
 Tarantool microbenchmarks that placed to perf/ directory uses Google Benchmark output format.
 Results for these tests could be analysed with [`compare.py`](https://github.com/google/benchmark/blob/main/tools/compare.py) script provided by Google Benchmark project. Refer to documentation: https://github.com/google/benchmark/blob/main/docs/tools.md.
+
+### Testing that it all works
+
+The first thing to do is to verify that all these settings have effect. There is a number of tools to do this [^1]:
+
+Linux kernel version 5.14 introduces the [osnoise tracer](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/trace/osnoise-tracer.rst) that also measures the system jitter / noise. It additionally shows you the sources of the jitter.
+
+[hiccups](https://github.com/rigtorp/hiccups) measures the system induced jitter ("hiccups") a CPU bound thread experiences. It runs a thread on each processor core that loops for a fixed interval (by default 5 seconds). Each loop iteration acquires a timestamp and if the difference between the last two successive timestamps exceeds a threshold, the thread is assumed to have been interrupted and the difference is recorded. At the end of the run the number of interruptions, 99th percentile, 99.9th percentile and maximum interruption per processor core is output.
+
+[^1]: https://manuel.bernhardt.io/posts/2023-11-16-core-pinning/
 
 ### Run benchmarks
 
