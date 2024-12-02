@@ -12,10 +12,13 @@ The answers are here.
 
 - [Status of branches](#status-of-branches)
 - [1.10 is stopped](#110-is-stopped)
-- [2.10 is on track](#210-is-on-track)
+- [2.10 is stopped](#210-is-stopped)
 - [2.11 is on track](#211-is-on-track)
-- [3.0 is on track](#30-is-on-track)
-- [3.1 is in development](#31-is-in-development)
+- [3.0 is stopped](#30-is-stopped)
+- [3.1 is stopped](#31-is-stopped)
+- [3.2 is on track](#32-is-on-track)
+- [3.3 is on track](#33-is-on-track)
+- [3.4 is in development](#34-is-in-development)
 - [Release cheatsheet](#release-cheatsheet)
   - [Release 3.0.1](#release-301)
 
@@ -28,45 +31,51 @@ branches in git. A user sees releases, feature sets and release series.
 
 | Git branch       | Feature set | Latest (pre)release |
 | ---------------- | ----------- | ------------------- |
-| `release/2.10`   | `2.10`      | `2.10.8`            |
-| `release/2.11`   | `2.11`      | `2.11.2`            |
-| `release/3.0`    | `3.0`       | `3.0.0`             |
-| `master`         | `3.1`       | not yet             |
+| `release/2.11`   | `2.11`      | `2.11.5`            |
+| `release/3.2`    | `3.2`       | `3.2.1`             |
+| `release/3.3`    | `3.3`       | `3.3.0`             |
+| `master`         | `3.4`       | not yet             |
 
 Once we released a particular set of features, we generally shouldn't extend it
 with new features. It gives the simple rule, what kind of patches should go to
 what branches:
 
-| Git branch       | Low-risk bugfixes? | Bugfixes? | New features? | Breaking changes? |
-| ---------------- | ------------------ | --------- | ------------- | ----------------- |
-| `release/2.10`   | Yes                | No        | No            | No                |
-| `release/2.11`   | Yes                | Yes       | No            | No                |
-| `release/3.0`    | Yes                | Yes       | No            | No                |
-| `master`         | Yes                | Yes       | Yes           | No                |
-
-Qualifying a bugfix as low-risk is in responsibility of CTO and the Product
-Team.
-
-An exception is possible, but it requires explicit agreement of CTO and the
-Product Team.
+| Git branch       | Bugfixes? | New features? | Breaking changes? |
+| ---------------- | --------- | ------------- | ----------------- |
+| `release/2.11`   | Yes       | No            | No                |
+| `release/3.2`    | Yes       | No            | No                |
+| `release/3.3`    | Yes       | No            | No                |
+| `master`         | Yes       | Yes           | No                |
 
 ## 1.10 is stopped
 
 Release 1.10.15 is planned as the last one.
 
-## 2.10 is on track
+## 2.10 is stopped
 
-We push low-risk bugfixes here after CTO and the Product Team approve.
+Release 2.10.8 is planned as the last one.
 
 ## 2.11 is on track
 
 We push bugfixes here.
 
-## 3.0 is on track
+## 3.0 is stopped
+
+Release 3.0.2 is planned as the last one.
+
+## 3.1 is stopped
+
+Release 3.1.2 is planned as the last one.
+
+## 3.2 is on track
 
 We push bugfixes here.
 
-## 3.1 is in development
+## 3.3 is on track
+
+We push bugfixes here.
+
+## 3.4 is in development
 
 Features and bugfixes go here.
 
