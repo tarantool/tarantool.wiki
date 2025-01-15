@@ -6,6 +6,11 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[62e362af](https://github.com/LuaJIT/LuaJIT/commit/62e362af)|Fix recording of BC_VARG.||any|any|[from the mailing list](https://www.freelists.org/post/luajit/Possible-issue-during-register-allocation-ra-alloc1)||
+|[9d777346](https://github.com/LuaJIT/LuaJIT/commit/9d777346)|Reject negative getfenv()/setfenv() levels to prevent compiler warning.|[lj-1329](https://github.com/LuaJIT/LuaJIT/issues/1329)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1329#issue-2777154886)||
+|[e8236561](https://github.com/LuaJIT/LuaJIT/commit/e8236561)|Bump copyright date.||any|any|||
+|[e2e0b1dd](https://github.com/LuaJIT/LuaJIT/commit/e2e0b1dd)|Force fallback source name for stripped bytecode.|[lj-1319](https://github.com/LuaJIT/LuaJIT/issues/1319)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1319#issue-2740751599)||
+|[cd8d0a43](https://github.com/LuaJIT/LuaJIT/commit/cd8d0a43)|Remove dependency on <limits.h>.|[lj-1318](https://github.com/LuaJIT/LuaJIT/issues/1318)|any|OSX|||
 |[19878ec0](https://github.com/LuaJIT/LuaJIT/commit/19878ec0)|Restore state when recording __concat metamethod throws OOM.|<ul><li>[lj-1234](https://github.com/LuaJIT/LuaJIT/issues/1234)</li><li>[lj-1298](https://github.com/LuaJIT/LuaJIT/issues/1298)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1298#issue-2624044784)||
 |[35a4dd6f](https://github.com/LuaJIT/LuaJIT/commit/35a4dd6f)|MIPS64: Fix pcall() error case.|<ul><li>[lj-1308](https://github.com/LuaJIT/LuaJIT/issues/1308)</li><li>[lj-762](https://github.com/LuaJIT/LuaJIT/issues/762)</li></ul>|mips64|any|Same as for the lj-762||
 |[811e448d](https://github.com/LuaJIT/LuaJIT/commit/811e448d)|Fix detection of inconsistent renames due to sunk values.|<ul><li>[lj-584](https://github.com/LuaJIT/LuaJIT/issues/584)</li><li>[lj-1295](https://github.com/LuaJIT/LuaJIT/issues/1295)</li><li>[gh-10746](https://github.com/tarantool/tarantool/issues/10746)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1295#issue-2618720684)||
