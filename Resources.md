@@ -28,6 +28,18 @@
 
 ### Russian
 
+- Habrahabr, 2024: [Руководство по построению коннекторов к СУБД на примере Tarantool](https://habr.com/ru/companies/vk/articles/876094/)
+- habrahabr, 2024: [Tarantool CDC. Жизнь данных в гетерогенной среде](https://habr.com/ru/companies/vk/articles/868406/)
+- Harbahabr, 2024: [Кэшируем поток данных из Kafka в Tarantool: подробный пример реализации с кодом и результатами](https://habr.com/ru/companies/vk/articles/863518/)
+- Habrahabr, 2024: [Когда существующих решений недостаточно: сложности построения собственных СУБД](https://habr.com/ru/companies/vk/articles/844884/)
+- Habrahabr, 2024: [10 возможностей современного Tarantool, о которых вы могли не знать](https://habr.com/ru/companies/vk/articles/843068/)
+- 2024: [Распределённые блокировки с помощью Tarantool 3](https://habr.com/ru/companies/vk/articles/835958/)
+- 2024: [Go Tarantool: как построить Key-value-хранилище на сотни тысяч запросов в секунду](https://habr.com/ru/companies/vk/articles/829994/)
+- 2024: [От платформы к коробочным продуктам: анализ архитектуры Tarantool](https://habr.com/ru/companies/vk/articles/819059/)
+- 2024: [Современный клиент к NoSQL-базе данных](https://habr.com/ru/companies/vk/articles/816367/)
+- 2024: [От Cache до Middleware: эволюция Tarantool](https://habr.com/ru/companies/vk/articles/796603/)
+- 2024: [Во что обойдется линеаризуемость в распределенной системе](https://habr.com/ru/companies/vk/articles/793210/)
+- 2024: [Тестирование менеджера транзакций](https://habr.com/ru/companies/vk/articles/790346/)
 - Habrahabr, 2021: [Архитектура in-memory СУБД: 10 лет опыта в одной статье](https://habr.com/ru/company/vk/blog/562192/)
 - Habrahabr, 2021: [Менеджер транзакций для базы данных в оперативной памяти](https://habr.com/ru/company/mailru/blog/540842/)
 - Habrahabr, 2021: [Синхронная репликация в Tarantool](https://habr.com/ru/company/mailru/blog/540446/)
