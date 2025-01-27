@@ -51,17 +51,17 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 |Confirmed|App/third_party|[tarantool#8965](https://github.com/tarantool/tarantool/issues/8965), stack-overflow in `tzloadbody` (src/lib/tzcode /localtime.c), [oss-fuzz#61184](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=61184) |OSS Fuzz|
 |Unconfirmed|App/third_party|[tarantool#8948](https://github.com/tarantool/tarantool/issues/8948), UBSan: third_party/decNumber/decNumber.c:697:18: runtime error: left shift of 666666666 by 3 places cannot be represented in type 'int32_t' (aka 'int')|@ligurio|
 |Fixed|IPROTO|[tarantool#8921](https://github.com/tarantool/tarantool/issues/8921), Memory leak in `xrow_decode_error`/`diag_destroy`|@ligurio|
-|Confirmed|LuaJIT| - |@Buristan|
 |Fixed|LuaJIT|[LJ#1033](https://github.com/LuaJIT/LuaJIT/issues/1033) Crash during parsing in the `predict_next()`|@Buristan|
-|Confirmed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), [LJ#1046 (fixed by upstream)](https://github.com/LuaJIT/LuaJIT/issues/1046) Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
+|Fixed|LuaJIT|[LJ#1226](https://github.com/LuaJIT/LuaJIT/issues/1226), [oss-fuzz#42538186](https://issues.oss-fuzz.com/issues/42538186) Dirty read in the `predict_next()`|OSS-Fuzz|
+|Fixed|LuaJIT|[LJ#1024](https://github.com/LuaJIT/LuaJIT/issues/1024), [LJ#1046 (fixed by upstream)](https://github.com/LuaJIT/LuaJIT/issues/1046) Use-def analysis for VARG doesn't purge some dead JIT slots|@ligurio|
 |Fixed|SQL|[tarantool#8640](https://github.com/tarantool/tarantool/pull/8640), sql: fix invalid negation|oss-sydr-fuzz|
 |Confirmed|SQL|[tarantool#125](https://github.com/tarantool/security/issues/125), Memory leak in SQL|oss-sydr-fuzz|
-|Confirmed|LuaJIT|[oss-fuzz#58555](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=58555), [LJ#1016](https://github.com/LuaJIT/LuaJIT/issues/1016), Null-dereference READ in `snap_restoreval`|OSS Fuzz|
+|Fixed|LuaJIT|[oss-fuzz#58555](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=58555), [LJ#1016](https://github.com/LuaJIT/LuaJIT/issues/1016), Null-dereference READ in `snap_restoreval`|OSS Fuzz|
 |Confirmed|SQL|[oss-fuzz#57677](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57677), [tarantool#8535](https://github.com/tarantool/tarantool/issues/8535), Direct-leak in `sql_xmalloc`|OSS Fuzz|
 |Fixed|SQL|[oss-fuzz#57676](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57676), [tarantool#8487](https://github.com/tarantool/tarantool/pull/8487), Direct-leak in `sql_xmalloc`|OSS Fuzz|
-|Confirmed|LuaJIT|[oss-fuzz#57548](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57548), [LJ#913](https://github.com/LuaJIT/LuaJIT/issues/913), ASSERT: `bc_isret(((BCOp)((ins[-1])&0xff)))`|OSS Fuzz|
-|Confirmed|LuaJIT|[oss-fuzz#57424](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57424), [LJ#981](https://github.com/LuaJIT/LuaJIT/issues/981), ASSERT: `itype2irt(tv) == ((IRType)(((&J->fold.ins)->t).irt & IRT_TYPE))`|OSS Fuzz|
-|Confirmed|LuaJIT|[oss-fuzz#57435](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57435), [LJ#9](https://github.com/LuaJIT/LuaJIT/issues/9), ASSERT: `lj_obj_equal(tv, &tvk)`, fixed by upstream|OSS Fuzz|
+|Fixed|LuaJIT|[oss-fuzz#57548](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57548), [LJ#913](https://github.com/LuaJIT/LuaJIT/issues/913), ASSERT: `bc_isret(((BCOp)((ins[-1])&0xff)))`|OSS Fuzz|
+|Fixed|LuaJIT|[oss-fuzz#57424](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57424), [LJ#981](https://github.com/LuaJIT/LuaJIT/issues/981), ASSERT: `itype2irt(tv) == ((IRType)(((&J->fold.ins)->t).irt & IRT_TYPE))`|OSS Fuzz|
+|Fixed|LuaJIT|[oss-fuzz#57435](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57435), [LJ#9](https://github.com/LuaJIT/LuaJIT/issues/9), ASSERT: `lj_obj_equal(tv, &tvk)`, fixed by upstream|OSS Fuzz|
 |Confirmed|App|[oss-fuzz#57602](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=57602), ASSERT: `mday >= 1 && mday <= 31`|OSS Fuzz|
 |Fixed|App|[tarantool#8502](https://github.com/tarantool/tarantool/issues/8502), buffer overflow in tnt_strptime|@ligurio|
 |Fixed|LuaJIT|[tarantool#6776](https://github.com/tarantool/tarantool/issues/6976), Fix narrowing of unary minus|@ligurio|
@@ -74,3 +74,12 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 |Confirmed|App|[tarantool#7145](https://github.com/tarantool/tarantool/issues/7145), Wrong datetime calculation (A - B + B != A)|luzer|
 |Fixed|App|[tarantool#6882](https://github.com/tarantool/tarantool/issues/6882), There is a difference of 1 sec with subtraction of the same datetimes|luzer| 
 |Confirmed|App|[tarantool#7112](https://github.com/tarantool/tarantool/issues/7112), Tarantool encode decimal number with unsupported precision|luzer|
+|Fixed|LuaJIT|[LJ#1224](https://github.com/LuaJIT/LuaJIT/issues/1224), Uninitialized `cts->L` and error handling issues in `recff_cdata_arith()`. |@Buristan|
+|Fixed|LuaJIT|[LJ#1234](https://github.com/LuaJIT/LuaJIT/issues/1234), State not restored during recording if __concat metamethod throws an error. |@Buristan|
+|Fixed|LuaJIT|[LJ#1247](https://github.com/LuaJIT/LuaJIT/issues/1247), [tarantool#10290](https://github.com/tarantool/tarantool/issues/10290), SIGSEGV in `lj_trace_unwind()` |@ligurio|
+|Fixed|LuaJIT|[LJ#1262](https://github.com/LuaJIT/LuaJIT/issues/1262), stack-buffer-overflow in `narrow_conv_backprop()` |@Buristan|
+|Fixed|LuaJIT|[LJ#1298](https://github.com/LuaJIT/LuaJIT/issues/1298), State is not restored during recording `__concat` metamethod in case of the OOM|OSS-Fuzz|
+|Fixed|LuaJIT|[LJ#1298](https://github.com/LuaJIT/LuaJIT/issues/1298), [oss-fuzz#372358472](https://issues.oss-fuzz.com/issues/372358472) State is not restored during recording `__concat` metamethod in case of the OOM |OSS-Fuzz|
+|Fixed|LuaJIT|[LJ#1052](https://github.com/LuaJIT/LuaJIT/issues/1052), Unsinking the table with `IRFL_TAB_NOMM` leads to the assertion failure |@Buristan|
+|Fixed|LuaJIT|[LJ#1164](https://github.com/LuaJIT/LuaJIT/issues/1164), Multi-concat recording doesn't handle vararg/protected frames |@Buristan|
+|Confirmed|LuaJIT|[LJ#1236](https://github.com/LuaJIT/LuaJIT/issues/1236), Incorrect narrowing for huge numbers|@Buristan|
