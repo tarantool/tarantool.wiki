@@ -82,4 +82,6 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 |Fixed|LuaJIT|[LJ#1298](https://github.com/LuaJIT/LuaJIT/issues/1298), [oss-fuzz#372358472](https://issues.oss-fuzz.com/issues/372358472) State is not restored during recording `__concat` metamethod in case of the OOM |OSS-Fuzz|
 |Fixed|LuaJIT|[LJ#1052](https://github.com/LuaJIT/LuaJIT/issues/1052), Unsinking the table with `IRFL_TAB_NOMM` leads to the assertion failure |@Buristan|
 |Fixed|LuaJIT|[LJ#1164](https://github.com/LuaJIT/LuaJIT/issues/1164), Multi-concat recording doesn't handle vararg/protected frames |@Buristan|
+|Fixed|LuaJIT|[LJ#1116](https://github.com/LuaJIT/LuaJIT/issues/1116), Mcode red zone overflow on trace compilation |@ligurio|
+|Fixed|LuaJIT|[LJ#1168](https://github.com/LuaJIT/LuaJIT/issues/1168), Heap-use-after-free in `lj_gc_finalize_cdata` on access to `CTState->finalizer` |@ligurio|
 |Confirmed|LuaJIT|[LJ#1236](https://github.com/LuaJIT/LuaJIT/issues/1236), Incorrect narrowing for huge numbers|@Buristan|
