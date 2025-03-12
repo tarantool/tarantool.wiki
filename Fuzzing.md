@@ -40,7 +40,6 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 
 |Status|Component|Description|Found by|
 |-|-|-|-|
-|Fixed|LuaJIT|[LJ#1168](https://github.com/LuaJIT/LuaJIT/issues/1168), Heap-use-after-free in lj_gc_finalize_cdata on access to CTState->finalizer #1168 |OSS Fuzz|
 |Fixed|LuaJIT|[LJ#1173](https://github.com/LuaJIT/LuaJIT/issues/1173), GC64 mode may overflow the LJ_MAX_JSLOTS limit for a stitched trace.|OSS Fuzz|
 |Fixed|LuaJIT|[LJ#1169](https://github.com/LuaJIT/LuaJIT/issues/1169), Down-recursion of a side trace may corrupt the host stack|OSS Fuzz|
 |Fixed|LuaJIT|[LJ#1069](https://github.com/LuaJIT/LuaJIT/issues/1069), [oss-fuzz#63911](https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=63911), `IR_NEWREF` is missing a NaN check|OSS Fuzz|
@@ -85,6 +84,7 @@ It's important to note that bugs found during fuzzing on OSS-Fuzz have a limited
 |Fixed|LuaJIT|[LJ#1116](https://github.com/LuaJIT/LuaJIT/issues/1116), Mcode red zone overflow on trace compilation |@ligurio|
 |Fixed|LuaJIT|[LJ#1168](https://github.com/LuaJIT/LuaJIT/issues/1168), Heap-use-after-free in `lj_gc_finalize_cdata` on access to `CTState->finalizer` |@ligurio|
 |Confirmed|LuaJIT|[LJ#1236](https://github.com/LuaJIT/LuaJIT/issues/1236), Incorrect narrowing for huge numbers|@Buristan|
+|Fixed|LuaJIT|[LJ#1345](https://github.com/LuaJIT/LuaJIT/issues/1345), [oss-fuzz#395462247](https://issues.oss-fuzz.com/issues/395462247) Double bytecode unpatching due to trace flushing |OSS-Fuzz|
 |Fixed|App| [tarantool#7144](https://github.com/tarantool/tarantool/issues/7144), Wrong datetime calculation (A - A != B - B) |@ligurio|
 |Confirmed|App|[tarantool#10360](https://github.com/tarantool/tarantool/issues/10360), SIGSEGV on parsing MessagePack buffer: `mp_check_uint: Assertion `cur < end' failed`|@ligurio|
 |Confirmed|App|[tarantool#10361](https://github.com/tarantool/tarantool/issues/10361), SIGSEGV on parsing MessagePack buffer: `decimal_unpack: Assertion `len > 0' failed`|@ligurio|
