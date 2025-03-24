@@ -6,6 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[538a8213](https://github.com/LuaJIT/LuaJIT/commit/538a8213)|Change handling of nil value markers in template tables.|<ul><li>[lj-1008](https://github.com/LuaJIT/LuaJIT/issues/1008)</li><li>[lj-1155](https://github.com/LuaJIT/LuaJIT/issues/1155)</li><li>[lj-1348](https://github.com/LuaJIT/LuaJIT/issues/1348)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1348#issuecomment-2715120308)||
 |[84cb21ff](https://github.com/LuaJIT/LuaJIT/commit/84cb21ff)|REVERT: Change handling of nil value markers in template tables.|<ul><li>[lj-1008](https://github.com/LuaJIT/LuaJIT/issues/1008)</li><li>[lj-1155](https://github.com/LuaJIT/LuaJIT/issues/1155)</li><li>[lj-1348](https://github.com/LuaJIT/LuaJIT/issues/1348)</li></ul>|any|any|Note: that commit is the revert of the [5eb95094](https://github.com/LuaJIT/LuaJIT/commit/5eb95094)||
 |[4f2bb199](https://github.com/LuaJIT/LuaJIT/commit/4f2bb199)|macOS: Fix Apple hardened runtime support and put behind build option.|[lj-1334](https://github.com/LuaJIT/LuaJIT/issues/1334)|any|OSX|||
 |[e3c70a7d](https://github.com/LuaJIT/LuaJIT/commit/e3c70a7d)|macOS: Fix support for Apple hardened runtime.|<ul><li>[lj-1348](https://github.com/LuaJIT/LuaJIT/issues/1348#issuecomment-2709113544)</li><li>[lj-1334](https://github.com/LuaJIT/LuaJIT/issues/1334)</li></ul>|any|OSX|||
