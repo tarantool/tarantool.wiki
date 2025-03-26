@@ -64,7 +64,7 @@ Check: `cset shield`
 
 This way uses the linux's [cgroups](https://www.kernel.org/doc/Documentation/cgroup-v1/cgroups.txt) mechanism in order to isolate a set of cores. This system is pretty complicated, but in two words, we can automatically (using the [cset-shield](https://manpages.ubuntu.com/manpages/trusty/man1/cset-shield.1.html) utility as shown above) create a "user" group of specified CPUs and run our workloads in it, the system will use the remained processors.
 
-The command to run workload in the user group: `sudo cset shield --exec -- *the program with arguments*`.
+The command to run workload in the user group: `sudo cset shield --exec -- env *the program with arguments*`.
 
 #### Isolate CPUs for benchmarking (way 1)
 
