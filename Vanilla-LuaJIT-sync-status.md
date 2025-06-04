@@ -6,6 +6,9 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[048972db](https://github.com/LuaJIT/LuaJIT/commit/048972db)|Fix JIT slot overflow during up-recursion.|[lj-1358](https://github.com/LuaJIT/LuaJIT/issues/1358)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1358#issue-2993011865)||
+|[cd4af8ad](https://github.com/LuaJIT/LuaJIT/commit/cd4af8ad)|Avoid out-of-range PC for stack overflow error from snapshot restore.|[lj-1359](https://github.com/LuaJIT/LuaJIT/issues/1359)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1359#issue-3002534753)||
+|[9c8eb7cf](https://github.com/LuaJIT/LuaJIT/commit/9c8eb7cf)|FFI: Fix dangling CType references.|[lj-1360](https://github.com/LuaJIT/LuaJIT/issues/1360)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1360#issuecomment-2834155681)||
 |[eec7a801](https://github.com/LuaJIT/LuaJIT/commit/eec7a801)|Prevent Clang UB 'optimization' which breaks integerness checks.|<ul><li>[lj-1351](https://github.com/LuaJIT/LuaJIT/issues/1351)</li><li>[lj-1355](https://github.com/LuaJIT/LuaJIT/pull/1355)</li></ul>|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1351#issue-2950997140) Note: see also [this comment](https://github.com/LuaJIT/LuaJIT/pull/1355#issuecomment-2813059919)||
 |[51d4c26e](https://github.com/LuaJIT/LuaJIT/commit/51d4c26e)|ARM: Fix soft-float math.min()/math.max().|[lj-1356](https://github.com/LuaJIT/LuaJIT/issues/1356)|arm|any|||
 |[c2629764](https://github.com/LuaJIT/LuaJIT/commit/c2629764)|ARM64: Fix pass-by-value struct calling conventions.|[lj-1357](https://github.com/LuaJIT/LuaJIT/issues/1357)|arm64|any|[from the original issue](https://github.com/AnthonyK213/luaffi_issue)||
