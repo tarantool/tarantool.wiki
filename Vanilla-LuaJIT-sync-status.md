@@ -6,6 +6,9 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[c92d0cb1](https://github.com/LuaJIT/LuaJIT/commit/c92d0cb1)|x86/x64: Don't use undefined MUL/IMUL zero flag.|[lj-1376](https://github.com/LuaJIT/LuaJIT/issues/1376)|x86/x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1376#issue-3259712614)||
+|[e3fa3c48](https://github.com/LuaJIT/LuaJIT/commit/e3fa3c48)|Avoid out-of-range PC for stack overflow error from snapshot restore.|[lj-1369](https://github.com/LuaJIT/LuaJIT/issues/1369)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1369#issue-3208660989)||
+|[c64020f3](https://github.com/LuaJIT/LuaJIT/commit/c64020f3)|FFI: Fix dangling CType references (again).|[lj-1360](https://github.com/LuaJIT/LuaJIT/issues/1360)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1360#issuecomment-2962700676)||
 |[048972db](https://github.com/LuaJIT/LuaJIT/commit/048972db)|Fix JIT slot overflow during up-recursion.|[lj-1358](https://github.com/LuaJIT/LuaJIT/issues/1358)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1358#issue-2993011865)|[8c7cfb1](https://github.com/tarantool/tarantool/commit/8c7cfb1)|
 |[cd4af8ad](https://github.com/LuaJIT/LuaJIT/commit/cd4af8ad)|Avoid out-of-range PC for stack overflow error from snapshot restore.|[lj-1359](https://github.com/LuaJIT/LuaJIT/issues/1359)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1359#issue-3002534753)|[8c7cfb1](https://github.com/tarantool/tarantool/commit/8c7cfb1)|
 |[9c8eb7cf](https://github.com/LuaJIT/LuaJIT/commit/9c8eb7cf)|FFI: Fix dangling CType references.|[lj-1360](https://github.com/LuaJIT/LuaJIT/issues/1360)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1360#issuecomment-2834155681)||
