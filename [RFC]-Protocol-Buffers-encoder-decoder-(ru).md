@@ -92,106 +92,104 @@ protobuf.message('KeyValue', {
 })
 ```
 
-- Функция `protobuf.message` возвращает следующую таблицу (под крутилкой).
+<details>
+<summary>Функция <code>protobuf.message</code> возвращает следующую таблицу (под крутилкой).</summary>
 
-  <details>
-  <summary>(крутилка)</summary>
-
-    ```lua
-    {
-        type = 'message',
-        name = 'KeyValue',
-        field_by_name = {
-            key = {
-                type = 'bytes',
-                name = 'key',
-                id = 1,
-            },
-            create_revision = {
-                type = 'int64',
-                name = 'create_revision',
-                id = 2,
-            },
-            mod_revision = {
-                type = 'int64',
-                name = 'mod_revision',
-                id = 3,
-            },
-            version = {
-                type = 'int64',
-                name = 'version',
-                id = 4,
-            },
-            value = {
-                type = 'bytes',
-                name = 'value',
-                id = 5,
-            },
-            lease = {
-                type = 'int64',
-                name = 'lease',
-                id = 6,
-            },
+```lua
+{
+    type = 'message',
+    name = 'KeyValue',
+    field_by_name = {
+        key = {
+            type = 'bytes',
+            name = 'key',
+            id = 1,
         },
-        field_by_id = {
-            [1] = {
-                type = 'bytes',
-                name = 'key',
-                id = 1,
-            },
-            [2] = {
-                type = 'int64',
-                name = 'create_revision',
-                id = 2,
-            },
-            [3] = {
-                type = 'int64',
-                name = 'mod_revision',
-                id = 3,
-            },
-            [4] = {
-                type = 'int64',
-                name = 'version',
-                id = 4,
-            },
-            [5] = {
-                type = 'bytes',
-                name = 'value',
-                id = 5,
-            },
-            [6] = {
-                type = 'int64',
-                name = 'lease',
-                id = 6,
-            },
+        create_revision = {
+            type = 'int64',
+            name = 'create_revision',
+            id = 2,
         },
-    }
-    ```
+        mod_revision = {
+            type = 'int64',
+            name = 'mod_revision',
+            id = 3,
+        },
+        version = {
+            type = 'int64',
+            name = 'version',
+            id = 4,
+        },
+        value = {
+            type = 'bytes',
+            name = 'value',
+            id = 5,
+        },
+        lease = {
+            type = 'int64',
+            name = 'lease',
+            id = 6,
+        },
+    },
+    field_by_id = {
+        [1] = {
+            type = 'bytes',
+            name = 'key',
+            id = 1,
+        },
+        [2] = {
+            type = 'int64',
+            name = 'create_revision',
+            id = 2,
+        },
+        [3] = {
+            type = 'int64',
+            name = 'mod_revision',
+            id = 3,
+        },
+        [4] = {
+            type = 'int64',
+            name = 'version',
+            id = 4,
+        },
+        [5] = {
+            type = 'bytes',
+            name = 'value',
+            id = 5,
+        },
+        [6] = {
+            type = 'int64',
+            name = 'lease',
+            id = 6,
+        },
+    },
+}
+```
 
-    NB: Реализация может переиспользовать одну и ту же таблицу для field definition в массивах `field_by_name` и `field_by_id`. Ниже приведен код для иллюстрации этой идеи.
-    
-    ```lua
-    function protobuf.message(name, message)
-        local field_by_name = {}
-        local field_by_id = {}
-        for field_name, field in pairs(message) do
-            local field_def = {
-                type = field[1],
-                name = field_name,
-                id = field[2],
-            }
-            field_by_name[field_def.name] = field_def -- !!
-            field_by_id[field_def.id] = field_def     -- !!
-        end
-        return {
-            type = 'message',
-            name = name,
-            field_by_name = field_by_name,
-            field_by_id = field_by_id,
+NB: Реализация может переиспользовать одну и ту же таблицу для field definition в массивах `field_by_name` и `field_by_id`. Ниже приведен код для иллюстрации этой идеи.
+
+```lua
+function protobuf.message(name, message)
+    local field_by_name = {}
+    local field_by_id = {}
+    for field_name, field in pairs(message) do
+        local field_def = {
+            type = field[1],
+            name = field_name,
+            id = field[2],
         }
+        field_by_name[field_def.name] = field_def -- !!
+        field_by_id[field_def.id] = field_def     -- !!
     end
-    ```
-  </details>
+    return {
+        type = 'message',
+        name = name,
+        field_by_name = field_by_name,
+        field_by_id = field_by_id,
+    }
+end
+```
+</details>
 
 ### Enum
 
@@ -213,26 +211,24 @@ protobuf.enum('EventType', {
 })
 ```
 
-- Функция `protobuf.enum` возвращает такую таблицу (под крутилкой).
+<details>
+<summary>Функция <code>protobuf.enum</code> возвращает такую таблицу (под крутилкой).</summary>
 
-  <details>
-  <summary>(крутилка)</summary>
-
-    ```lua
-    {
-        type = 'enum',
-        name = 'EventType',
-        id_by_value = {
-            ['PUT'] = 0,
-            ['DELETE'] = 1,
-        },
-        value_by_id = {
-            [0] = 'PUT',
-            [1] = 'DELETE',
-        },
-    }
-    ```
-  </details>
+```lua
+{
+    type = 'enum',
+    name = 'EventType',
+    id_by_value = {
+        ['PUT'] = 0,
+        ['DELETE'] = 1,
+    },
+    value_by_id = {
+        [0] = 'PUT',
+        [1] = 'DELETE',
+    },
+}
+```
+</details>
 
 ### Вложенный `message`
 
@@ -256,52 +252,50 @@ protobuf.message('Event', {
 })
 ```
 
-- Функция возвращает следующую таблицу (под крутилкой).
+<details>
+<summary>Функция возвращает следующую таблицу (под крутилкой).</summary>
 
-  <details>
-  <summary>(крутилка)</summary>
-
-    ```lua
-    {
-        type = 'message',
-        name = 'Event',
-        field_by_name = {
-            type = {
-                type = 'bytes',
-                name = 'type',
-                id = 1,
-            },
-            kv = {
-                type = 'KeyValue',
-                name = 'kv',
-                id = 2,
-            },
-            prev_kv = {
-                type = 'KeyValue',
-                name = 'prev_kv',
-                id = 3,
-            },
+```lua
+{
+    type = 'message',
+    name = 'Event',
+    field_by_name = {
+        type = {
+            type = 'bytes',
+            name = 'type',
+            id = 1,
         },
-        field_by_id = {
-            [1] = {
-                type = 'bytes',
-                name = 'type',
-                id = 1,
-            },
-            [2] = {
-                type = 'KeyValue',
-                name = 'kv',
-                id = 2,
-            },
-            [3] = {
-                type = 'KeyValue',
-                name = 'prev_kv',
-                id = 3,
-            },
+        kv = {
+            type = 'KeyValue',
+            name = 'kv',
+            id = 2,
         },
-    }
-    ```
-  </details>
+        prev_kv = {
+            type = 'KeyValue',
+            name = 'prev_kv',
+            id = 3,
+        },
+    },
+    field_by_id = {
+        [1] = {
+            type = 'bytes',
+            name = 'type',
+            id = 1,
+        },
+        [2] = {
+            type = 'KeyValue',
+            name = 'kv',
+            id = 2,
+        },
+        [3] = {
+            type = 'KeyValue',
+            name = 'prev_kv',
+            id = 3,
+        },
+    },
+}
+```
+</details>
 
 ### Массивы (ключевое слово `repeated`)
 
@@ -327,64 +321,62 @@ protobuf.message('RangeResponse', {
 })
 ```
 
-- Возвращает следующую таблицу (под крутилкой).
+<details>
+<summary>Возвращает следующую таблицу (под крутилкой).</summary>
 
-  <details>
-  <summary>(крутилка)</summary>
-
-    ```lua
-    {
-        type = 'message',
-        name = 'RangeResponse',
-        field_by_name = {
-            header = {
-                type = 'ResponseHeader',
-                name = 'header',
-                id = 1,
-            },
-            kvs = {
-                type = 'KeyValue',
-                name = 'kvs',
-                id = 2,
-                repeated = true,                        -- !!
-            },
-            more = {
-                type = 'bool',
-                name = 'more',
-                id = 3,
-            },
-            count = {
-                type = 'int64',
-                name = 'count',
-                id = 4,
-            },
+```lua
+{
+    type = 'message',
+    name = 'RangeResponse',
+    field_by_name = {
+        header = {
+            type = 'ResponseHeader',
+            name = 'header',
+            id = 1,
         },
-        field_by_value = {
-            [1] = {
-                type = 'ResponseHeader',
-                name = 'header',
-                id = 1,
-            },
-            [2] = {
-                type = 'KeyValue',
-                name = 'kvs',
-                id = 2,
-                repeated = true,                        -- !!
-            },
-            [3] = {
-                type = 'bool',
-                name = 'more',
-                id = 3,
-            },
-            [4] = {
-                type = 'int64',
-                name = 'count',
-                id = 4,
-            },
+        kvs = {
+            type = 'KeyValue',
+            name = 'kvs',
+            id = 2,
+            repeated = true,                        -- !!
         },
-    }
-    ```
-  </details>
+        more = {
+            type = 'bool',
+            name = 'more',
+            id = 3,
+        },
+        count = {
+            type = 'int64',
+            name = 'count',
+            id = 4,
+        },
+    },
+    field_by_value = {
+        [1] = {
+            type = 'ResponseHeader',
+            name = 'header',
+            id = 1,
+        },
+        [2] = {
+            type = 'KeyValue',
+            name = 'kvs',
+            id = 2,
+            repeated = true,                        -- !!
+        },
+        [3] = {
+            type = 'bool',
+            name = 'more',
+            id = 3,
+        },
+        [4] = {
+            type = 'int64',
+            name = 'count',
+            id = 4,
+        },
+    },
+}
+```
+</details>
 
 ### Определение протокола
 
@@ -399,28 +391,26 @@ protobuf.protocol({
 })
 ```
 
-- Функция `protobuf.protocol` возвращает следующую таблицу (под крутилкой).
+<details>
+<summary>Функция <code>protobuf.protocol</code> возвращает следующую таблицу (под крутилкой).</summary>
 
-  <details>
-  <summary>(крутилка)</summary>
-
-    ```lua
-    {
-        ['MessageName_1'] = {
-            type = 'message',
-            name = 'MessageName_1',
-            field_by_name = <...>,
-            field_by_id = <...>,
-        },
-        ['EnumName_1'] = {
-            type = 'enum',
-            name = 'EnumName_1',
-            value_by_name = <...>,
-            value_by_id = <...>,
-        },
-    }
-    ```
-  </details>
+```lua
+{
+    ['MessageName_1'] = {
+        type = 'message',
+        name = 'MessageName_1',
+        field_by_name = <...>,
+        field_by_id = <...>,
+    },
+    ['EnumName_1'] = {
+        type = 'enum',
+        name = 'EnumName_1',
+        value_by_name = <...>,
+        value_by_id = <...>,
+    },
+}
+```
+</details>
 
 Функция проверяет, что все используемые сообщения и перечислимые типы были определены, а также что не было двух определений с одним именем.
 
@@ -926,28 +916,33 @@ protobuf.decode(<protocol>, <message/enum/scalar name>, <string>)
 
 NB: Предыдущий RFC можно посмотреть [здесь](https://gist.github.com/Totktonada/310dea47d65c926c6cb35d9f9f50bd3b).
 
-- Этот сниппет описывает несколько вариантов API. Мы остановились на следующих (под крутилкой).
-    - message: var3
-    - enum: var3
-    - repeated: var3
-    - protocol definition: var A
-    - encode/decode as methods
+<details>
+<summary>Этот сниппет описывает несколько вариантов API. Мы остановились на следующих (под крутилкой).</summary>
+
+- message: var3
+- enum: var3
+- repeated: var3
+- protocol definition: var A
+- encode/decode as methods
+</details>
 
 ## Список изменений документа
 
-| 2024-03-01 | Первая версия готова для ревью |
+| Дата | Изменения |
 | --- | --- |
-| 2024-03-04 | * Добавил раздел «список изменений документа».
-* GRPC → gRPC
-* Summary: упомянул, что парсер `.proto`-файлов — отдельная задача.
-* Summary: упомянул, что реализуем семантику `proto3`.
-* API: добавил небольшое введение со ссылками на документацию.
-API: переместил ссылки на proto-файлы etcd в подписи к примерам.
-* Производительность: добавил ссылку на раздел про приоритезацию фич. |
-| 2024-03-05 | * Summary: упомянул запросы в etcd в качестве первичной цели. |
-| 2024-03-07 | * Исправил опечатку в примере возвращаемого значения в разделе «вложенный `message`»: ‘key’ → ‘type’. |
-| 2024-03-20 | * Уточнил описание поведения для `message` в разделе «преобразования различных типов данных»: отдельно описал поведение на `:encode()` для неизвестных полей в таблице и интерпретацию поля `_unknown_fields`. |
-| 2024-04-05 | * API: Добавил рекомендацию переиспользовать одинаковые таблички field definition в `protobuf.message()` и иллюстрирующий пример кода. |
-| 2024-04-05 | * Документ заапрувлен всеми ревьюверами. |
-| 2024-04-07 | * Добавил ссылку на тикет на гитхабе. |
-| 2025-09-11 | * Экспортировал в GitHub Wiki. |
+| 2024-03-01 | Первая версия готова для ревью |
+| 2024-03-04 | Добавил раздел «список изменений документа». |
+| 2024-03-04 | GRPC → gRPC |
+| 2024-03-04 | Summary: упомянул, что парсер `.proto`-файлов — отдельная задача. |
+| 2024-03-04 | Summary: упомянул, что реализуем семантику `proto3`. |
+| 2024-03-04 | API: добавил небольшое введение со ссылками на документацию. |
+| 2024-03-04 | API: переместил ссылки на proto-файлы etcd в подписи к примерам. |
+| 2024-03-04 | Производительность: добавил ссылку на раздел про приоритезацию фич. |
+| 2024-03-05 | Summary: упомянул запросы в etcd в качестве первичной цели. |
+| 2024-03-07 | Исправил опечатку в примере возвращаемого значения в разделе «вложенный `message`»: 'key' → 'type'. |
+| 2024-03-20 | Уточнил описание поведения для `message` в разделе «преобразования различных типов данных»: отдельно описал поведение на `:encode()` для неизвестных полей в таблице и интерпретацию поля `_unknown_fields`. |
+| 2024-04-05 | API: Добавил рекомендацию переиспользовать одинаковые таблички field definition в `protobuf.message()` и иллюстрирующий пример кода. |
+| 2024-04-05 | Документ заапрувлен всеми ревьюверами. |
+| 2024-04-07 | Добавил ссылку на тикет на гитхабе. |
+| 2025-09-11 | Экспортировал в GitHub Wiki. |
+| 2025-09-12 | Исправил форматирование для GitHub Wiki. |
