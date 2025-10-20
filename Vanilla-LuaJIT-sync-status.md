@@ -6,7 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
-|[25a61a18](https://github.com/LuaJIT/LuaJIT/commit/25a61a18)|x64: Add support for CET IBT.|[lj-1391](https://github.com/LuaJIT/LuaJIT/pull/1391)|any|any|||
+|[25a61a18](https://github.com/LuaJIT/LuaJIT/commit/25a61a18)|x64: Add support for CET IBT.|[lj-1391](https://github.com/LuaJIT/LuaJIT/pull/1391)|x64/LJ_GC64|any|||
 |[5c3254d6](https://github.com/LuaJIT/LuaJIT/commit/5c3254d6)|Gracefully handle broken custom allocator.|[lj-1393](https://github.com/LuaJIT/LuaJIT/issues/1393)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1393#issue-3511431413)||
 |[a21ba1c9](https://github.com/LuaJIT/LuaJIT/commit/a21ba1c9)|Add GNU/Hurd build support.|<ul><li>[lj-1383](https://github.com/LuaJIT/LuaJIT/pull/1383)</li><li>[lj-1384](https://github.com/LuaJIT/LuaJIT/issues/1384)</li></ul>|any|any|||
 |[a69aef43](https://github.com/LuaJIT/LuaJIT/commit/a69aef43)|Fix io.write() of newly created buffer.|[lj-1386](https://github.com/LuaJIT/LuaJIT/issues/1386)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1386#issue-3399508024)||
