@@ -6,6 +6,12 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[25a61a18](https://github.com/LuaJIT/LuaJIT/commit/25a61a18)|x64: Add support for CET IBT.|[lj-1391](https://github.com/LuaJIT/LuaJIT/pull/1391)|any|any|||
+|[5c3254d6](https://github.com/LuaJIT/LuaJIT/commit/5c3254d6)|Gracefully handle broken custom allocator.|[lj-1393](https://github.com/LuaJIT/LuaJIT/issues/1393)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1393#issue-3511431413)||
+|[a21ba1c9](https://github.com/LuaJIT/LuaJIT/commit/a21ba1c9)|Add GNU/Hurd build support.|<ul><li>[lj-1383](https://github.com/LuaJIT/LuaJIT/pull/1383)</li><li>[lj-1384](https://github.com/LuaJIT/LuaJIT/issues/1384)</li></ul>|any|any|||
+|[a69aef43](https://github.com/LuaJIT/LuaJIT/commit/a69aef43)|Fix io.write() of newly created buffer.|[lj-1386](https://github.com/LuaJIT/LuaJIT/issues/1386)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1386#issue-3399508024)||
+|[54a16268](https://github.com/LuaJIT/LuaJIT/commit/54a16268)|Fix reporting of an error during error handling.|[lj-1381](https://github.com/LuaJIT/LuaJIT/issues/1381)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1381#issue-3307462635)||
+|[871db2c8](https://github.com/LuaJIT/LuaJIT/commit/871db2c8)|Windows: Add lua52compat option to msvcbuild.bat.|[lj-1366](https://github.com/LuaJIT/LuaJIT/pull/1366)|any|Windows|||
 |[c92d0cb1](https://github.com/LuaJIT/LuaJIT/commit/c92d0cb1)|x86/x64: Don't use undefined MUL/IMUL zero flag.|[lj-1376](https://github.com/LuaJIT/LuaJIT/issues/1376)|x86/x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1376#issue-3259712614)||
 |[e3fa3c48](https://github.com/LuaJIT/LuaJIT/commit/e3fa3c48)|Avoid out-of-range PC for stack overflow error from snapshot restore.|[lj-1369](https://github.com/LuaJIT/LuaJIT/issues/1369)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1369#issue-3208660989)||
 |[c64020f3](https://github.com/LuaJIT/LuaJIT/commit/c64020f3)|FFI: Fix dangling CType references (again).|[lj-1360](https://github.com/LuaJIT/LuaJIT/issues/1360)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1360#issuecomment-2962700676)||
