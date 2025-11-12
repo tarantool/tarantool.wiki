@@ -354,22 +354,19 @@ tarantool> I
 - +1 years, 200 months, -77 days
 ...
 
-tarantool> M = msgpak.encode(I)
+tarantool> M = msgpack.encode(I)
 ---
 ...
 
 tarantool> M
 ---
-- !!binary xwsGBAABAczIA9CzCAE=
+- "\xC7\v\x06\x04\0\x01\x01\xCC\xC8\x03г\b\x01"
 ...
 
-tarantool> tohex = function(s) return (s:gsub('.', function(c) return string.format('%02X ', string.byte(c)) end)) end
+tarantool> string.hex(M):gsub("..", "%0 ")
 ---
-...
-
-tarantool> tohex(M)
----
-- 'C7 0B 06 04 00 01 01 CC C8 03 D0 B3 08 01 '
+- 'c7 0b 06 04 00 01 01 cc c8 03 d0 b3 08 01 '
+- 14
 ...
 ```
 
