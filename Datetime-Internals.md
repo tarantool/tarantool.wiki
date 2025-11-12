@@ -428,7 +428,7 @@ tarantool> T = date.parse('2017-12-27T18:45:32.999999-05:00',
 tarantool> T
 - 2017-12-27T18:45:32.999999-0500
 ```
-Implemented according to the RFC https://hackmd.io/@Mons/S1Vfc_axK#%D0%AD%D1%82%D0%B0%D0%BF-3-%D0%9F%D0%B0%
+Implemented according to the RFC https://github.com/tarantool/tarantool/wiki/Datetime%E2%80%90RFC#%D1%8D%D1%82%D0%B0%D0%BF-3-%D0%BF%D0%B0%D1%80%D1%81%D0%B8%D0%BD%D0%B3-%D0%B4%D0%B0%D1%82-%D0%BF%D0%BE-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D1%83 (see Stage 3 "Этап 3" hidden in details in notes ("заметки") at the end of the document).
 
 Datetime parsing with `strptime`-like format
 --------------------------------------------
