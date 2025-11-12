@@ -48,3 +48,4 @@ Honestly, LuaJIT is not such ugly and complex as you expect. Check out this [tal
   + [Functions in Lua](https://youtu.be/wdRGOE1N-FA)
 * You can find lots of talks related to LuaJIT [here](https://github.com/luavela/luavela#readme-for-luavela-codename-ujit)
 * [Brief dive into LuaJIT](https://youtu.be/fUP6ZpVGJOo) by [Nick Zavaritsky](https://github.com/mejedi)
+* [LuaJIT: обо всем и ни о чем - Максим Кокряшкин](https://www.youtube.com/watch?v=pDTwyL49JYY)
