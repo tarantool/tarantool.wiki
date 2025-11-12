@@ -112,6 +112,7 @@ datetime.TZ[543] = 'Xxx/Yyy'
 Таким образом время с нулевым таймстемп будет храниться как 7 байт (заголовок extention и четыре нуля) - Если считать до сокращения длины.
 
 > Mons: Кажется, что данный формат упаковки не соответствует msgpack spec: https://github.com/msgpack/msgpack/blob/master/spec.md#timestamp-extension-type
+> > Tmr: ext 8 (0xC7) по формату, действительно, предполагает длину данных в байтах, подстановка туда числа элементов даст некорр. msgpack.
 
 ### Сокращение длины
 
@@ -128,6 +129,8 @@ datetime.TZ[543] = 'Xxx/Yyy'
 - Если tz == 0 и nsec == 0, то они не хранятся в msgpack
 - Если tzoffset == 0 и tz == 0 и nsec == 0, то они не хранятся в msgpack
 - Если все нули - то msgpack хранит только код, длину и type (три байта)
+
+> Tmr: В [итоговом варианте](https://github.com/tarantool/tarantool/wiki/Datetime-Internals#datetime-values-encoding) остановились на fixext 8 (только epoch, остальное нули) или fixext 16 (epoch + остальное, если среди tzoffset, tz, nsec есть не нуль).
 
 </details>
 
