@@ -545,7 +545,7 @@ In a form
 | `-hhmm` | `-hh:mm` |
 | `GMT+h` |  |
 | `GMT-hhmm` |  |
-| `GMT+h:mm | `GMT+hh:mm` |
+| `GMT+h:mm` | `GMT+hh:mm` |
 | `UTC-h:mm` | `UTC-hh:mm` |
 
 And relaxed ISO-8601 format is compositions of all relaxed subformats (i.e.
