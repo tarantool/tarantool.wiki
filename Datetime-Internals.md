@@ -30,7 +30,7 @@
 - [Intervals in SQL](#intervals-in-sql)
   - [SQL: Current Limitatons](#sql-current-limitatons)
   - [SQL: Interval Operations](#sql-interval-operations)
-  - [List of known names of interval atributes](#list-of-known-names-of-interval-atributes)
+  - [List of known names of interval attributes](#list-of-known-names-of-interval-attributes)
 - [Timezone support](#timezone-support)
   - ["Olson" DB support](#olson-db-support)
   - [Limitations](#limitations)
