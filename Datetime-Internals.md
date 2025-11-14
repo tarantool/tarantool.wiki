@@ -968,6 +968,12 @@ dt:add( {month = 1,  adjust = "last" } )
 * `excess` overflow to the next month performed. According to `c-dt` `DT_EXCESS`
   rules.
 
+```
+datetime.new({year = 2000, month = 1, day = 31}):add{month = 1, adjust = "excess"}
+---
+- 2000-03-02T00:00:00Z
+```
+
 Stringization
 -------------
 
