@@ -1087,7 +1087,7 @@ tarantool> select i + cast({'year': 1, 'month': 2} as interval) from t
 
 ```
 
-List of known names of interval atributes
+List of known names of interval attributes
 -----------------------------------------
 
 There is predefined list of know attributes for the map if we
@@ -1103,20 +1103,19 @@ want to convert one to `INTERVAL` expression:
 - `nsec`
 
 ```
-tarantool> select cast({'year': 1, 'month': 1, 'week': 1, 'day': 1, 'hour': 1, 'min': 1, 'sec': 1} as interval)
+tarantool> select cast({'year': 1, 'month': 1, 'week': 1, 'day': 1, 'hour': 1, 'min': 1, 'sec': 1, 'nsec': 1} as interval)
 ---
 - metadata:
   - name: COLUMN_1
     type: interval
   rows:
-  - ['+1 years, 1 months, 1 weeks, 1 days, 1 hours, 1 minutes, 1 seconds']
+  - ['+1 years, 1 months, 1 weeks, 1 days, 1 hours, 1 minutes, 1 seconds, 1 nanoseconds']
 ...
 
 tarantool> \set language lua
 
 
-tarantool> v = {year = 1, month = 1, week = 1, day = 1, hour = 1,
-         >      min = 1, sec = 1, nsec = 1, adjust = 'none'}
+tarantool> v = {year = 1, month = 1, week = 1, day = 1, hour = 1, min = 1, sec = 1, nsec = 1, adjust = 'none'}
 ---
 ...
 
@@ -1127,7 +1126,7 @@ tarantool> box.execute('select cast(#v as interval);', {{['#v'] = v}})
   - name: COLUMN_1
     type: interval
   rows:
-  - ['+1 years, 1 months, 1 weeks, 1 days, 1 hours, 1 minutes, 1.000000001 seconds']
+  - ['+1 years, 1 months, 1 weeks, 1 days, 1 hours, 1 minutes, 1 seconds, 1 nanoseconds']
 ...
 
 ```
