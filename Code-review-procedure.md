@@ -52,7 +52,7 @@ The review procedure is supposed to be followed by reviewers. But most important
 * Every patch should have a test except some very rare cases discussed individually. A feature usually have many tests. A bug usually has one, or two.
     * The test shouldn't pass without the patch;
     * The test should not be slow. I.e. it should run less than a second, usually. Exception are tests starting multiple instances, or stress tests;
-    * A test for a bugfix should be placed into a separate file whose name conforms to a template `gh-####-short-description.test.lua`. Where `####` is the github issue number covered by this test;
+    * A test for a bugfix should be placed into a separate file whose name conforms to a template `gh-####-short-description.test.lua`. Where `####` is the github issue number covered by this test. This is the common case. When the bug repro is simple and may be covered by adding new cases to existing tests, this way is preferred;
     * A test for a feature may have its own test file, or be added to an existing suitable test file. In case of new file it conforms to the name template `feature-name.test.lua`. Without issue number.
 
 * The whole test suite should pass on your machine and in CI (not counting old bugs not related to your patch).
