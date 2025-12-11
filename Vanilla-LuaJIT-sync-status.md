@@ -1,3 +1,4 @@
+The table can be updated later using
 ```sh
 git log --oneline --full-history "top hash in the table"..HEAD | grep -v "Merge branch"
 ```
