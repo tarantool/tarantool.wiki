@@ -1,4 +1,3 @@
-The table can be updated later using
 ```sh
 git log --oneline --full-history "top hash in the table"..HEAD | grep -v "Merge branch"
 ```
@@ -6,6 +5,31 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[7152e154](https://github.com/LuaJIT/LuaJIT/commit/7152e154)|Fix string.format for limited precision FP conversions.|[lj-1363](https://github.com/LuaJIT/LuaJIT/issues/1363)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1363#issue-3098101728)||
+|[45b771bb](https://github.com/LuaJIT/LuaJIT/commit/45b771bb)|PPC: Fix soft-float lj_num2u64().|[lj-1411](https://github.com/LuaJIT/LuaJIT/issues/1411)|ppc|any|||
+|[c7c74ea5](https://github.com/LuaJIT/LuaJIT/commit/c7c74ea5)|ARM64: More fixes for ARM BTI.|[lj-1415](https://github.com/LuaJIT/LuaJIT/issues/1415)|arm64|any|||
+|[b1cd2f83](https://github.com/LuaJIT/LuaJIT/commit/b1cd2f83)|DUALNUM: Fix narrowing of unary minus.|[lj-1418](https://github.com/LuaJIT/LuaJIT/issues/1418)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1418#issue-3699303595)||
+|[406cf69b](https://github.com/LuaJIT/LuaJIT/commit/406cf69b)|DUALNUM: Add missing type conversion for FORI slots.|[lj-1413](https://github.com/LuaJIT/LuaJIT/issues/1413)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1413#issue-3675076788)||
+|[6f21cb8a](https://github.com/LuaJIT/LuaJIT/commit/6f21cb8a)|Remove pointless GCC/MSVC const function attributes.|[lj-1414](https://github.com/LuaJIT/LuaJIT/issues/1414)|any|any|||
+|[b973c624](https://github.com/LuaJIT/LuaJIT/commit/b973c624)|Fix MSVC LJ_CONSTF declaration.|[lj-1412](https://github.com/LuaJIT/LuaJIT/issues/1412)|any|Windows|||
+|[6b35217b](https://github.com/LuaJIT/LuaJIT/commit/6b35217b)|Back out MSVC LJ_CONSTF declaration.|[lj-1412](https://github.com/LuaJIT/LuaJIT/issues/1412)|any|any|Windows||
+|[1acb2044](https://github.com/LuaJIT/LuaJIT/commit/1acb2044)|Remove compiler flag for FP conversions. Now unnecessary.|<ul> <li>[lj-1355](https://github.com/LuaJIT/LuaJIT/pull/1355)</li> <li>[lj-1397](https://github.com/LuaJIT/LuaJIT/issues/1397)</li> <li>[lj-1411](https://github.com/LuaJIT/LuaJIT/issues/1411)</li> </ul>|any|any|||
+|[f80b349d](https://github.com/LuaJIT/LuaJIT/commit/f80b349d)|Unify Lua number to FFI integer conversions.|<ul> <li>[lj-130](https://github.com/LuaJIT/LuaJIT/issues/130)</li> <li>[lj-415](https://github.com/LuaJIT/LuaJIT/pull/415)</li> <li>[lj-459](https://github.com/LuaJIT/LuaJIT/issues/459)</li> <li>[lj-415](https://github.com/LuaJIT/LuaJIT/pull/761)</li> <li>[lj-837](https://github.com/LuaJIT/LuaJIT/issues/837)</li> <li>[lj-1015](https://github.com/LuaJIT/LuaJIT/issues/1015)</li> <li>[lj-1136](https://github.com/LuaJIT/LuaJIT/issues/1136)</li> <li>[lj-1351](https://github.com/LuaJIT/LuaJIT/issues/1351)</li> <li>[lj-1355](https://github.com/LuaJIT/LuaJIT/pull/1355)</li> <li>[lj-1362](https://github.com/LuaJIT/LuaJIT/issues/1362)</li> <li>[lj-1389](https://github.com/LuaJIT/LuaJIT/issues/1389)</li> <li>[lj-1397](https://github.com/LuaJIT/LuaJIT/issues/1397)</li> <li>[lj-1401](https://github.com/LuaJIT/LuaJIT/issues/1401)</li> <li>[lj-1411](https://github.com/LuaJIT/LuaJIT/issues/1411)</li> <li>[gh-6787](https://github.com/tarantool/tarantool/issues/6787)</li> <li>[gh-10671](https://github.com/tarantool/tarantool/issues/10671)</li> </ul>|any|any|[from the most discussed PR](https://github.com/LuaJIT/LuaJIT/pull/415#issue-318911341)||
+|[3215838a](https://github.com/LuaJIT/LuaJIT/commit/3215838a)|ARM64: Fix disassembly of certain sub-word-size loads/stores.||arm64|any|||
+|[e17ee833](https://github.com/LuaJIT/LuaJIT/commit/e17ee833)|ELF/Mach-O: Force default visibility for public API functions.|[lj-1409](https://github.com/LuaJIT/LuaJIT/pull/1409)|any|any|||
+|[34b59f8a](https://github.com/LuaJIT/LuaJIT/commit/34b59f8a)|x86/x64: Backport fix for math.min()/math.max() argument check.||x86|any|||
+|[af9763a5](https://github.com/LuaJIT/LuaJIT/commit/af9763a5)|Fix edge cases when generating IR for string.byte/sub/find.|[lj-1407](https://github.com/LuaJIT/LuaJIT/issues/1407)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1407#issue-3623136323)||
+|[c94312d3](https://github.com/LuaJIT/LuaJIT/commit/c94312d3)|FFI: Avoid dangling cts->L.|[lj-1405](https://github.com/LuaJIT/LuaJIT/issues/1405)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1405#issue-3603161986)||
+|[5c647754](https://github.com/LuaJIT/LuaJIT/commit/5c647754)|Run VM events and finalizers in separate state.|[lj-1403](https://github.com/LuaJIT/LuaJIT/issues/1403)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1403#issue-3577854712)||
+|[fdf2379c](https://github.com/LuaJIT/LuaJIT/commit/fdf2379c)|macOS: Change Mach-O object file layout required by XCode 15.0.|[lj-1404](https://github.com/LuaJIT/LuaJIT/issues/1404)|any|OSX|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1404#issue-3579480580)||
+|[578c41ce](https://github.com/LuaJIT/LuaJIT/commit/578c41ce)|ARM64: Enable unaligned accesses if indicated by the toolchain.||arm64|any|||
+|[68354f44](https://github.com/LuaJIT/LuaJIT/commit/68354f44)|Allow mcode allocations outside of the jump range to the support code.|[lj-285](https://github.com/LuaJIT/LuaJIT/issues/285)|any|any|||
+|[3c7b158b](https://github.com/LuaJIT/LuaJIT/commit/3c7b158b)|ARM64: Fix disassembly of >2GB branch targets.||arm64|any|||
+|[8518c0b4](https://github.com/LuaJIT/LuaJIT/commit/8518c0b4)|x64: Fix CET IBT.|[lj-1400](https://github.com/LuaJIT/LuaJIT/issues/1400)|arm64|any|||
+|[5b20d6e3](https://github.com/LuaJIT/LuaJIT/commit/5b20d6e3)|ARM64: Fix ARM BTI.|[lj-1400](https://github.com/LuaJIT/LuaJIT/issues/1400)|arm64|any|||
+|[864e78d6](https://github.com/LuaJIT/LuaJIT/commit/864e78d6)|Windows: Fix lua52compat option for msvcbuild.bat.|<ul><li>[lj-1366](https://github.com/LuaJIT/LuaJIT/pull/1366)</li><li>[lj-1395](https://github.com/LuaJIT/LuaJIT/pull/1395)</li></ul>|any|Windows|||
+|[8651ef6d](https://github.com/LuaJIT/LuaJIT/commit/8651ef6d)|ARM64: Add support for ARM BTI.|[lj-1398](https://github.com/LuaJIT/LuaJIT/pull/1398)|arm64|any|||
+|[e34a78ac](https://github.com/LuaJIT/LuaJIT/commit/e34a78ac)|x64: Various fixes for CET IBT.|[lj-1391](https://github.com/LuaJIT/LuaJIT/pull/1391)|x64/LJ_GC64|any|||
 |[25a61a18](https://github.com/LuaJIT/LuaJIT/commit/25a61a18)|x64: Add support for CET IBT.|[lj-1391](https://github.com/LuaJIT/LuaJIT/pull/1391)|x64/LJ_GC64|any|||
 |[5c3254d6](https://github.com/LuaJIT/LuaJIT/commit/5c3254d6)|Gracefully handle broken custom allocator.|[lj-1393](https://github.com/LuaJIT/LuaJIT/issues/1393)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1393#issue-3511431413)||
 |[a21ba1c9](https://github.com/LuaJIT/LuaJIT/commit/a21ba1c9)|Add GNU/Hurd build support.|<ul><li>[lj-1383](https://github.com/LuaJIT/LuaJIT/pull/1383)</li><li>[lj-1384](https://github.com/LuaJIT/LuaJIT/issues/1384)</li></ul>|any|any|||
