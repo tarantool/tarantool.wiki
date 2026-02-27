@@ -6,6 +6,8 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[a553b3de](https://github.com/LuaJIT/LuaJIT/commit/a553b3de)|Add ffi.abi("dualnum").|[lj-1442](https://github.com/LuaJIT/LuaJIT/issues/1442)|any|any|||
+|[02e29995](https://github.com/LuaJIT/LuaJIT/commit/02e29995)|FFI: Fix constructor index resolution in JIT compiler.|[lj-1441](https://github.com/LuaJIT/LuaJIT/issues/1441)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1441#issue-3982413738)||
 |[1c3b5a4d](https://github.com/LuaJIT/LuaJIT/commit/1c3b5a4d)|DUALNUM: Fix recording of loops broken by previous change.|[lj-1438](https://github.com/LuaJIT/LuaJIT/issues/1438)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1438#issue-3947081532)||
 |[5db4b03a](https://github.com/LuaJIT/LuaJIT/commit/5db4b03a)|Fix compiler warning.|[lj-1436](https://github.com/LuaJIT/LuaJIT/pull/1436)|any|any|||
 |[233ad240](https://github.com/LuaJIT/LuaJIT/commit/233ad240)|Fix G->jit_base relocation on stack resize.|[lj-1435](https://github.com/LuaJIT/LuaJIT/issues/1435)|any|any|||
