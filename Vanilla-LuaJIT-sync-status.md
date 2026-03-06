@@ -6,6 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[89f268b3](https://github.com/LuaJIT/LuaJIT/commit/89f268b3)|Fix edge cases when recording string.byte/sub.|[lj-1443](https://github.com/LuaJIT/LuaJIT/issues/1443)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1443#issue-4020812915)||
 |[a553b3de](https://github.com/LuaJIT/LuaJIT/commit/a553b3de)|Add ffi.abi("dualnum").|[lj-1442](https://github.com/LuaJIT/LuaJIT/issues/1442)|any|any|||
 |[02e29995](https://github.com/LuaJIT/LuaJIT/commit/02e29995)|FFI: Fix constructor index resolution in JIT compiler.|[lj-1441](https://github.com/LuaJIT/LuaJIT/issues/1441)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1441#issue-3982413738)||
 |[1c3b5a4d](https://github.com/LuaJIT/LuaJIT/commit/1c3b5a4d)|DUALNUM: Fix recording of loops broken by previous change.|[lj-1438](https://github.com/LuaJIT/LuaJIT/issues/1438)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1438#issue-3947081532)||
