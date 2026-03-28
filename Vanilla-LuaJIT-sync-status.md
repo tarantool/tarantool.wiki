@@ -6,6 +6,10 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[fbb36bb6](https://github.com/LuaJIT/LuaJIT/commit/fbb36bb6)|Fix VM event error handling for finalizers.|[lj-1445](https://github.com/LuaJIT/LuaJIT/issues/1445)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1445#issue-4082618535)||
+|[6594f873](https://github.com/LuaJIT/LuaJIT/commit/6594f873)|Avoid use of subnormals for internal registry keys.|[lj-1448](https://github.com/LuaJIT/LuaJIT/issues/1448)|any|any|||
+|[f322ecb5](https://github.com/LuaJIT/LuaJIT/commit/f322ecb5)|Prevent false positive sanitizer warning in unpack().|[lj-1450](https://github.com/LuaJIT/LuaJIT/issues/1450)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1450#issue-4151321524)||
+|[b58b0718](https://github.com/LuaJIT/LuaJIT/commit/b58b0718)|FFI: Fix pointer difference operation on 64 bit platforms.|[lj-1449](https://github.com/LuaJIT/LuaJIT/issues/1449)|any|any|[from the original issue](https://github.com/cuiweixie/LuaJIT/blob/ffi-fix-pointer-ptrdiff/test/ffi/carith_ptrdiff.lua)||
 |[89f268b3](https://github.com/LuaJIT/LuaJIT/commit/89f268b3)|Fix edge cases when recording string.byte/sub.|[lj-1443](https://github.com/LuaJIT/LuaJIT/issues/1443)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1443#issue-4020812915)||
 |[a553b3de](https://github.com/LuaJIT/LuaJIT/commit/a553b3de)|Add ffi.abi("dualnum").|[lj-1442](https://github.com/LuaJIT/LuaJIT/issues/1442)|any|any|||
 |[02e29995](https://github.com/LuaJIT/LuaJIT/commit/02e29995)|FFI: Fix constructor index resolution in JIT compiler.|[lj-1441](https://github.com/LuaJIT/LuaJIT/issues/1441)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1441#issue-3982413738)||
