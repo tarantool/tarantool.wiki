@@ -6,6 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[e4c7d8b3](https://github.com/LuaJIT/LuaJIT/commit/e4c7d8b3)|FFI: Shrink container of packed bitfield.|[lj-1451](https://github.com/LuaJIT/LuaJIT/issues/1451)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1451#issue-4164828825)||
 |[fbb36bb6](https://github.com/LuaJIT/LuaJIT/commit/fbb36bb6)|Fix VM event error handling for finalizers.|[lj-1445](https://github.com/LuaJIT/LuaJIT/issues/1445)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1445#issue-4082618535)|[cb56eea](https://github.com/tarantool/tarantool/commit/cb56eea)|
 |[6594f873](https://github.com/LuaJIT/LuaJIT/commit/6594f873)|Avoid use of subnormals for internal registry keys.|[lj-1448](https://github.com/LuaJIT/LuaJIT/issues/1448)|any|any|||
 |[f322ecb5](https://github.com/LuaJIT/LuaJIT/commit/f322ecb5)|Prevent false positive sanitizer warning in unpack().|[lj-1450](https://github.com/LuaJIT/LuaJIT/issues/1450)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1450#issue-4151321524)|[cb56eea](https://github.com/tarantool/tarantool/commit/cb56eea)|
