@@ -2,6 +2,7 @@
   - [Third party submodules](#third-party-submodules)
 - [New built-in module `datetime`](#new-built-in-module-datetime)
   - [Equivalence of a constructor and `:set{}`](#equivalence-of-a-constructor-and-set)
+  - [Equality and relation operations](#equality-and-relation-operations)
   - [`%f` flag support in `date:format()`](#f-flag-support-in-dateformat)
   - [`tz` attribute](#tz-attribute)
   - [Lua intervals](#lua-intervals)
@@ -163,6 +164,29 @@ tarantool> date.new():set{tzoffset = '+0800', timestamp = 1630359071}
 - 2021-08-30T21:31:11+0800
 ...
 ```
+
+Equality and relation operations
+-----------------------------------------
+Relation between two dates is determined as relation between their timestamps: `d1` _op_ `d2` == `t1` _op_ `t2`, where `t = d.epoch + d.nsec / 1.0E9`. E.g.
+
+```
+tarantool> d1
+---
+- 1970-01-01T01:00:00+0300
+...
+
+tarantool> d2
+---
+- 1970-01-01T00:00:00+0200
+...
+
+tarantool> d1 == d2
+---
+- true
+...
+```
+
+Note: in the [Draft RFC](https://github.com/tarantool/tarantool/wiki/Datetime%E2%80%90RFC#%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B0%D1%82) it was planned to consider time zone and time offset for equality operator. So, `d1` and `d2` in the example above would not be equal.
 
 `%f` flag support in `date:format()`
 ------------------------------------
