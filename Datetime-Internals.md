@@ -34,6 +34,7 @@
   - [List of known names of interval attributes](#list-of-known-names-of-interval-attributes)
 - [Timezone support](#timezone-support)
   - ["Olson" DB support](#olson-db-support)
+  - [Calculated min and max timezone offsets](#calculated-min-and-max-timezone-offsets)
   - [Limitations](#limitations)
 
 Datetime RFC specification
@@ -1237,6 +1238,11 @@ version are available via `datetime.TZ` bidirectional array.
 print(date.TZ['Europe/Moscow']) -- 947
 print(date.TZ[947]) -- Europe/Moscow
 ```
+
+Calculated min and max timezone offsets
+---------------------------------------
+
+See [datetime_cal_tzoffset_range.lua](https://github.com/tarantool/tarantool/wiki/datetime%E2%80%90calc%E2%80%90tzoffset%E2%80%90range)
 
 Limitations
 -----------
