@@ -4,7 +4,10 @@ There are historical timezone offsets which are out of modern standard range [-7
 
 The task is to calculate MIN_TZOFFSET and MAX_TZOFFSET, which are valid for tzdata base used.
 
-To install 'our' version of `tzdata.zi` file, go to tz submodule & `make install`. Note: datetime module use system version of tzdata to obtain timezone info.
+* [v1. Parsing tzdata.zi file](#v1-parsing-tzdatazi-file)
+* [v2. Parsing zdump output](#v2-parsing-zdump-output)
+
+To install 'our' version of `tzdata.zi` file, go to tz submodule & `make install`. **Note**: datetime module use system version of tzdata to obtain timezone info.
 
 ## v1. Parsing tzdata.zi file
 
