@@ -240,7 +240,7 @@ local function handle_zonetab_line(line)
         inc('zonetab_lines_zone_unknown')
     end
 
-    local res = os.execute(('zdump -v %s > %s'):format(zone, ZDUMP_OUT_FILE))
+    local res = os.execute(('zdump -v %s -c "-500,2500" > %s'):format(zone, ZDUMP_OUT_FILE))
     assert(res == 0)
     handle_zdump_file(zone)
 end
