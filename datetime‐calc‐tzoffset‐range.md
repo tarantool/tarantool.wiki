@@ -152,9 +152,7 @@ local HISTORICAL_TZOFFSET_OUT_OF_STD = {
 
 ## v2. Parsing zdump output
 
-The script read `zone1970.tab` to get timezone list. Timezone info obtained via `zdump`.
-
-Also it checks what timezone is present in `datetime.TZ` index.
+The script read `zone1970.tab` to get timezone list. Timezone info obtained via `zdump`. Also it checks what timezone is present in `datetime.TZ` index.
 
 ```lua
 local ZONE_FILE = '/usr/share/zoneinfo/zone1970.tab'
