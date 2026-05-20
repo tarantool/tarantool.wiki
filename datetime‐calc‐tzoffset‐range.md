@@ -2,7 +2,7 @@
 
 There are historical timezone offsets which are out of modern standard range [-720, 840]. For details see [gh-12417](https://github.com/tarantool/tarantool/issues/12417).
 
-The task is to calculate MIN_TZOFFSET and MAX_TZOFFSET, which are valid for tzdata base used.
+The task is to calculate TZOFFSET_MIN and TZOFFSET_MAX, which are valid for tzdata base used.
 
 * [v1. Parsing tzdata.zi file](#v1-parsing-tzdatazi-file)
 * [v2. Parsing zdump output](#v2-parsing-zdump-output)
@@ -35,8 +35,8 @@ local ZONE_LINE = '^'..ZONE..'%s.*$'
 local TARGET_LINE = '^'..ZONE..'%s+('..NAME..')%s+('..STDOFF..')%s+'..
     RULES..'%s+'..FORMAT..'%s+('..UNTIL_YEAR..').*$'
 
-local MIN_TZOFFSET_STD = -12 * 60
-local MAX_TZOFFSET_STD = 14 * 60
+local TZOFFSET_STD_MIN = -12 * 60
+local TZOFFSET_STD_MAX = 14 * 60
 
 local log = require('log')
 local json = require('json')
@@ -87,7 +87,7 @@ local function handle_line(line)
     local d = datetime.new({hour = h, min = m, sec = s})
     local offs = sign * trunc(d.timestamp / 60)
 
-    if MIN_TZOFFSET_STD <= offs and offs <= MAX_TZOFFSET_STD then return end
+    if TZOFFSET_STD_MIN <= offs and offs <= TZOFFSET_STD_MAX then return end
     inc('found')
     table.insert(found, {tz = tz, tzoffset = offs, year = lmt_y})
     if min_offs > offs then min_offs = offs end
@@ -114,11 +114,11 @@ end
 
 log.info([[
 
-#define MAX_TZOFFSET (%d)
-#define MIN_TZOFFSET (%d)
+#define TZOFFSET_MAX (%d)
+#define TZOFFSET_MIN (%d)
 
-MAX_TZOFFSET = %d
-MIN_TZOFFSET = %d
+TZOFFSET_MAX = %d
+TZOFFSET_MIN = %d
 
 local HISTORICAL_TZOFFSET_OUT_OF_STD = {
 %s}
@@ -130,11 +130,11 @@ Output for 'our' tzdata:
 ```
 stat = {"lines":4437,"zone_records":378,"found":10,"target_records":319}
 
-#define MAX_TZOFFSET (913)
-#define MIN_TZOFFSET (-956)
+#define TZOFFSET_MAX (913)
+#define TZOFFSET_MIN (-956)
 
-MAX_TZOFFSET = 913
-MIN_TZOFFSET = -956
+TZOFFSET_MAX = 913
+TZOFFSET_MIN = -956
 
 local HISTORICAL_TZOFFSET_OUT_OF_STD = {
     {tz = 'Asia/Manila', tzoffset = -956, year = 1844},
@@ -158,8 +158,8 @@ The script read `zone1970.tab` to get timezone list. Timezone info obtained via 
 local ZONE_FILE = '/usr/share/zoneinfo/zone1970.tab'
 local ZDUMP_OUT_FILE = '/tmp/zdump_out.txt'
 
-local MIN_TZOFFSET_STD = -12 * 60
-local MAX_TZOFFSET_STD = 14 * 60
+local TZOFFSET_STD_MIN = -12 * 60
+local TZOFFSET_STD_MAX = 14 * 60
 
 local log = require('log')
 local json = require('json')
@@ -199,7 +199,7 @@ local function handle_zdump_line(zone, line)
     if stat.min_gmtoff > gmtoff then stat.min_gmtoff = gmtoff end
 
     local offs = trunc(gmtoff / 60)
-    if MIN_TZOFFSET_STD <= offs and offs <= MAX_TZOFFSET_STD then return end
+    if TZOFFSET_STD_MIN <= offs and offs <= TZOFFSET_STD_MAX then return end
     inc('found')
     log.info('%s: %s year=%d: gmtoff=%d tzoffset=%d', zone, z, year, gmtoff, offs)
     table.insert(found, {tz = zone, tzoffset = offs, year = year})
@@ -266,11 +266,11 @@ end
 
 log.info([[
 
-#define MAX_TZOFFSET (%d)
-#define MIN_TZOFFSET (%d)
+#define TZOFFSET_MAX (%d)
+#define TZOFFSET_MIN (%d)
 
-MAX_TZOFFSET = %d
-MIN_TZOFFSET = %d
+TZOFFSET_MAX = %d
+TZOFFSET_MIN = %d
 
 local HISTORICAL_TZOFFSET_OUT_OF_STD = {
 %s}
@@ -282,11 +282,11 @@ Output for 'our' tzdata:
 ```
 stat = {"zonetab_lines_comment":36,"found":10,"min_gmtoff":-57360,"zdump_lines_gmtoff":284134,"max_gmtoff":54822,"zdump_lines":286838,"zonetab_lines":374,"zonetab_lines_zone":338}
 
-#define MAX_TZOFFSET (913)
-#define MIN_TZOFFSET (-956)
+#define TZOFFSET_MAX (913)
+#define TZOFFSET_MIN (-956)
 
-MAX_TZOFFSET = 913
-MIN_TZOFFSET = -956
+TZOFFSET_MAX = 913
+TZOFFSET_MIN = -956
 
 local HISTORICAL_TZOFFSET_OUT_OF_STD = {
     {tz = 'Pacific/Chuuk', tzoffset = -832, year = 1844},
