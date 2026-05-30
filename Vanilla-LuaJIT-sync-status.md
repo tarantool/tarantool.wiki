@@ -6,6 +6,7 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[b925b3e3](https://github.com/LuaJIT/LuaJIT/commit/b925b3e3)|FFI/MacOS: Fix calling convention for enums.|[lj-1455](https://github.com/LuaJIT/LuaJIT/issues/1455)|arm64|OSX|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1455#issuecomment-4576595294)||
 |[8f421c81](https://github.com/LuaJIT/LuaJIT/commit/8f421c81)|Prevent sanitizer warnings for lj_tab_new*() and table.new().|[lj-1458](https://github.com/LuaJIT/LuaJIT/issues/1458)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1458#issue-4429664060)||
 |[c3b379bf](https://github.com/LuaJIT/LuaJIT/commit/c3b379bf)|FFI: Prevent sanitizer warning in carith_ptr().|[lj-1459](https://github.com/LuaJIT/LuaJIT/issues/1459)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1459#issue-4439111897)||
 |[86d414f5](https://github.com/LuaJIT/LuaJIT/commit/86d414f5)|Prevent sanitizer warning in os.time().|[lj-1454](https://github.com/LuaJIT/LuaJIT/issues/1454)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1454#issue-4253350118)||
