@@ -1,0 +1,1 @@
+[Telegram (Ru)](https://t.me/tarantoolru) @ [Telegram (En)](https://t.me/tarantool) @ [StackOverflow](https://stackoverflow.com/questions/tagged/tarantool) @ [Tarantool Discussions](https://github.com/orgs/tarantool/discussions) @ [Tarantool Issues](https://github.com/tarantool/tarantool/issues)
