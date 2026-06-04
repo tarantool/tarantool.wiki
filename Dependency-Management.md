@@ -6,7 +6,7 @@ Changes to libraries (currently only the version) should be reflected in the `ex
 
 ### How-to bump third-party Git submodules
 
-See https://github.com/tarantool/tarantool/wiki/How-to-update-a-third-party-repository-when-it-is-used-as-a-submodule
+See [How to update a third party repository when it is used as a submodule](https://github.com/tarantool/tarantool/wiki/How-to-update-a-third-party-repository-when-it-is-used-as-a-submodule).
 
 [^1]: https://github.com/resources/articles/what-is-an-sbom-software-bill-of-materials
 [^2]: https://github.com/tarantool/checkpatch/blob/master/doc/checkpatch.rst
