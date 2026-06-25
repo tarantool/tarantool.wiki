@@ -7,7 +7,7 @@ with output put to the top of the table.
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
 |[295d45fb](https://github.com/LuaJIT/LuaJIT/commit/295d45fb)|Make check in os.time() consistent.|[lj-1470](https://github.com/LuaJIT/LuaJIT/issues/1470)|any|any|||
-|[7ff85518](https://github.com/LuaJIT/LuaJIT/commit/7ff85518)|iOS: Avoid macro name collision.|[lj-1477](https://github.com/LuaJIT/LuaJIT/issues/1477)|any|OSX|||
+|[7ff85518](https://github.com/LuaJIT/LuaJIT/commit/7ff85518)|iOS: Avoid macro name collision.|[lj-1477](https://github.com/LuaJIT/LuaJIT/issues/1477)|any|iOS|||
 |[8e6520a7](https://github.com/LuaJIT/LuaJIT/commit/8e6520a7)|Optionally return PC position in jit.util.tracesnap().|[lj-1472](https://github.com/LuaJIT/LuaJIT/issues/1472)|any|any|||
 |[d2c1327f](https://github.com/LuaJIT/LuaJIT/commit/d2c1327f)|Fix stack overflow relimit handling.|[lj-1471](https://github.com/LuaJIT/LuaJIT/issues/1471)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1471#issue-4665951917)||
 |[72d2061a](https://github.com/LuaJIT/LuaJIT/commit/72d2061a)|Fix corner case of os.time().|[lj-1470](https://github.com/LuaJIT/LuaJIT/issues/1470)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1470#issue-4638901732)||
