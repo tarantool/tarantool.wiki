@@ -82,7 +82,7 @@ There is the make target that helps to verify the build option consistency after
 
 ```sh
 $ cmake .
-$ cmake --build . build-option-consistency
+$ cmake --build . --target build-option-consistency
 ```
 
 Each Curl's build option should be either:
