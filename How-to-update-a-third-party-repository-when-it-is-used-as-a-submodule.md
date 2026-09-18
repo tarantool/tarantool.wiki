@@ -78,19 +78,17 @@ When it's too long, it is okay to use the shorter form:
 
 Some modules may require additional steps. For example, Curl. Curl has a huge number of CMake options and these options continuously changing. These CMake options are used in `cmake/BuildLibCURL.cmake` for building curl library. Every bump of Curl module version requires careful updating file `cmake/BuildLibCURL.cmake`.
 
-There are two ways for elimination changes of CMake options in a Curl build system:
-
-1. Carefully review all commits made in a root `CMakeLists.txt` (`git log --patch curl-8_4_0..curl-8_5_0 -- 'CMakeLists.txt'`), where `curl-8_4_0` and `curl-8_5_0` are tags for a current and new versions.
-1. Compare lists of CMake options produced by a command `cmake -LA` [^1] made for both versions:
+There is the make target that helps to verify the build option consistency after the submodule bump (it also runs in CI on pull requests):
 
 ```sh
-git checkout curl-8_4_0
-cmake -LA > curl-8_4_0
-git checkout curl-8_5_0
-cmake -LA > curl-8_5_0
-diff -u curl-8_4_0 curl-8_5_0
+$ cmake .
+$ cmake --build . build-option-consistency
 ```
 
-**ATTENTION**: Every bump of the Curl submodule must be verified by etcd-client tests.
+Each Curl's build option should be either:
 
-[^1]: https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-L-A-H
+* Passed to the Curl's CMake invocation. This is the default if nothing requires the opposite.
+* Tracked explicitly in `LIBCURL_EXCLUDED_OPTIONS` if the option defined by CMake itself (not Curl's build script), if it is derived from other passed options or if it is completely irrelevant to our build (say, about building documentation or tests).
+* Tracked explicitly in `LIBCURL_IGNORED_OPTIONS` if the value varies depending on platform, tarantool's build options or if there is other reason to don't check it on submodule updates.
+
+**ATTENTION**: Every bump of the Curl submodule must be verified by etcd-client tests.
