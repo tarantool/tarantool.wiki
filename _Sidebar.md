@@ -69,6 +69,7 @@
 * [... verify Lua files in third_party?](How-to-verify-Lua-file-in-third_party--directory%3F)
 * [... rerun failed jobs](https://github.com/tarantool/tarantool/wiki/Rerunning-failed-jobs)
 * [... update a third party repository](https://github.com/tarantool/tarantool/wiki/How-to-update-a-third-party-repository-when-it-is-used-as-a-submodule)
+* [... run FreeBSD in QEMU](https://github.com/tarantool/tarantool/wiki/How-to-run-FreeBSD-in-QEMU)
 
 **[Recipes](Recipes)**
 * [General](Recipes-General)
