@@ -78,7 +78,14 @@ When it's too long, it is okay to use the shorter form:
 
 Some modules may require additional steps. For example, Curl. Curl has a huge number of CMake options and these options continuously changing. These CMake options are used in `cmake/BuildLibCURL.cmake` for building curl library. Every bump of Curl module version requires careful updating file `cmake/BuildLibCURL.cmake`.
 
-There is the make target that helps to verify the build option consistency after the submodule bump (it also runs in CI on pull requests):
+There is the make target that helps to verify the build option consistency after the submodule bump (it also runs in CI on pull requests).
+
+Prerequisites:
+
+* `tarantool` in `PATH` (the check is implemented as a Lua script).
+* `c-ares` and `nghttp2` are installed in the system with their headers.
+
+How to run:
 
 ```sh
 $ cmake .
