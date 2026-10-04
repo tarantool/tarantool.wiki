@@ -82,13 +82,12 @@ There is the make target that helps to verify the build option consistency after
 
 ```sh
 $ cmake .
-$ cmake --build . --target build-option-consistency
+$ cmake --build . --target optcheck
 ```
 
 Each Curl's build option should be either:
 
 * Passed to the Curl's CMake invocation. This is the default if nothing requires the opposite.
-* Tracked explicitly in `LIBCURL_EXCLUDED_OPTIONS` if the option defined by CMake itself (not Curl's build script), if it is derived from other passed options or if it is completely irrelevant to our build (say, about building documentation or tests).
-* Tracked explicitly in `LIBCURL_IGNORED_OPTIONS` if the value varies depending on platform, tarantool's build options or if there is other reason to don't check it on submodule updates.
+* Tracked explicitly in the `IGNORED` argument of the `add_option_check` call if the option is deliberately omitted.
 
 **ATTENTION**: Every bump of the Curl submodule must be verified by etcd-client tests.
