@@ -277,8 +277,8 @@ Note, SMALL allocators poisons deallocated memory regions by certain symbols. It
 - region - `P`, see https://github.com/tarantool/small/blob/373d78f0fc3cc7fea4de592d4c3f9c09ef923c6b/small/region.c#L90
 - slab - `P`, see https://github.com/tarantool/small/blob/373d78f0fc3cc7fea4de592d4c3f9c09ef923c6b/small/slab_cache.c#L112
 
-There are two debugger extensions: LuaJIT-specific `luajit-gdb.py` and Tarantool-specific `tarantool-gdb.py`.
-NOTE: В ближайшее время расширения `luajit-gdb.py` и `luajit_lldb.py` будут объединены.
+There are two debugger extensions: LuaJIT-specific `luajit_dbg.py` and Tarantool-specific `tarantool-gdb.py`.
+`luajit_dbg.py` supports both GDB and LLDB debuggers (the behaviour should be identical for them).
 
 These GDB settings are useful on debugging:
 
@@ -302,7 +302,8 @@ set history filename ~/.gdb_history
 Load extension:
 
 ```
-(gdb) source ~/tools/tarantool/luajit/luajit-gdb.py
+(gdb) source ~/tools/tarantool/luajit/luajit_dbg.py
+(lldb) command script import ~/tools/tarantool/luajit/luajit_dbg.py
 ```
 
 **lj-arch**
@@ -465,8 +466,6 @@ the type and some info related to it.
 
 Whether the type of the given address differs from the listed above, then
 error message occurs.
-    
-(gdb) 
 ```
 
 
