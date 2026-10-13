@@ -6,6 +6,16 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[634daf24](https://github.com/LuaJIT/LuaJIT/commit/634daf24)|Fix parsing of safe-navigation operator.|[lj-1528](https://github.com/LuaJIT/LuaJIT/issues/1528)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1528#issue-5751934850)||
+|[bc9261a3](https://github.com/LuaJIT/LuaJIT/commit/bc9261a3)|Don't record for loops with +-0 step.|[lj-1526](https://github.com/LuaJIT/LuaJIT/issues/1526)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1526#issue-5681717374)||
+|[849bbbe7](https://github.com/LuaJIT/LuaJIT/commit/849bbbe7)|x64: Fix math.floor()/ceil() argument check.|[lj-1532](https://github.com/LuaJIT/LuaJIT/issues/1532)|x64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1532#issue-5818461235)||
+|[acf8fcbd](https://github.com/LuaJIT/LuaJIT/commit/acf8fcbd)|x86: Fix math.floor()/ceil() argument check.|[lj-1532](https://github.com/LuaJIT/LuaJIT/issues/1532)|x86|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1532#issue-5818461235)||
+|[9451be00](https://github.com/LuaJIT/LuaJIT/commit/9451be00)|FFI: Fix recording of string buffer put() method.|[lj-1527](https://github.com/LuaJIT/LuaJIT/issues/1527)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1527#issue-5748014590)||
+|[ce8ec8dc](https://github.com/LuaJIT/LuaJIT/commit/ce8ec8dc)|ARM64: Fix getmetatable() for cleared __metatable field.|[lj-1531](https://github.com/LuaJIT/LuaJIT/issues/1531)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1531#issue-5791649592)||
+|[2c9f5cf6](https://github.com/LuaJIT/LuaJIT/commit/2c9f5cf6)|ARM64: Fix BC_JFORI on empty FP range.|[lj-1530](https://github.com/LuaJIT/LuaJIT/issues/1530)|arm64|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1530#issue-5790913208)||
+|[3f549af5](https://github.com/LuaJIT/LuaJIT/commit/3f549af5)|Fix concurrent allocation issue on DragonFly (unsupported).|[lj-1525](https://github.com/LuaJIT/LuaJIT/issues/1525)|any|DragonFly|||
+|[a9981441](https://github.com/LuaJIT/LuaJIT/commit/a9981441)|DynASM/ARM64: Prevent sanitizer warning in dasm_imm13().|[lj-1522](https://github.com/LuaJIT/LuaJIT/issues/1522)|arm64|any|||
+|[0218af7e](https://github.com/LuaJIT/LuaJIT/commit/0218af7e)|Allow empty statements (semicolons) anywhere. v3.0 backport.|[lj-1519](https://github.com/LuaJIT/LuaJIT/issues/1519)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1519#issue-5573833870)||
 |[c6ffc141](https://github.com/LuaJIT/LuaJIT/commit/c6ffc141)|PPC: Fix string.* fast functions with P64 set (testing only).|[from the mailing list](https://www.freelists.org/post/luajit/PPC64-use-pointerwidth-accesses-when-resetting-string-buffer)|ppc|any|||
 |[3000f7cd](https://github.com/LuaJIT/LuaJIT/commit/3000f7cd)|FFI: Adjust J->maxslot after ffi.offsetof.|[lj-1514](https://github.com/LuaJIT/LuaJIT/issues/1514)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1514#issue-5335696154)||
 |[1ee778a4](https://github.com/LuaJIT/LuaJIT/commit/1ee778a4)|Add FOLD rule for ALEN of TNEW/TDUP.||any|any|||
