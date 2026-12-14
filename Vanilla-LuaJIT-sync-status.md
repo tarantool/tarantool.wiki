@@ -6,6 +6,13 @@ with output put to the top of the table.
 
 |LuaJIT Hash|Commit Description|Relevant PR/Issue|Arch|OS|Test/Benchmark|Tarantool Hash|
 |-|-|-|-|-|-|-|
+|[b82d612f](https://github.com/LuaJIT/LuaJIT/commit/b82d612f)|Reset buf->L after __tostring metamethod call.||any|any|||
+|[a2e01828](https://github.com/LuaJIT/LuaJIT/commit/a2e01828)|Fix string.format %f for inputs below output precision.|[lj-1363](https://github.com/LuaJIT/LuaJIT/issues/1363)|any|any|[from the related issue](https://github.com/LuaJIT/LuaJIT/issues/1363#issuecomment-7241198326)||
+|[3bfb8fa4](https://github.com/LuaJIT/LuaJIT/commit/3bfb8fa4)|DynASM/x86: Add JECXZ, JRCXZ, LOOP* instructions.|[lj-1549](https://github.com/LuaJIT/LuaJIT/issues/1549)|x86/x64|any|||
+|[06bf0911](https://github.com/LuaJIT/LuaJIT/commit/06bf0911)|DynASM/ARM64: Add LDR/STR with q/h/b SIMD registers.|[lj-1548](https://github.com/LuaJIT/LuaJIT/issues/1548)|arm64|any|||
+|[5087291e](https://github.com/LuaJIT/LuaJIT/commit/5087291e)|FFI: Fix unsinking of constant-sized VLA/VLS allocation.|[lj-1547](https://github.com/LuaJIT/LuaJIT/issues/1547)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1547#issue-6526932666)||
+|[d7b8df8e](https://github.com/LuaJIT/LuaJIT/commit/d7b8df8e)|Fix exponent simplification in decimal number parsing.|[lj-1546](https://github.com/LuaJIT/LuaJIT/issues/1546)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1546#issue-6496701496)||
+|[0c28742b](https://github.com/LuaJIT/LuaJIT/commit/0c28742b)|Don't despecialize BC_ITERN in table.foreach().|[lj-1545](https://github.com/LuaJIT/LuaJIT/issues/1545)|any|any|[from the original issue](https://github.com/LuaJIT/LuaJIT/issues/1545#issue-6489348119)||
 |[63c8f1a9](https://github.com/LuaJIT/LuaJIT/commit/63c8f1a9)|DynASM: Escape paths in #line directive.|[lj-1543](https://github.com/LuaJIT/LuaJIT/issues/1543)|any|any|||
 |[c4b1e2f7](https://github.com/LuaJIT/LuaJIT/commit/c4b1e2f7)|FFI: Avoid unnecessary widening for cast to 32-in-64 bit pointers.|[lj-1541](https://github.com/LuaJIT/LuaJIT/issues/1541)|any|any|||
 |[b83bcba6](https://github.com/LuaJIT/LuaJIT/commit/b83bcba6)|FFI: Fix array initializer overflow check.||any|any|||
